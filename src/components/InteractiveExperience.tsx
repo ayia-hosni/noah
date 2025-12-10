@@ -4,6 +4,7 @@ import Realm3DScene from './Realm3DScene';
 import WorldMap from './WorldMap';
 import LandingSection from './LandingSection';
 import FateQuestion from './FateQuestion';
+import CharacterModal from './CharacterModal';
 
 // Import realm images
 import realmHuman from '@/assets/realm-human.png';
@@ -17,6 +18,7 @@ const InteractiveExperience = () => {
   const [gameState, setGameState] = useState<GameState>('landing');
   const [currentRealm, setCurrentRealm] = useState<RealmType>('human');
   const [isMapOpen, setIsMapOpen] = useState(false);
+  const [isCharacterModalOpen, setIsCharacterModalOpen] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   const realmsData = {
@@ -125,11 +127,42 @@ const InteractiveExperience = () => {
             isActive={!isMapOpen && !isTransitioning}
           />
 
-          {/* Fate Button */}
+          {/* Action Buttons */}
+          <div className="fixed top-4 right-4 z-40 flex gap-3">
+            {/* Characters Button */}
+            <button
+              onClick={() => setIsCharacterModalOpen(true)}
+              className={cn(
+                'px-4 py-2 rounded-lg',
+                'bg-secondary/30 border border-crimson-500/50',
+                'text-crimson-400 hover:text-foreground',
+                'hover:bg-secondary/50 transition-all duration-300',
+                'hover:shadow-glow-crimson'
+              )}
+            >
+              <span className="text-sm font-arabic">⚔️ الشخصيات</span>
+            </button>
+
+            {/* Map Button */}
+            <button
+              onClick={() => setIsMapOpen(true)}
+              className={cn(
+                'px-4 py-2 rounded-lg',
+                'bg-secondary/30 border border-emerald-500/50',
+                'text-emerald-400 hover:text-foreground',
+                'hover:bg-secondary/50 transition-all duration-300',
+                'hover:shadow-glow-emerald'
+              )}
+            >
+              <span className="text-sm font-arabic">🗺️ الخريطة</span>
+            </button>
+          </div>
+
+          {/* Fate Button - Moved to Left */}
           <button
             onClick={handleOpenFate}
             className={cn(
-              'fixed top-4 right-4 z-40',
+              'fixed top-4 left-4 z-40',
               'px-4 py-2 rounded-lg',
               'bg-secondary/30 border border-ancient-gold/50',
               'text-ancient-gold hover:text-foreground',
@@ -158,6 +191,12 @@ const InteractiveExperience = () => {
         onClose={() => setIsMapOpen(false)}
         onSelectRealm={handleSelectRealm}
         currentRealm={currentRealm}
+      />
+
+      {/* Character Modal */}
+      <CharacterModal
+        isOpen={isCharacterModalOpen}
+        onClose={() => setIsCharacterModalOpen(false)}
       />
 
       {/* Transition Overlay */}

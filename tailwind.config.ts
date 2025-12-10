@@ -73,6 +73,12 @@ export default {
         ancient: {
           gold: "hsl(var(--ancient-gold))",
         },
+        crimson: {
+          300: "#F87171",
+          400: "#EF4444",
+          500: "#DC143C",
+          600: "#B91C1C",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",

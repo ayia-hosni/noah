@@ -1,9 +1,9 @@
+/* Dark Fantasy Design System - ابن عالمين */
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* Dark Fantasy Design System - ابن عالمين */
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
 
 @layer base {
   :root {
@@ -203,7 +203,26 @@
   .smoke-layer {
     animation: smoke-drift 20s linear infinite;
   }
+
+  /* Custom Scrollbar */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-track-transparent::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thumb-crimson-600\/50::-webkit-scrollbar-thumb {
+    background: rgba(220, 20, 60, 0.5);
+    border-radius: 3px;
+  }
+
+  .scrollbar-thumb-crimson-600\/50::-webkit-scrollbar-thumb:hover {
+    background: rgba(220, 20, 60, 0.7);
+  }
 }
+
 
 /* Keyframes */
 @keyframes border-glow {
@@ -314,6 +333,78 @@
   }
 }
 
+/* Cinematic Modal Animations */
+@keyframes modal-entrance {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes crimson-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(220, 20, 60, 0.4), 0 0 40px rgba(220, 20, 60, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(220, 20, 60, 0.7), 0 0 60px rgba(220, 20, 60, 0.4);
+  }
+}
+
+@keyframes float-particle-crimson {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(20px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes fog-drift {
+  0% {
+    transform: translateX(0) translateY(0);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateX(30px) translateY(-15px);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateX(0) translateY(0);
+    opacity: 0.15;
+  }
+}
+
+@keyframes content-crossfade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes content-crossfade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .perspective-1000 {
   perspective: 1000px;
 }
+

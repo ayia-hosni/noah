@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import ParticleBackground from './ParticleBackground';
-import GameCharacter from './GameCharacter';
+
 import MagicalScrollBox from './MagicalScrollBox';
 import TypewriterText from './TypewriterText';
 
@@ -176,15 +176,7 @@ const Realm3DScene = ({
         </button>
       ))}
 
-      {/* Game Character */}
-      {isActive && (
-        <GameCharacter 
-          onOpenMap={onOpenMap}
-          boundaries={{ minX: 10, maxX: 90, minY: 30, maxY: 85 }}
-          portalPositions={config.portals.map(p => ({ realm: p.realm, x: p.x, y: p.y }))}
-          onPortalEnter={onPortalEnter}
-        />
-      )}
+
 
       {/* Story Text Box */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 w-full max-w-2xl px-4">
@@ -205,28 +197,16 @@ const Realm3DScene = ({
         )}
       </div>
 
-      {/* Touch/Click to open map hint */}
-      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20">
+      {/* Map hint - Desktop only */}
+      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 hidden md:block">
         <div className="scroll-box px-4 py-2 animate-fade-in">
           <p className="text-sm text-muted-foreground text-center">
-            📍 انقر على الشاشة أو اضغط <kbd className="px-1 bg-secondary/30 rounded mx-1">M</kbd> لفتح الخريطة
+             اضغط <kbd className="px-1 bg-secondary/30 rounded mx-1">M</kbd> لفتح الخريطة
           </p>
         </div>
       </div>
 
-      {/* Controls hint */}
-      <div className="absolute bottom-4 right-4 z-20 hidden md:block">
-        <div className="scroll-box px-3 py-2 text-xs text-muted-foreground">
-          <p>⬆️⬇️⬅️➡️ للتحرك</p>
-        </div>
-      </div>
 
-      {/* Mobile swipe hint */}
-      <div className="absolute bottom-4 right-4 z-20 md:hidden">
-        <div className="scroll-box px-3 py-2 text-xs text-muted-foreground">
-          <p>👆 اسحب للتحرك</p>
-        </div>
-      </div>
     </section>
   );
 };
