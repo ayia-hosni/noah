@@ -1,0 +1,173 @@
+import { useState, useEffect } from 'react';
+import { cn } from '@/lib/utils';
+import Realm3DScene from './Realm3DScene';
+import WorldMap from './WorldMap';
+import LandingSection from './LandingSection';
+import FateQuestion from './FateQuestion';
+
+// Import realm images
+import realmHuman from '@/assets/realm-human.png';
+import realmElven from '@/assets/realm-elven.png';
+import realmDemon from '@/assets/realm-demon.png';
+
+type GameState = 'landing' | 'exploring' | 'fate';
+type RealmType = 'human' | 'elven' | 'demon';
+
+const InteractiveExperience = () => {
+  const [gameState, setGameState] = useState<GameState>('landing');
+  const [currentRealm, setCurrentRealm] = useState<RealmType>('human');
+  const [isMapOpen, setIsMapOpen] = useState(false);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+
+  const realmsData = {
+    human: {
+      title: 'عالم البشر',
+      description: 'عالم البشر، غارق في أطماعه وصراعاته التي لا تنتهي. الفساد ينتشر كالسم في عروق الممالك، والحروب تلتهم كل من يجرؤ على الحلم بالسلام.',
+      backgroundImage: realmHuman,
+    },
+    elven: {
+      title: 'عالم الجان',
+      description: 'عالم الجان… أسير ماضيه الممزق ودماء أسلافه التي لم تجف بعد. أشباح الموتى تتجول بين الأطلال، والشرف القديم يتحول إلى عبء ثقيل.',
+      backgroundImage: realmElven,
+    },
+    demon: {
+      title: 'أورفالم',
+      description: 'أورفالم، حيث الشياطين لا تعرف سوى الكراهية والفوضى. النار والدمار هما اللغة الوحيدة، والظلام يبتلع كل بصيص أمل.',
+      backgroundImage: realmDemon,
+    },
+  };
+
+  const handleEnterWorld = () => {
+    setIsTransitioning(true);
+    setTimeout(() => {
+      setGameState('exploring');
+      setIsTransitioning(false);
+    }, 800);
+  };
+
+  const handleSelectRealm = (realm: RealmType) => {
+    if (realm === currentRealm) {
+      setIsMapOpen(false);
+      return;
+    }
+
+    setIsTransitioning(true);
+    setIsMapOpen(false);
+
+    setTimeout(() => {
+      setCurrentRealm(realm);
+      setIsTransitioning(false);
+    }, 800);
+  };
+
+  const handlePortalEnter = (realm: string) => {
+    handleSelectRealm(realm as RealmType);
+  };
+
+  const handleOpenFate = () => {
+    setIsTransitioning(true);
+    setTimeout(() => {
+      setGameState('fate');
+      setIsTransitioning(false);
+    }, 800);
+  };
+
+  const handleBackToExploring = () => {
+    setIsTransitioning(true);
+    setTimeout(() => {
+      setGameState('exploring');
+      setIsTransitioning(false);
+    }, 800);
+  };
+
+  // Handle escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsMapOpen(false);
+      }
+      if (e.key === 'm' || e.key === 'M') {
+        if (gameState === 'exploring') {
+          setIsMapOpen(prev => !prev);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [gameState]);
+
+  return (
+    <main className="relative overflow-hidden">
+      {/* Landing */}
+      {gameState === 'landing' && (
+        <div className={cn(
+          'transition-opacity duration-500',
+          isTransitioning && 'opacity-0'
+        )}>
+          <LandingSection onEnter={handleEnterWorld} />
+        </div>
+      )}
+
+      {/* Exploring Realms */}
+      {gameState === 'exploring' && (
+        <div className={cn(
+          'transition-opacity duration-500',
+          isTransitioning && 'opacity-0'
+        )}>
+          <Realm3DScene
+            realm={currentRealm}
+            backgroundImage={realmsData[currentRealm].backgroundImage}
+            title={realmsData[currentRealm].title}
+            description={realmsData[currentRealm].description}
+            onOpenMap={() => setIsMapOpen(true)}
+            onPortalEnter={handlePortalEnter}
+            isActive={!isMapOpen && !isTransitioning}
+          />
+
+          {/* Fate Button */}
+          <button
+            onClick={handleOpenFate}
+            className={cn(
+              'fixed top-4 right-4 z-40',
+              'px-4 py-2 rounded-lg',
+              'bg-secondary/30 border border-ancient-gold/50',
+              'text-ancient-gold hover:text-foreground',
+              'hover:bg-secondary/50 transition-all duration-300',
+              'hover:shadow-glow-purple'
+            )}
+          >
+            <span className="text-sm font-arabic">✦ سؤال المصير</span>
+          </button>
+        </div>
+      )}
+
+      {/* Fate Question */}
+      {gameState === 'fate' && (
+        <div className={cn(
+          'transition-opacity duration-500',
+          isTransitioning && 'opacity-0'
+        )}>
+          <FateQuestion onBackToRealms={handleBackToExploring} />
+        </div>
+      )}
+
+      {/* World Map Overlay */}
+      <WorldMap
+        isOpen={isMapOpen}
+        onClose={() => setIsMapOpen(false)}
+        onSelectRealm={handleSelectRealm}
+        currentRealm={currentRealm}
+      />
+
+      {/* Transition Overlay */}
+      {isTransitioning && (
+        <div className="fixed inset-0 z-[100] bg-black animate-fade-in flex items-center justify-center">
+          <div className="text-4xl animate-glow-pulse">⚔️</div>
+        </div>
+      )}
+    </main>
+  );
+};
+
+export default InteractiveExperience;
