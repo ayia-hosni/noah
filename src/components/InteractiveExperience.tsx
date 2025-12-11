@@ -23,7 +23,7 @@ const InteractiveExperience = () => {
 
   const realmsData = {
     human: {
-      title: 'عالم البشر – The Human World',
+      title: 'عالم البشر',
       description: `عالم عقلاني تحكمه التكنولوجيا والمنظمات السرّية التي تراقب الخوارق.
 لا يعرف أغلب البشر بوجود الجان، لكن الصراع الخفي يقترب من الانفجار.`,
       backgroundImage: realmHuman,
@@ -34,8 +34,9 @@ const InteractiveExperience = () => {
       backgroundImage: realmElven,
     },
     demon: {
-      title: 'أورفالم',
-      description: 'أورفالم، حيث الشياطين لا تعرف سوى الكراهية والفوضى. النار والدمار هما اللغة الوحيدة، والظلام يبتلع كل بصيص أمل.',
+      title: 'عالم أورفالم',
+      description: `أرض محرّمة على الجان وجحيم مفتوح للبشر، لا يجرؤ أحد على دخولها إلا من استعد لمواجهة شياطينها.
+عالم متصدّع تتجمع فيه اللعنات القديمة، ولا ينجو من يعبره إلا من يحمل قوة تتجاوز حدود عالَمه.`,
       backgroundImage: realmDemon,
     },
   };

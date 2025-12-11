@@ -138,7 +138,7 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
                                             <img
                                                 src={character.image}
                                                 alt={character.name}
-                                                className="w-full h-full object-cover"
+                                                className="w-full h-full object-cover object-top"
                                             />
                                         </div>
 
@@ -188,7 +188,7 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
                                 <img
                                     src={selectedCharacter.image}
                                     alt={selectedCharacter.name}
-                                    className="relative w-full aspect-[3/4] md:w-96 md:h-[480px] object-cover rounded-3xl border-2 border-crimson-500/60 shadow-2xl"
+                                    className="relative w-full aspect-[3/4] md:w-96 md:h-[480px] object-cover object-top rounded-3xl border-2 border-crimson-500/60 shadow-2xl"
                                 />
                             </div>
                         </div>
@@ -207,7 +207,7 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
                                     {selectedCharacter.name}
                                 </h1>
                                 <p className="text-purple-300 text-lg md:text-2xl font-arabic">
-                                    {selectedCharacter.power}
+                                    {selectedCharacter.type}
                                 </p>
                             </div>
 
@@ -223,61 +223,31 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
                                 {/* Description */}
                                 <div className="scroll-box">
                                     <h3 className="text-xl md:text-2xl font-bold text-crimson-400 mb-3 md:mb-4 font-arabic">
-                                        نبذة
+                                        الوصف
                                     </h3>
                                     <p className="text-gray-300 leading-relaxed font-arabic text-right text-base md:text-lg">
                                         {selectedCharacter.description}
                                     </p>
                                 </div>
 
-                                {/* Personality - NEW */}
+                                {/* Profession - NEW */}
                                 <div className="scroll-box">
                                     <h3 className="text-xl md:text-2xl font-bold text-purple-400 mb-3 md:mb-4 font-arabic">
-                                        الشخصية
+                                        المهنة
                                     </h3>
                                     <p className="text-gray-300 leading-relaxed font-arabic text-right text-base md:text-lg">
-                                        {selectedCharacter.personality}
+                                        {selectedCharacter.profession}
                                     </p>
                                 </div>
 
-                                {/* Lore */}
+                                {/* Role */}
                                 <div className="scroll-box">
                                     <h3 className="text-xl md:text-2xl font-bold text-crimson-400 mb-3 md:mb-4 font-arabic">
-                                        القصة
-                                    </h3>
-                                    <p className="text-gray-300 leading-relaxed font-arabic text-right text-base md:text-lg">
-                                        {selectedCharacter.lore}
-                                    </p>
-                                </div>
-
-                                {/* Role - NEW */}
-                                <div className="scroll-box">
-                                    <h3 className="text-xl md:text-2xl font-bold text-purple-400 mb-3 md:mb-4 font-arabic">
-                                        الدور في الصراع
+                                        الدور
                                     </h3>
                                     <p className="text-gray-300 leading-relaxed font-arabic text-right text-base md:text-lg">
                                         {selectedCharacter.role}
                                     </p>
-                                </div>
-
-                                {/* Abilities */}
-                                <div className="scroll-box">
-                                    <h3 className="text-xl md:text-2xl font-bold text-crimson-400 mb-4 md:mb-5 font-arabic">
-                                        القدرات
-                                    </h3>
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
-                                        {selectedCharacter.abilities.map((ability, index) => (
-                                            <div
-                                                key={index}
-                                                className="flex items-center gap-3 p-3 md:p-4 bg-gray-950/60 rounded-lg border border-gray-800 hover:border-crimson-500/60 transition-all group"
-                                            >
-                                                <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-crimson-500 group-hover:shadow-[0_0_10px_rgba(220,20,60,0.8)] transition-all" />
-                                                <span className="text-gray-300 font-arabic text-right flex-1 text-base md:text-lg">
-                                                    {ability}
-                                                </span>
-                                            </div>
-                                        ))}
-                                    </div>
                                 </div>
                             </div>
                         </div>

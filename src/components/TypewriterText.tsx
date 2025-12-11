@@ -8,25 +8,29 @@ interface TypewriterTextProps {
   onComplete?: () => void;
 }
 
-const TypewriterText = ({ 
-  text, 
-  speed = 50, 
+const TypewriterText = ({
+  text,
+  speed = 50,
   delay = 0,
   className = '',
-  onComplete 
+  onComplete
 }: TypewriterTextProps) => {
   const [displayedText, setDisplayedText] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [started, setStarted] = useState(false);
 
   useEffect(() => {
+    setDisplayedText('');
+    setStarted(false);
+    setIsTyping(false);
+
     const delayTimer = setTimeout(() => {
       setStarted(true);
       setIsTyping(true);
     }, delay);
 
     return () => clearTimeout(delayTimer);
-  }, [delay]);
+  }, [delay, text]);
 
   useEffect(() => {
     if (!started) return;
