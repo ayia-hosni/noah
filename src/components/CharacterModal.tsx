@@ -84,16 +84,16 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
 
             {/* Modal Content Container */}
             <div
-                className="relative w-[95vw] h-[90vh] max-w-[1600px] flex flex-row-reverse rounded-2xl overflow-hidden shadow-2xl"
+                className="relative w-[95vw] h-[90vh] max-w-[1600px] flex flex-col md:flex-row-reverse rounded-2xl overflow-hidden shadow-2xl"
                 onClick={(e) => e.stopPropagation()}
                 style={{
                     background: 'linear-gradient(135deg, #0a0a0f 0%, #1a0a2e 50%, #0d0015 100%)'
                 }}
             >
-                {/* Sidebar - Character List (RIGHT SIDE for RTL) */}
-                <div className="w-72 bg-gradient-to-b from-gray-950 via-purple-950/20 to-black border-l border-crimson-600/20 overflow-y-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-crimson-600/50">
-                    <div className="p-5">
-                        <h2 className="text-2xl font-bold text-crimson-400 mb-6 font-arabic text-center drop-shadow-[0_0_10px_rgba(220,20,60,0.5)]">
+                {/* Sidebar - Character List (RIGHT SIDE for RTL desktop, TOP for mobile) */}
+                <div className="w-full md:w-80 h-[35vh] md:h-full flex-shrink-0 bg-gradient-to-b from-gray-950 via-purple-950/20 to-black border-b md:border-b-0 md:border-l border-crimson-600/20 overflow-y-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-crimson-600/50">
+                    <div className="p-4 md:p-5">
+                        <h2 className="text-xl md:text-2xl font-bold text-crimson-400 mb-4 md:mb-6 font-arabic text-center drop-shadow-[0_0_10px_rgba(220,20,60,0.5)]">
                             شخصيات القصة
                         </h2>
 
@@ -106,7 +106,7 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
                                         key={character.id}
                                         onClick={() => handleCharacterSelect(character)}
                                         className={cn(
-                                            'w-full p-4 rounded-lg transition-all duration-300 relative',
+                                            'w-full p-3 md:p-4 rounded-lg transition-all duration-300 relative',
                                             'flex items-center gap-3 group',
                                             'border',
                                             isSelected
@@ -129,7 +129,7 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
 
                                         {/* Character Thumbnail */}
                                         <div className={cn(
-                                            'w-14 h-14 rounded-lg overflow-hidden flex-shrink-0',
+                                            'w-12 h-12 md:w-14 md:h-14 rounded-lg overflow-hidden flex-shrink-0',
                                             'ring-2 transition-all duration-300',
                                             isSelected
                                                 ? 'ring-crimson-500 shadow-[0_0_20px_rgba(220,20,60,0.6)]'
@@ -145,14 +145,14 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
                                         {/* Character Name */}
                                         <div className="flex-1 text-right">
                                             <p className={cn(
-                                                'font-arabic font-bold text-base transition-colors',
+                                                'font-arabic font-bold text-sm md:text-base transition-colors',
                                                 isSelected
                                                     ? 'text-crimson-300'
                                                     : 'text-gray-300 group-hover:text-crimson-400'
                                             )}>
                                                 {character.name}
                                             </p>
-                                            <p className="text-xs text-gray-500 font-arabic mt-0.5">
+                                            <p className="text-[10px] md:text-xs text-gray-500 font-arabic mt-0.5">
                                                 {character.realm}
                                             </p>
                                         </div>
@@ -164,41 +164,41 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
                 </div>
 
                 {/* Main Content - Character Details (LEFT SIDE for RTL) */}
-                <div className="flex-1 bg-gradient-to-br from-black via-purple-950/10 to-black overflow-y-auto relative">
+                <div className="flex-1 bg-gradient-to-br from-black via-purple-950/10 to-black overflow-y-auto relative h-[55vh] md:h-full">
                     {/* Close Button */}
                     <button
                         onClick={onClose}
-                        className="absolute top-6 left-6 z-20 p-3 rounded-lg bg-gray-900/80 hover:bg-crimson-600/30 border border-gray-800 hover:border-crimson-500 transition-all duration-300 group backdrop-blur-sm"
+                        className="absolute top-4 left-4 md:top-6 md:left-6 z-20 p-2 md:p-3 rounded-lg bg-gray-900/80 hover:bg-crimson-600/30 border border-gray-800 hover:border-crimson-500 transition-all duration-300 group backdrop-blur-sm"
                     >
-                        <X className="w-6 h-6 text-gray-400 group-hover:text-crimson-400 transition-colors" />
+                        <X className="w-5 h-5 md:w-6 md:h-6 text-gray-400 group-hover:text-crimson-400 transition-colors" />
                     </button>
 
                     {/* Content with Crossfade Animation */}
                     <div
                         className={cn(
-                            'p-10 transition-opacity duration-300',
+                            'p-4 md:p-10 transition-opacity duration-300',
                             isContentAnimating && 'opacity-0'
                         )}
                     >
                         {/* Character Image */}
-                        <div className="mb-10 flex justify-center">
-                            <div className="relative group">
+                        <div className="mb-6 md:mb-10 flex justify-center">
+                            <div className="relative group w-full max-w-sm md:max-w-none md:w-auto">
                                 {/* Glow Effect */}
                                 <div className="absolute inset-0 bg-gradient-to-b from-crimson-600/30 to-purple-600/30 rounded-3xl blur-3xl group-hover:blur-[60px] transition-all duration-700" />
                                 <img
                                     src={selectedCharacter.image}
                                     alt={selectedCharacter.name}
-                                    className="relative w-96 h-[480px] object-cover rounded-3xl border-2 border-crimson-500/60 shadow-2xl"
+                                    className="relative w-full aspect-[3/4] md:w-96 md:h-[480px] object-cover rounded-3xl border-2 border-crimson-500/60 shadow-2xl"
                                 />
                             </div>
                         </div>
 
                         {/* Character Info */}
-                        <div className="max-w-4xl mx-auto space-y-8">
+                        <div className="max-w-4xl mx-auto space-y-6 md:space-y-8 pb-10">
                             {/* Name & Title */}
-                            <div className="text-center space-y-3 pb-6 border-b border-crimson-600/30">
+                            <div className="text-center space-y-2 md:space-y-3 pb-4 md:pb-6 border-b border-crimson-600/30">
                                 <h1
-                                    className="text-6xl font-bold font-fantasy drop-shadow-[0_0_20px_rgba(220,20,60,0.7)]"
+                                    className="text-4xl md:text-6xl font-bold font-fantasy drop-shadow-[0_0_20px_rgba(220,20,60,0.7)]"
                                     style={{
                                         color: '#DC143C',
                                         textShadow: '0 0 30px rgba(220, 20, 60, 0.8), 0 0 60px rgba(220, 20, 60, 0.4)'
@@ -206,73 +206,73 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
                                 >
                                     {selectedCharacter.name}
                                 </h1>
-                                <p className="text-purple-300 text-2xl font-arabic">
+                                <p className="text-purple-300 text-lg md:text-2xl font-arabic">
                                     {selectedCharacter.power}
                                 </p>
                             </div>
 
                             {/* Realm Badge */}
                             <div className="flex justify-center">
-                                <span className="px-8 py-3 bg-gradient-to-r from-crimson-600/30 to-purple-600/30 border-2 border-crimson-500/60 rounded-full text-crimson-300 font-arabic text-lg shadow-[0_0_20px_rgba(220,20,60,0.4)]">
+                                <span className="px-6 py-2 md:px-8 md:py-3 bg-gradient-to-r from-crimson-600/30 to-purple-600/30 border-2 border-crimson-500/60 rounded-full text-crimson-300 font-arabic text-base md:text-lg shadow-[0_0_20px_rgba(220,20,60,0.4)]">
                                     {selectedCharacter.realm}
                                 </span>
                             </div>
 
                             {/* Scroll-like Info Boxes */}
-                            <div className="space-y-6">
+                            <div className="space-y-4 md:space-y-6">
                                 {/* Description */}
                                 <div className="scroll-box">
-                                    <h3 className="text-2xl font-bold text-crimson-400 mb-4 font-arabic">
+                                    <h3 className="text-xl md:text-2xl font-bold text-crimson-400 mb-3 md:mb-4 font-arabic">
                                         نبذة
                                     </h3>
-                                    <p className="text-gray-300 leading-relaxed font-arabic text-right text-lg">
+                                    <p className="text-gray-300 leading-relaxed font-arabic text-right text-base md:text-lg">
                                         {selectedCharacter.description}
                                     </p>
                                 </div>
 
                                 {/* Personality - NEW */}
                                 <div className="scroll-box">
-                                    <h3 className="text-2xl font-bold text-purple-400 mb-4 font-arabic">
+                                    <h3 className="text-xl md:text-2xl font-bold text-purple-400 mb-3 md:mb-4 font-arabic">
                                         الشخصية
                                     </h3>
-                                    <p className="text-gray-300 leading-relaxed font-arabic text-right text-lg">
+                                    <p className="text-gray-300 leading-relaxed font-arabic text-right text-base md:text-lg">
                                         {selectedCharacter.personality}
                                     </p>
                                 </div>
 
                                 {/* Lore */}
                                 <div className="scroll-box">
-                                    <h3 className="text-2xl font-bold text-crimson-400 mb-4 font-arabic">
+                                    <h3 className="text-xl md:text-2xl font-bold text-crimson-400 mb-3 md:mb-4 font-arabic">
                                         القصة
                                     </h3>
-                                    <p className="text-gray-300 leading-relaxed font-arabic text-right text-lg">
+                                    <p className="text-gray-300 leading-relaxed font-arabic text-right text-base md:text-lg">
                                         {selectedCharacter.lore}
                                     </p>
                                 </div>
 
                                 {/* Role - NEW */}
                                 <div className="scroll-box">
-                                    <h3 className="text-2xl font-bold text-purple-400 mb-4 font-arabic">
+                                    <h3 className="text-xl md:text-2xl font-bold text-purple-400 mb-3 md:mb-4 font-arabic">
                                         الدور في الصراع
                                     </h3>
-                                    <p className="text-gray-300 leading-relaxed font-arabic text-right text-lg">
+                                    <p className="text-gray-300 leading-relaxed font-arabic text-right text-base md:text-lg">
                                         {selectedCharacter.role}
                                     </p>
                                 </div>
 
                                 {/* Abilities */}
                                 <div className="scroll-box">
-                                    <h3 className="text-2xl font-bold text-crimson-400 mb-5 font-arabic">
+                                    <h3 className="text-xl md:text-2xl font-bold text-crimson-400 mb-4 md:mb-5 font-arabic">
                                         القدرات
                                     </h3>
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
                                         {selectedCharacter.abilities.map((ability, index) => (
                                             <div
                                                 key={index}
-                                                className="flex items-center gap-3 p-4 bg-gray-950/60 rounded-lg border border-gray-800 hover:border-crimson-500/60 transition-all group"
+                                                className="flex items-center gap-3 p-3 md:p-4 bg-gray-950/60 rounded-lg border border-gray-800 hover:border-crimson-500/60 transition-all group"
                                             >
-                                                <div className="w-2 h-2 rounded-full bg-crimson-500 group-hover:shadow-[0_0_10px_rgba(220,20,60,0.8)] transition-all" />
-                                                <span className="text-gray-300 font-arabic text-right flex-1 text-lg">
+                                                <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-crimson-500 group-hover:shadow-[0_0_10px_rgba(220,20,60,0.8)] transition-all" />
+                                                <span className="text-gray-300 font-arabic text-right flex-1 text-base md:text-lg">
                                                     {ability}
                                                 </span>
                                             </div>
