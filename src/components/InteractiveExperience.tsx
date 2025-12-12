@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 import Realm3DScene from './Realm3DScene';
 import WorldMap from './WorldMap';
 import LandingSection from './LandingSection';
-import FateQuestion from './FateQuestion';
+import AboutBook from './AboutBook';
 import CharacterModal from './CharacterModal';
 
 // Import realm images
@@ -173,7 +173,7 @@ const InteractiveExperience = () => {
               'hover:shadow-glow-purple'
             )}
           >
-            <span className="text-sm font-arabic">✦ سؤال المصير</span>
+            <span className="text-sm font-arabic">📖 عن الكتاب</span>
           </button>
         </div>
       )}
@@ -184,7 +184,7 @@ const InteractiveExperience = () => {
           'transition-opacity duration-500',
           isTransitioning && 'opacity-0'
         )}>
-          <FateQuestion onBackToRealms={handleBackToExploring} />
+          <AboutBook onBackToRealms={handleBackToExploring} />
         </div>
       )}
 
