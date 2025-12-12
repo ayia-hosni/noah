@@ -81,32 +81,67 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
       {/* Content Container */}
       <div className="relative z-10 flex flex-col items-center justify-center text-center px-4 max-w-5xl mx-auto">
 
-        {/* Animated GIF with enhanced glow ring */}
-        <div className="relative w-72 h-72 md:w-96 md:h-96 lg:w-[28rem] lg:h-[28rem] mb-8">
-          {/* Outer glow ring */}
+        {/* Animated Creature with enhanced effects */}
+        <div className="relative w-80 h-80 md:w-[26rem] md:h-[26rem] lg:w-[32rem] lg:h-[32rem] mb-10">
+          {/* Pulsing energy field */}
           <div
-            className="absolute inset-0 rounded-full"
+            className="absolute inset-[-20%] rounded-full blur-3xl"
             style={{
-              background: 'radial-gradient(circle, transparent 40%, rgba(255, 20, 147, 0.15) 60%, transparent 70%)',
-              animation: 'pulseGlow 3s ease-in-out infinite',
+              background: 'radial-gradient(circle, rgba(255, 20, 147, 0.4) 0%, rgba(138, 43, 226, 0.2) 40%, transparent 70%)',
+              animation: 'energyPulse 4s ease-in-out infinite',
+            }}
+          />
+          {/* Rotating outer aura */}
+          <div
+            className="absolute inset-[-10%] rounded-full"
+            style={{
+              background: 'conic-gradient(from 0deg, transparent, rgba(255, 20, 147, 0.3), transparent, rgba(138, 43, 226, 0.3), transparent)',
+              animation: 'rotateAura 12s linear infinite',
+              filter: 'blur(20px)',
             }}
           />
           {/* Inner glow ring */}
           <div
-            className="absolute inset-4 rounded-full"
+            className="absolute inset-0 rounded-full"
             style={{
-              background: 'radial-gradient(circle, transparent 50%, rgba(138, 43, 226, 0.2) 70%, transparent 85%)',
-              animation: 'pulseGlow 3s ease-in-out infinite 0.5s',
+              background: 'radial-gradient(circle, transparent 45%, rgba(255, 20, 147, 0.25) 55%, rgba(138, 43, 226, 0.15) 70%, transparent 85%)',
+              animation: 'pulseGlow 3s ease-in-out infinite',
             }}
           />
+          {/* Dark center blend */}
+          <div
+            className="absolute inset-[15%] rounded-full blur-xl"
+            style={{
+              background: 'radial-gradient(circle, rgba(0,0,0,0.6) 0%, transparent 70%)',
+            }}
+          />
+          {/* Creature image with blend mode to remove white edges */}
           <img
             src={animatedGif}
             alt="Dragon Animation"
             className="w-full h-full object-contain relative z-10"
             style={{
-              filter: 'drop-shadow(0 0 40px rgba(255, 20, 147, 0.7)) drop-shadow(0 0 80px rgba(138, 43, 226, 0.6))',
+              filter: 'drop-shadow(0 0 30px rgba(255, 20, 147, 0.8)) drop-shadow(0 0 60px rgba(138, 43, 226, 0.7)) drop-shadow(0 0 100px rgba(0, 0, 0, 0.9))',
+              mixBlendMode: 'lighten',
             }}
           />
+          {/* Ember particles around creature */}
+          <div className="absolute inset-0 z-20 pointer-events-none">
+            {[...Array(8)].map((_, i) => (
+              <div
+                key={i}
+                className="absolute w-1.5 h-1.5 rounded-full"
+                style={{
+                  background: i % 2 === 0 ? '#ff1493' : '#8a2be2',
+                  left: `${50 + 35 * Math.cos((i * Math.PI * 2) / 8)}%`,
+                  top: `${50 + 35 * Math.sin((i * Math.PI * 2) / 8)}%`,
+                  boxShadow: `0 0 8px ${i % 2 === 0 ? 'rgba(255, 20, 147, 0.8)' : 'rgba(138, 43, 226, 0.8)'}`,
+                  animation: `orbitParticle ${6 + i * 0.5}s linear infinite`,
+                  animationDelay: `${i * 0.3}s`,
+                }}
+              />
+            ))}
+          </div>
         </div>
 
         {/* Main Title - "ابن عالمين" */}
@@ -129,19 +164,19 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
         </div>
 
         {/* Subtitle - "أسطورة العهد والنار" */}
-        <div className="mb-10">
+        <div className="mb-12">
           <p
             className="text-2xl md:text-3xl lg:text-4xl font-semibold"
             style={{
               fontFamily: "'SC_REHAN', 'Amiri', serif",
               color: '#ff1493',
-              textShadow: '0 0 20px rgba(255, 20, 147, 0.8), 0 0 40px rgba(138, 43, 226, 0.6), 0 3px 15px rgba(0, 0, 0, 0.9)',
-              letterSpacing: '0.15em',
+              letterSpacing: '0.18em',
+              animation: 'subtitleGlow 3s ease-in-out infinite',
             }}
           >
             <TypewriterText
-              text="أسطورة العهد والنار"
-              speed={80}
+              text="✦ أسطورة العهد والنار ✦"
+              speed={70}
               onComplete={() => setShowButton(true)}
             />
           </p>
@@ -208,25 +243,42 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
           100% { transform: translateY(-120vh) scale(0.3); opacity: 0; }
         }
         @keyframes pulseGlow {
-          0%, 100% { transform: scale(1); opacity: 0.5; }
+          0%, 100% { transform: scale(1); opacity: 0.6; }
+          50% { transform: scale(1.15); opacity: 1; }
+        }
+        @keyframes energyPulse {
+          0%, 100% { transform: scale(0.9); opacity: 0.5; }
           50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        @keyframes rotateAura {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+        @keyframes orbitParticle {
+          0% { transform: rotate(0deg) translateX(5px) rotate(0deg); opacity: 0.8; }
+          50% { opacity: 1; }
+          100% { transform: rotate(360deg) translateX(5px) rotate(-360deg); opacity: 0.8; }
         }
         @keyframes titleGlow {
           0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.4)) drop-shadow(0 6px 25px rgba(0, 0, 0, 0.9)); }
-          50% { filter: drop-shadow(0 0 35px rgba(255, 255, 255, 0.6)) drop-shadow(0 6px 25px rgba(0, 0, 0, 0.9)); }
+          50% { filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.7)) drop-shadow(0 0 60px rgba(255, 20, 147, 0.4)) drop-shadow(0 6px 25px rgba(0, 0, 0, 0.9)); }
         }
         @keyframes fogDrift {
-          0% { transform: translateX(-20%); }
-          50% { transform: translateX(20%); }
-          100% { transform: translateX(-20%); }
+          0% { transform: translateX(-30%) skewX(-5deg); }
+          50% { transform: translateX(30%) skewX(5deg); }
+          100% { transform: translateX(-30%) skewX(-5deg); }
         }
         @keyframes badgePulse {
-          0%, 100% { box-shadow: 0 0 25px rgba(255, 20, 147, 0.5), inset 0 0 20px rgba(138, 43, 226, 0.2); }
-          50% { box-shadow: 0 0 35px rgba(255, 20, 147, 0.7), inset 0 0 25px rgba(138, 43, 226, 0.3); }
+          0%, 100% { box-shadow: 0 0 25px rgba(255, 20, 147, 0.5), inset 0 0 20px rgba(138, 43, 226, 0.2); transform: scale(1); }
+          50% { box-shadow: 0 0 40px rgba(255, 20, 147, 0.8), inset 0 0 30px rgba(138, 43, 226, 0.4); transform: scale(1.05); }
         }
         @keyframes slowZoom {
           0% { transform: scale(1); }
-          100% { transform: scale(1.08); }
+          100% { transform: scale(1.1); }
+        }
+        @keyframes subtitleGlow {
+          0%, 100% { text-shadow: 0 0 20px rgba(255, 20, 147, 0.8), 0 0 40px rgba(138, 43, 226, 0.6), 0 3px 15px rgba(0, 0, 0, 0.9); }
+          50% { text-shadow: 0 0 30px rgba(255, 20, 147, 1), 0 0 60px rgba(138, 43, 226, 0.8), 0 0 80px rgba(255, 20, 147, 0.5), 0 3px 15px rgba(0, 0, 0, 0.9); }
         }
       `}</style>
     </section>
