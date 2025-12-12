@@ -1,64 +1,234 @@
 import { useState, useEffect } from 'react';
 import TypewriterText from './TypewriterText';
-import ParticleBackground from './ParticleBackground';
-import MagicalScrollBox from './MagicalScrollBox';
+import heroBg from '@/assets/hero-bg.jpg';
+import animatedGif from '@/assets/output-onlinegiftools (2).gif';
 
 interface LandingSectionProps {
   onEnter: () => void;
 }
 
+// Floating particle component
+const FloatingParticle = ({ delay, duration, size, left }: { delay: number; duration: number; size: number; left: number }) => (
+  <div
+    className="absolute rounded-full opacity-0"
+    style={{
+      width: size,
+      height: size,
+      left: `${left}%`,
+      bottom: '-10%',
+      background: `radial-gradient(circle, rgba(255, 20, 147, 0.8) 0%, rgba(138, 43, 226, 0.4) 50%, transparent 100%)`,
+      animation: `floatUp ${duration}s ease-in-out ${delay}s infinite`,
+      boxShadow: '0 0 10px rgba(255, 20, 147, 0.6)',
+    }}
+  />
+);
+
 const LandingSection = ({ onEnter }: LandingSectionProps) => {
   const [showButton, setShowButton] = useState(false);
+  const [particles] = useState(() =>
+    Array.from({ length: 20 }, (_, i) => ({
+      id: i,
+      delay: Math.random() * 5,
+      duration: 8 + Math.random() * 6,
+      size: 4 + Math.random() * 8,
+      left: Math.random() * 100,
+    }))
+  );
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-void">
-      {/* Background Blur Layer */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_hsl(280_40%_10%_/_0.4)_0%,_transparent_70%)]" />
-      
-      {/* Smoke/Fog Animation */}
-      <div className="absolute inset-0 opacity-30">
-        <div 
-          className="absolute inset-0 bg-gradient-to-t from-transparent via-secondary/10 to-transparent smoke-layer"
-          style={{ filter: 'blur(40px)' }}
+    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
+      {/* Background Image Layer */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src={heroBg}
+          alt="Background"
+          className="w-full h-full object-cover"
+          style={{ animation: 'slowZoom 30s ease-in-out infinite alternate' }}
+        />
+        {/* Multi-layer overlay for depth */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-purple-950/50 to-black/90" />
+        <div className="absolute inset-0 bg-gradient-radial from-transparent via-purple-900/20 to-black/60" />
+      </div>
+
+      {/* Animated fog layers */}
+      <div className="absolute inset-0 z-[1] pointer-events-none overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-20"
+          style={{
+            background: 'linear-gradient(90deg, transparent, rgba(138, 43, 226, 0.3), transparent)',
+            animation: 'fogDrift 15s ease-in-out infinite',
+          }}
+        />
+        <div
+          className="absolute inset-0 opacity-15"
+          style={{
+            background: 'linear-gradient(270deg, transparent, rgba(255, 20, 147, 0.2), transparent)',
+            animation: 'fogDrift 20s ease-in-out infinite reverse',
+          }}
         />
       </div>
-      
-      {/* Floating Particles */}
-      <ParticleBackground count={60} type="dust" />
-      
-      {/* Vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_hsl(260_40%_3%)_100%)]" />
-      
-      {/* Content */}
-      <div className="relative z-10 text-center px-4 max-w-3xl mx-auto">
-        <MagicalScrollBox className="mb-8">
-          <h1 className="title-fantasy text-4xl md:text-6xl lg:text-7xl mb-8 text-foreground">
-            <span className="text-primary">ابن</span>{' '}
-            <span className="text-secondary-glow">عالَمَين</span>
+
+      {/* Floating particles */}
+      <div className="absolute inset-0 z-[2] pointer-events-none overflow-hidden">
+        {particles.map((p) => (
+          <FloatingParticle key={p.id} {...p} />
+        ))}
+      </div>
+
+      {/* Vignette for focus */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_20%,_rgba(0,0,0,0.8)_100%)] z-[3]" />
+
+      {/* Content Container */}
+      <div className="relative z-10 flex flex-col items-center justify-center text-center px-4 max-w-5xl mx-auto">
+
+        {/* Animated GIF with enhanced glow ring */}
+        <div className="relative w-72 h-72 md:w-96 md:h-96 lg:w-[28rem] lg:h-[28rem] mb-8">
+          {/* Outer glow ring */}
+          <div
+            className="absolute inset-0 rounded-full"
+            style={{
+              background: 'radial-gradient(circle, transparent 40%, rgba(255, 20, 147, 0.15) 60%, transparent 70%)',
+              animation: 'pulseGlow 3s ease-in-out infinite',
+            }}
+          />
+          {/* Inner glow ring */}
+          <div
+            className="absolute inset-4 rounded-full"
+            style={{
+              background: 'radial-gradient(circle, transparent 50%, rgba(138, 43, 226, 0.2) 70%, transparent 85%)',
+              animation: 'pulseGlow 3s ease-in-out infinite 0.5s',
+            }}
+          />
+          <img
+            src={animatedGif}
+            alt="Dragon Animation"
+            className="w-full h-full object-contain relative z-10"
+            style={{
+              filter: 'drop-shadow(0 0 40px rgba(255, 20, 147, 0.7)) drop-shadow(0 0 80px rgba(138, 43, 226, 0.6))',
+            }}
+          />
+        </div>
+
+        {/* Main Title - "ابن عالمين" */}
+        <div className="mb-6">
+          <h1
+            className="text-7xl md:text-8xl lg:text-9xl font-bold tracking-wide"
+            style={{
+              fontFamily: "'SC_REHAN', 'Amiri', serif",
+              background: 'linear-gradient(180deg, #ffffff 0%, #f0e6ff 40%, #e6b3ff 70%, #d8bfd8 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+              filter: 'drop-shadow(0 0 20px rgba(255, 255, 255, 0.4)) drop-shadow(0 6px 25px rgba(0, 0, 0, 0.9))',
+              letterSpacing: '0.08em',
+              animation: 'titleGlow 4s ease-in-out infinite',
+            }}
+          >
+            ابن عالمين
           </h1>
-          
-          <p className="text-xl md:text-2xl text-foreground/90 leading-relaxed font-arabic">
-            <TypewriterText 
-              text="ثلاثة عوالم تقف جميعُها على حافة الانهيار…"
-              speed={60}
+        </div>
+
+        {/* Subtitle - "أسطورة العهد والنار" */}
+        <div className="mb-10">
+          <p
+            className="text-2xl md:text-3xl lg:text-4xl font-semibold"
+            style={{
+              fontFamily: "'SC_REHAN', 'Amiri', serif",
+              color: '#ff1493',
+              textShadow: '0 0 20px rgba(255, 20, 147, 0.8), 0 0 40px rgba(138, 43, 226, 0.6), 0 3px 15px rgba(0, 0, 0, 0.9)',
+              letterSpacing: '0.15em',
+            }}
+          >
+            <TypewriterText
+              text="أسطورة العهد والنار"
+              speed={80}
               onComplete={() => setShowButton(true)}
             />
           </p>
-        </MagicalScrollBox>
-        
+        </div>
+
+        {/* Decorative Text - "رواية" */}
+        <div className="absolute top-8 right-8 md:right-16">
+          <div
+            className="px-5 py-2.5 rounded-full border-2 backdrop-blur-sm"
+            style={{
+              fontFamily: "'SC_REHAN', 'Amiri', serif",
+              color: '#ff1493',
+              borderColor: 'rgba(255, 20, 147, 0.7)',
+              background: 'rgba(0, 0, 0, 0.3)',
+              textShadow: '0 0 15px rgba(255, 20, 147, 0.8)',
+              boxShadow: '0 0 25px rgba(255, 20, 147, 0.5), inset 0 0 20px rgba(138, 43, 226, 0.2)',
+              fontSize: '1.25rem',
+              animation: 'badgePulse 3s ease-in-out infinite',
+            }}
+          >
+            رواية
+          </div>
+        </div>
+
         {/* Enter Button */}
         <div className={`transition-all duration-1000 ${showButton ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <button
             onClick={onEnter}
-            className="btn-mystical rounded-lg text-foreground transition-all duration-300"
+            className="group relative px-12 py-5 text-2xl font-bold rounded-xl overflow-hidden cursor-pointer"
+            style={{
+              fontFamily: "'SC_REHAN', 'Amiri', serif",
+              background: 'linear-gradient(135deg, #2d0a30 0%, #5c1a5c 30%, #8b008b 60%, #a020f0 100%)',
+              border: '2px solid rgba(255, 20, 147, 0.8)',
+              color: '#ffffff',
+              textShadow: '0 0 15px rgba(255, 20, 147, 0.9)',
+              boxShadow: '0 0 30px rgba(255, 20, 147, 0.6), 0 0 60px rgba(138, 43, 226, 0.4), inset 0 0 30px rgba(255, 20, 147, 0.1)',
+              transition: 'all 0.4s ease',
+            }}
           >
-            <span className="relative z-10 font-arabic">ادخل العالم</span>
+            <span className="relative z-10">ادخل العالم ✦</span>
+            <div
+              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"
+            />
+            <div
+              className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              style={{
+                background: 'radial-gradient(circle at center, rgba(255, 20, 147, 0.3) 0%, transparent 70%)',
+              }}
+            />
           </button>
         </div>
+
       </div>
-      
+
       {/* Bottom Gradient Fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-black via-black/80 to-transparent z-[4]" />
+
+      {/* CSS Animations */}
+      <style>{`
+        @keyframes floatUp {
+          0% { transform: translateY(0) scale(1); opacity: 0; }
+          10% { opacity: 0.8; }
+          90% { opacity: 0.3; }
+          100% { transform: translateY(-120vh) scale(0.3); opacity: 0; }
+        }
+        @keyframes pulseGlow {
+          0%, 100% { transform: scale(1); opacity: 0.5; }
+          50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        @keyframes titleGlow {
+          0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.4)) drop-shadow(0 6px 25px rgba(0, 0, 0, 0.9)); }
+          50% { filter: drop-shadow(0 0 35px rgba(255, 255, 255, 0.6)) drop-shadow(0 6px 25px rgba(0, 0, 0, 0.9)); }
+        }
+        @keyframes fogDrift {
+          0% { transform: translateX(-20%); }
+          50% { transform: translateX(20%); }
+          100% { transform: translateX(-20%); }
+        }
+        @keyframes badgePulse {
+          0%, 100% { box-shadow: 0 0 25px rgba(255, 20, 147, 0.5), inset 0 0 20px rgba(138, 43, 226, 0.2); }
+          50% { box-shadow: 0 0 35px rgba(255, 20, 147, 0.7), inset 0 0 25px rgba(138, 43, 226, 0.3); }
+        }
+        @keyframes slowZoom {
+          0% { transform: scale(1); }
+          100% { transform: scale(1.08); }
+        }
+      `}</style>
     </section>
   );
 };
