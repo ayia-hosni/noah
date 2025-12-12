@@ -17,10 +17,10 @@ interface ParticleBackgroundProps {
   className?: string;
 }
 
-const ParticleBackground = ({ 
-  count = 50, 
+const ParticleBackground = ({
+  count = 30, // Reduced from 50 for better performance
   type = 'dust',
-  className = '' 
+  className = ''
 }: ParticleBackgroundProps) => {
   const [particles, setParticles] = useState<Particle[]>([]);
 
@@ -61,11 +61,14 @@ const ParticleBackground = ({
             animationDuration: `${particle.duration}s`,
             animationDelay: `${particle.delay}s`,
             filter: type === 'ember' ? 'blur(1px)' : 'none',
-            boxShadow: type === 'ember' 
-              ? `0 0 ${particle.size * 2}px ${particle.color}` 
+            boxShadow: type === 'ember'
+              ? `0 0 ${particle.size * 2}px ${particle.color}`
               : type === 'magic'
-              ? `0 0 ${particle.size}px ${particle.color}`
-              : 'none',
+                ? `0 0 ${particle.size}px ${particle.color}`
+                : 'none',
+            willChange: 'transform, opacity',
+            transform: 'translateZ(0)',
+            backfaceVisibility: 'hidden',
           }}
         />
       ))}

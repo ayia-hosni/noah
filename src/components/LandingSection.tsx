@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import TypewriterText from './TypewriterText';
 import heroBg from '@/assets/hero-bg.jpg';
 import animatedGif from '@/assets/output-onlinegiftools.gif';
@@ -8,10 +8,10 @@ interface LandingSectionProps {
 }
 
 // Enhanced floating particle with trails
-const FloatingParticle = ({ delay, duration, size, left, type }: { 
-  delay: number; 
-  duration: number; 
-  size: number; 
+const FloatingParticle = ({ delay, duration, size, left, type }: {
+  delay: number;
+  duration: number;
+  size: number;
   left: number;
   type: 'ember' | 'magic' | 'dust';
 }) => {
@@ -20,7 +20,7 @@ const FloatingParticle = ({ delay, duration, size, left, type }: {
     magic: 'radial-gradient(circle, rgba(180, 100, 255, 0.8) 0%, rgba(255, 20, 147, 0.4) 50%, transparent 100%)',
     dust: 'radial-gradient(circle, rgba(255, 255, 255, 0.6) 0%, rgba(200, 180, 255, 0.3) 50%, transparent 100%)',
   };
-  
+
   const glows = {
     ember: '0 0 12px rgba(255, 80, 50, 0.8), 0 0 25px rgba(255, 50, 30, 0.4)',
     magic: '0 0 10px rgba(180, 100, 255, 0.7), 0 0 20px rgba(255, 20, 147, 0.4)',
@@ -38,6 +38,9 @@ const FloatingParticle = ({ delay, duration, size, left, type }: {
         background: colors[type],
         animation: `floatUp ${duration}s ease-out ${delay}s infinite`,
         boxShadow: glows[type],
+        willChange: 'transform, opacity',
+        transform: 'translateZ(0)',
+        backfaceVisibility: 'hidden',
       }}
     />
   );
@@ -46,10 +49,10 @@ const FloatingParticle = ({ delay, duration, size, left, type }: {
 // Lightning effect component
 const Lightning = ({ active }: { active: boolean }) => {
   if (!active) return null;
-  
+
   return (
     <div className="absolute inset-0 pointer-events-none z-[5]">
-      <div 
+      <div
         className="absolute inset-0 bg-white/5"
         style={{ animation: 'lightningFlash 0.15s ease-out' }}
       />
@@ -62,7 +65,7 @@ const FloatingRune = ({ index }: { index: number }) => {
   const runes = ['ᚠ', 'ᚢ', 'ᚦ', 'ᚨ', 'ᚱ', 'ᚲ', 'ᚷ', 'ᚹ'];
   const angle = (index * 360) / 8;
   const radius = 42 + (index % 3) * 5;
-  
+
   return (
     <div
       className="absolute text-xs md:text-sm font-bold"
@@ -87,7 +90,7 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
   const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 });
 
   // Generate particles with different types
-  const particles = useMemo(() => 
+  const particles = useMemo(() =>
     Array.from({ length: 35 }, (_, i) => ({
       id: i,
       delay: Math.random() * 8,
@@ -96,7 +99,7 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
       left: Math.random() * 100,
       type: ['ember', 'magic', 'dust'][Math.floor(Math.random() * 3)] as 'ember' | 'magic' | 'dust',
     })),
-  []);
+    []);
 
   // Random lightning effect
   useEffect(() => {
@@ -104,26 +107,42 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
       setLightning(true);
       setTimeout(() => setLightning(false), 150);
     };
-    
+
     const interval = setInterval(() => {
       if (Math.random() > 0.7) triggerLightning();
     }, 5000);
-    
+
     return () => clearInterval(interval);
   }, []);
 
-  // Mouse parallax effect
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePos({
-        x: e.clientX / window.innerWidth,
-        y: e.clientY / window.innerHeight,
-      });
-    };
-    
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+  // Throttled mouse parallax effect
+  const throttledMouseMove = useCallback((e: MouseEvent) => {
+    setMousePos({
+      x: e.clientX / window.innerWidth,
+      y: e.clientY / window.innerHeight,
+    });
   }, []);
+
+  // Mouse parallax effect with throttling
+  useEffect(() => {
+    let rafId: number;
+    let lastTime = 0;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const now = performance.now();
+      if (now - lastTime < 16) return; // Throttle to ~60fps
+      lastTime = now;
+
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => throttledMouseMove(e));
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [throttledMouseMove]);
 
   const parallaxX = (mousePos.x - 0.5) * 20;
   const parallaxY = (mousePos.y - 0.5) * 20;
@@ -131,18 +150,23 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[hsl(var(--void-black))]">
       {/* Background Image with Parallax */}
-      <div 
+      <div
         className="absolute inset-0 z-0"
         style={{
           transform: `translate(${parallaxX * 0.3}px, ${parallaxY * 0.3}px) scale(1.1)`,
           transition: 'transform 0.3s ease-out',
+          willChange: 'transform',
+          backfaceVisibility: 'hidden',
         }}
       >
         <img
           src={heroBg}
           alt="Background"
           className="w-full h-full object-cover"
-          style={{ animation: 'slowZoom 40s ease-in-out infinite alternate' }}
+          style={{
+            animation: 'slowZoom 40s ease-in-out infinite alternate',
+            willChange: 'transform',
+          }}
         />
         {/* Enhanced multi-layer overlays */}
         <div className="absolute inset-0 bg-gradient-to-b from-[hsl(260_40%_3%/0.8)] via-[hsl(280_50%_8%/0.6)] to-[hsl(260_40%_3%/0.95)]" />
@@ -157,6 +181,8 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
           style={{
             background: 'linear-gradient(90deg, transparent 0%, hsl(280 60% 40% / 0.25) 30%, hsl(280 60% 40% / 0.25) 70%, transparent 100%)',
             animation: 'fogDriftSlow 25s ease-in-out infinite',
+            willChange: 'transform',
+            transform: 'translateZ(0)',
           }}
         />
         <div
@@ -165,10 +191,12 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
             background: 'linear-gradient(270deg, transparent 0%, hsl(340 80% 50% / 0.2) 40%, hsl(340 80% 50% / 0.2) 60%, transparent 100%)',
             animation: 'fogDriftSlow 30s ease-in-out infinite reverse',
             animationDelay: '-10s',
+            willChange: 'transform',
+            transform: 'translateZ(0)',
           }}
         />
         {/* Low ground fog */}
-        <div 
+        <div
           className="absolute bottom-0 left-0 right-0 h-1/3 opacity-40"
           style={{
             background: 'linear-gradient(to top, hsl(260 30% 5% / 0.9) 0%, transparent 100%)',
@@ -190,7 +218,7 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,_transparent_0%,_hsl(260_40%_3%/0.5)_60%,_hsl(260_40%_3%/0.9)_100%)] z-[3]" />
 
       {/* Scanline overlay for cinematic feel */}
-      <div 
+      <div
         className="absolute inset-0 z-[6] pointer-events-none opacity-[0.03]"
         style={{
           background: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.3) 2px, rgba(0,0,0,0.3) 4px)',
@@ -198,7 +226,7 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
       />
 
       {/* Content Container with parallax */}
-      <div 
+      <div
         className="relative z-10 flex flex-col items-center justify-center text-center px-4 max-w-5xl mx-auto"
         style={{
           transform: `translate(${parallaxX * 0.1}px, ${parallaxY * 0.1}px)`,
@@ -222,7 +250,7 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
               animation: 'rotateRing 25s linear infinite reverse',
             }}
           />
-          
+
           {/* Pulsing energy field */}
           <div
             className="absolute inset-[-20%] rounded-full blur-3xl"
@@ -231,7 +259,7 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
               animation: 'energyPulse 4s ease-in-out infinite',
             }}
           />
-          
+
           {/* Rotating conic gradient aura */}
           <div
             className="absolute inset-[-12%] rounded-full"
@@ -241,7 +269,7 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
               filter: 'blur(15px)',
             }}
           />
-          
+
           {/* Inner glow ring */}
           <div
             className="absolute inset-0 rounded-full"
@@ -250,7 +278,7 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
               animation: 'pulseGlow 3s ease-in-out infinite',
             }}
           />
-          
+
           {/* Dark vignette center for depth */}
           <div
             className="absolute inset-[10%] rounded-full blur-xl"
@@ -258,12 +286,12 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
               background: 'radial-gradient(circle, hsl(260 40% 3% / 0.7) 0%, transparent 70%)',
             }}
           />
-          
-          {/* Floating runes around creature */}
-          {[...Array(8)].map((_, i) => (
+
+          {/* Floating runes around creature - Reduced from 8 to 6 */}
+          {[...Array(6)].map((_, i) => (
             <FloatingRune key={i} index={i} />
           ))}
-          
+
           {/* Creature image with blend mode */}
           <img
             src={animatedGif}
@@ -274,20 +302,21 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
               mixBlendMode: 'lighten',
             }}
           />
-          
-          {/* Orbiting particles */}
+
+          {/* Orbiting particles - Reduced from 12 to 8 */}
           <div className="absolute inset-0 z-20 pointer-events-none">
-            {[...Array(12)].map((_, i) => (
+            {[...Array(8)].map((_, i) => (
               <div
                 key={i}
                 className="absolute w-1 h-1 md:w-1.5 md:h-1.5 rounded-full"
                 style={{
                   background: i % 3 === 0 ? 'hsl(340 80% 60%)' : i % 3 === 1 ? 'hsl(280 60% 60%)' : 'hsl(45 80% 70%)',
-                  left: `${50 + 38 * Math.cos((i * Math.PI * 2) / 12)}%`,
-                  top: `${50 + 38 * Math.sin((i * Math.PI * 2) / 12)}%`,
+                  left: `${50 + 38 * Math.cos((i * Math.PI * 2) / 8)}%`,
+                  top: `${50 + 38 * Math.sin((i * Math.PI * 2) / 8)}%`,
                   boxShadow: `0 0 6px ${i % 3 === 0 ? 'hsl(340 80% 60%)' : i % 3 === 1 ? 'hsl(280 60% 60%)' : 'hsl(45 80% 70%)'}`,
                   animation: `orbitParticle ${8 + i * 0.4}s linear infinite`,
                   animationDelay: `${i * 0.25}s`,
+                  willChange: 'transform',
                 }}
               />
             ))}
@@ -297,7 +326,7 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
         {/* Main Title */}
         <div className="mb-5 relative">
           {/* Title glow backdrop */}
-          <div 
+          <div
             className="absolute inset-0 blur-2xl -z-10"
             style={{
               background: 'radial-gradient(ellipse at center, hsl(340 80% 50% / 0.2) 0%, transparent 70%)',
@@ -399,7 +428,7 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
                 background: 'radial-gradient(circle at center, hsl(340 80% 50% / 0.2) 0%, transparent 70%)',
               }}
             />
-            <span className="relative z-10">ادخل العالم ✦</span>
+            <span className="relative z-10">نبذة الكتاب ✦</span>
           </button>
         </div>
       </div>

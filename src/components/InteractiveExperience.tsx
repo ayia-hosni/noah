@@ -110,7 +110,7 @@ const InteractiveExperience = () => {
           'transition-opacity duration-500',
           isTransitioning && 'opacity-0'
         )}>
-          <LandingSection onEnter={handleEnterWorld} />
+          <LandingSection onEnter={handleOpenFate} />
         </div>
       )}
 
@@ -204,7 +204,14 @@ const InteractiveExperience = () => {
 
       {/* Transition Overlay */}
       {isTransitioning && (
-        <div className="fixed inset-0 z-[100] bg-black animate-fade-in flex items-center justify-center">
+        <div
+          className="fixed inset-0 z-[100] bg-black animate-fade-in flex items-center justify-center"
+          style={{
+            willChange: 'opacity',
+            transform: 'translateZ(0)',
+            backfaceVisibility: 'hidden',
+          }}
+        >
           <div className="text-4xl animate-glow-pulse">⚔️</div>
         </div>
       )}

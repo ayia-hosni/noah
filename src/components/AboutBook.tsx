@@ -279,9 +279,9 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
         opacity: 1,
         y: 0,
         scale: 1,
-        duration: 0.5,
+        duration: 0.3, // Faster animation
         stagger: {
-          each: 0.06,
+          each: 0.04, // Faster word appearance
           from: 'start',
           ease: 'power2.out',
         },
@@ -289,11 +289,11 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
       }, totalDelay);
 
       // Calculate duration for this section
-      const sectionDuration = wordElements.length * 0.06 + 0.5;
+      const sectionDuration = wordElements.length * 0.04 + 0.3;
 
       // Add delay before next section (except for last section)
       if (partIndex < summaryParts.length - 1) {
-        totalDelay += sectionDuration + 1.5; // 1.5s pause between sections
+        totalDelay += sectionDuration + 0.3; // Faster transition between sections
       }
     });
 

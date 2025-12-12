@@ -56,48 +56,50 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
             }}
         >
             {/* Dark Overlay */}
-            <div className="absolute inset-0 bg-black/85 backdrop-blur-md" />
+            <div className="absolute inset-0 bg-black/90 backdrop-blur-md" />
 
-            {/* Volumetric Fog Effect - Simplified */}
+            {/* Background Effects */}
             <div
-                className="absolute inset-0 opacity-10 pointer-events-none"
+                className="absolute inset-0 opacity-20 pointer-events-none"
                 style={{
-                    background: 'radial-gradient(ellipse at 50% 50%, rgba(147, 51, 234, 0.2) 0%, transparent 60%)'
+                    background: 'radial-gradient(circle at 50% 50%, rgba(147, 51, 234, 0.15) 0%, transparent 70%)'
                 }}
             />
 
-            {/* Floating Crimson Particles - Reduced count */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                {[...Array(6)].map((_, i) => (
-                    <div
-                        key={i}
-                        className="absolute w-1 h-1 rounded-full bg-crimson-500/60"
-                        style={{
-                            left: `${(i * 17) % 100}%`,
-                            bottom: '0',
-                            animation: `float-particle-crimson ${10 + i * 2}s linear infinite`,
-                            animationDelay: `${i * 1.5}s`
-                        }}
-                    />
-                ))}
-            </div>
-
             {/* Modal Content Container */}
             <div
-                className="relative w-[95vw] h-[90vh] max-w-[1600px] flex flex-col md:flex-row-reverse rounded-2xl overflow-hidden shadow-2xl"
+                className="relative w-[95vw] h-[90vh] max-w-[1400px] flex flex-col md:flex-row rounded-3xl overflow-hidden shadow-2xl border border-white/10"
                 onClick={(e) => e.stopPropagation()}
                 style={{
-                    background: 'linear-gradient(135deg, #0a0a0f 0%, #1a0a2e 50%, #0d0015 100%)'
+                    background: 'linear-gradient(135deg, rgba(10,5,10,0.95) 0%, rgba(20,5,15,0.98) 100%)',
+                    boxShadow: '0 20px 60px -10px rgba(0,0,0,0.8), 0 0 40px rgba(220, 20, 60, 0.1)'
                 }}
             >
-                {/* Sidebar - Character List (RIGHT SIDE for RTL desktop, TOP for mobile) */}
-                <div className="w-full md:w-80 h-[35vh] md:h-full flex-shrink-0 bg-gradient-to-b from-gray-950 via-purple-950/20 to-black border-b md:border-b-0 md:border-l border-crimson-600/20 overflow-y-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-crimson-600/50">
-                    <div className="p-4 md:p-5">
-                        <h2 className="text-xl md:text-2xl font-bold text-crimson-400 mb-4 md:mb-6 font-arabic text-center drop-shadow-[0_0_10px_rgba(220,20,60,0.5)]">
-                            شخصيات القصة
-                        </h2>
+                {/* Close Button - Mobile: Top Right, Desktop: Top Right of Content Area */}
+                <button
+                    onClick={onClose}
+                    className="absolute top-4 right-4 z-50 p-2 rounded-full bg-black/40 hover:bg-crimson-600/40 border border-white/10 hover:border-crimson-500/50 transition-all duration-300 group backdrop-blur-md md:hidden"
+                >
+                    <X className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
+                </button>
 
-                        <div className="space-y-3">
+
+                {/* Sidebar - Character List */}
+                <div className="w-full md:w-[320px] flex-shrink-0 bg-black/40 border-b md:border-b-0 md:border-r border-white/5 md:flex md:flex-col relative overflow-hidden">
+
+                    {/* Decorative Top/Side Glow */}
+                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-crimson-500/50 to-transparent md:h-full md:w-1 md:bg-gradient-to-b opacity-50" />
+
+                    <div className="p-4 md:p-6 h-full flex flex-col">
+                        {/* Header */}
+                        <div className="flex items-center justify-between mb-4 md:mb-8 px-2 md:px-0">
+                            <h2 className="text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-crimson-400 to-purple-400 font-arabic drop-shadow-sm">
+                                شخصيات القصة
+                            </h2>
+                        </div>
+
+                        {/* List Container */}
+                        <div className="flex flex-row md:flex-col gap-3 overflow-x-auto md:overflow-y-auto pb-2 md:pb-0 scrollbar-hide md:pr-2">
                             {charactersData.map((character) => {
                                 const isSelected = selectedCharacter.id === character.id;
 
@@ -106,55 +108,60 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
                                         key={character.id}
                                         onClick={() => handleCharacterSelect(character)}
                                         className={cn(
-                                            'w-full p-3 md:p-4 rounded-lg transition-all duration-300 relative',
-                                            'flex items-center gap-3 group',
-                                            'border',
+                                            'flex-shrink-0 w-20 md:w-full group relative overflow-hidden transition-all duration-500',
+                                            'rounded-2xl border',
                                             isSelected
-                                                ? 'bg-crimson-600/20 border-crimson-500'
-                                                : 'bg-gray-900/50 border-gray-800 hover:border-crimson-500/50 hover:bg-gray-900'
+                                                ? 'bg-gradient-to-r from-crimson-900/30 to-purple-900/10 border-crimson-500/50'
+                                                : 'bg-white/5 border-transparent hover:border-white/10 hover:bg-white/10'
                                         )}
-                                        style={{
-                                            animation: isSelected ? 'crimson-glow-pulse 2s ease-in-out infinite' : 'none'
-                                        }}
                                     >
-                                        {/* Vertical Crimson Selection Bar */}
-                                        {isSelected && (
-                                            <div
-                                                className="absolute right-0 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-crimson-500 to-transparent"
-                                                style={{
-                                                    boxShadow: '0 0 10px rgba(220, 20, 60, 0.8)'
-                                                }}
-                                            />
-                                        )}
 
-                                        {/* Character Thumbnail */}
-                                        <div className={cn(
-                                            'w-12 h-12 md:w-14 md:h-14 rounded-lg overflow-hidden flex-shrink-0',
-                                            'ring-2 transition-all duration-300',
-                                            isSelected
-                                                ? 'ring-crimson-500 shadow-[0_0_20px_rgba(220,20,60,0.6)]'
-                                                : 'ring-gray-700 group-hover:ring-crimson-500/70'
-                                        )}>
-                                            <img
-                                                src={character.image}
-                                                alt={character.name}
-                                                className="w-full h-full object-cover object-top"
-                                            />
+                                        {/* Mobile View: Vertical Icon + Name */}
+                                        <div className="md:hidden flex flex-col items-center p-2 gap-2">
+                                            <div className={cn(
+                                                "w-14 h-14 rounded-full overflow-hidden border-2 transition-all duration-300",
+                                                isSelected ? "border-crimson-500 shadow-[0_0_15px_rgba(220,20,60,0.5)]" : "border-gray-600 opacity-70"
+                                            )}>
+                                                <img src={character.image} alt={character.name} className="w-full h-full object-cover" />
+                                            </div>
+                                            <span className={cn(
+                                                "text-[10px] font-arabic line-clamp-1",
+                                                isSelected ? "text-white" : "text-gray-400"
+                                            )}>{character.name}</span>
                                         </div>
 
-                                        {/* Character Name */}
-                                        <div className="flex-1 text-right">
-                                            <p className={cn(
-                                                'font-arabic font-bold text-sm md:text-base transition-colors',
+                                        {/* Desktop View: Horizontal Card */}
+                                        <div className="hidden md:flex items-center gap-4 p-3">
+                                            <div className={cn(
+                                                "relative w-16 h-16 rounded-xl overflow-hidden border-2 transition-all duration-500",
                                                 isSelected
-                                                    ? 'text-crimson-300'
-                                                    : 'text-gray-300 group-hover:text-crimson-400'
+                                                    ? "border-crimson-500 shadow-[0_0_20px_rgba(220,20,60,0.4)] scale-105"
+                                                    : "border-gray-700 gray-0 hover:border-gray-500"
                                             )}>
-                                                {character.name}
-                                            </p>
-                                            <p className="text-[10px] md:text-xs text-gray-500 font-arabic mt-0.5">
-                                                {character.realm}
-                                            </p>
+                                                <img
+                                                    src={character.image}
+                                                    alt={character.name}
+                                                    className={cn(
+                                                        "w-full h-full object-cover transition-transform duration-700",
+                                                        isSelected ? "scale-110" : "scale-100 group-hover:scale-110"
+                                                    )}
+                                                />
+                                            </div>
+
+                                            <div className="flex-1 text-right">
+                                                <h3 className={cn(
+                                                    "font-arabic font-bold text-lg leading-tight transition-colors duration-300",
+                                                    isSelected ? "text-crimson-300" : "text-gray-400 group-hover:text-gray-200"
+                                                )}>
+                                                    {character.name}
+                                                </h3>
+                                                <p className="text-xs text-gray-500 font-arabic mt-1">{character.realm}</p>
+                                            </div>
+
+                                            {/* Active Indicator Arrow */}
+                                            {isSelected && (
+                                                <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-3/4 bg-crimson-500 rounded-r-full shadow-[0_0_10px_rgba(220,20,60,0.8)]" />
+                                            )}
                                         </div>
                                     </button>
                                 );
@@ -163,98 +170,115 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
                     </div>
                 </div>
 
-                {/* Main Content - Character Details (LEFT SIDE for RTL) */}
-                <div className="flex-1 bg-gradient-to-br from-black via-purple-950/10 to-black overflow-y-auto relative h-[55vh] md:h-full">
-                    {/* Close Button */}
+                {/* Main Content Area */}
+                <div className="flex-1 relative overflow-hidden flex flex-col">
+                    {/* Top Right Close Button (Desktop) */}
                     <button
                         onClick={onClose}
-                        className="absolute top-4 left-4 md:top-6 md:left-6 z-20 p-2 md:p-3 rounded-lg bg-gray-900/80 hover:bg-crimson-600/30 border border-gray-800 hover:border-crimson-500 transition-all duration-300 group backdrop-blur-sm"
+                        className="hidden md:flex absolute top-6 right-6 z-20 w-10 h-10 items-center justify-center rounded-full bg-black/20 hover:bg-crimson-600/20 border border-white/5 hover:border-crimson-500/50 transition-all duration-300 group backdrop-blur-md"
                     >
-                        <X className="w-5 h-5 md:w-6 md:h-6 text-gray-400 group-hover:text-crimson-400 transition-colors" />
+                        <X className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
                     </button>
 
-                    {/* Content with Crossfade Animation */}
-                    <div
-                        className={cn(
-                            'p-4 md:p-10 transition-opacity duration-300',
-                            isContentAnimating && 'opacity-0'
-                        )}
-                    >
-                        {/* Character Image */}
-                        <div className="mb-6 md:mb-10 flex justify-center">
-                            <div className="relative group w-full max-w-sm md:max-w-none md:w-auto">
-                                {/* Glow Effect */}
-                                <div className="absolute inset-0 bg-gradient-to-b from-crimson-600/30 to-purple-600/30 rounded-3xl blur-3xl group-hover:blur-[60px] transition-all duration-700" />
-                                <img
-                                    src={selectedCharacter.image}
-                                    alt={selectedCharacter.name}
-                                    className="relative w-full aspect-[3/4] md:w-96 md:h-[480px] object-cover object-top rounded-3xl border-2 border-crimson-500/60 shadow-2xl"
-                                />
-                            </div>
-                        </div>
+                    {/* Content Scroll Area */}
+                    <div className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
+                        <div
+                            className={cn(
+                                "flex flex-col md:flex-row items-center md:items-start gap-8 p-6 md:p-12 transition-all duration-500",
+                                isContentAnimating ? "opacity-0 translate-y-4" : "opacity-100 translate-y-0"
+                            )}
+                        >
+                            {/* Character Image (Hero) */}
+                            <div className="w-full md:w-1/3 flex justify-center md:sticky md:top-0">
+                                <div className="relative group perspective-1000">
+                                    {/* Back Glow */}
+                                    <div className="absolute inset-0 bg-gradient-to-tr from-crimson-600/30 to-purple-600/30 rounded-[30px] blur-2xl transform scale-90 group-hover:scale-100 transition-transform duration-700" />
 
-                        {/* Character Info */}
-                        <div className="max-w-4xl mx-auto space-y-6 md:space-y-8 pb-10">
-                            {/* Name & Title */}
-                            <div className="text-center space-y-2 md:space-y-3 pb-4 md:pb-6 border-b border-crimson-600/30">
-                                <h1
-                                    className="text-4xl md:text-6xl font-bold font-fantasy drop-shadow-[0_0_20px_rgba(220,20,60,0.7)]"
-                                    style={{
-                                        color: '#DC143C',
-                                        textShadow: '0 0 30px rgba(220, 20, 60, 0.8), 0 0 60px rgba(220, 20, 60, 0.4)'
-                                    }}
-                                >
-                                    {selectedCharacter.name}
-                                </h1>
-                                <p className="text-purple-300 text-lg md:text-2xl font-arabic">
-                                    {selectedCharacter.type}
-                                </p>
-                            </div>
+                                    <div className="relative w-64 md:w-full max-w-sm aspect-[3/4] rounded-[30px] overflow-hidden border border-white/10 shadow-2xl">
+                                        <img
+                                            src={selectedCharacter.image}
+                                            alt={selectedCharacter.name}
+                                            className="w-full h-full object-cover object-top transform group-hover:scale-105 transition-transform duration-1000 ease-out"
+                                        />
 
-                            {/* Realm Badge */}
-                            <div className="flex justify-center">
-                                <span className="px-6 py-2 md:px-8 md:py-3 bg-gradient-to-r from-crimson-600/30 to-purple-600/30 border-2 border-crimson-500/60 rounded-full text-crimson-300 font-arabic text-base md:text-lg shadow-[0_0_20px_rgba(220,20,60,0.4)]">
-                                    {selectedCharacter.realm}
-                                </span>
-                            </div>
-
-                            {/* Scroll-like Info Boxes */}
-                            <div className="space-y-4 md:space-y-6">
-                                {/* Description */}
-                                <div className="scroll-box">
-                                    <h3 className="text-xl md:text-2xl font-bold text-crimson-400 mb-3 md:mb-4 font-arabic">
-                                        الوصف
-                                    </h3>
-                                    <p className="text-gray-300 leading-relaxed font-arabic text-right text-base md:text-lg">
-                                        {selectedCharacter.description}
-                                    </p>
-                                </div>
-
-                                {/* Profession - NEW */}
-                                <div className="scroll-box">
-                                    <h3 className="text-xl md:text-2xl font-bold text-purple-400 mb-3 md:mb-4 font-arabic">
-                                        المهنة
-                                    </h3>
-                                    <p className="text-gray-300 leading-relaxed font-arabic text-right text-base md:text-lg">
-                                        {selectedCharacter.profession}
-                                    </p>
-                                </div>
-
-                                {/* Role */}
-                                <div className="scroll-box">
-                                    <h3 className="text-xl md:text-2xl font-bold text-crimson-400 mb-3 md:mb-4 font-arabic">
-                                        الدور
-                                    </h3>
-                                    <p className="text-gray-300 leading-relaxed font-arabic text-right text-base md:text-lg">
-                                        {selectedCharacter.role}
-                                    </p>
+                                        {/* Overlay Gradient */}
+                                        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                                    </div>
                                 </div>
                             </div>
+
+                            {/* Details (RTL Text) */}
+                            <div className="w-full md:w-2/3 text-right space-y-8" dir="rtl">
+                                {/* Title Section */}
+                                <div className="space-y-4 border-b border-white/5 pb-6">
+                                    <div className="inline-flex flex-col items-end">
+                                        <h1 className="text-4xl md:text-6xl font-bold text-white font-arabic drop-shadow-lg leading-tight">
+                                            {selectedCharacter.name}
+                                        </h1>
+                                        <div className="h-1 w-24 bg-gradient-to-l from-crimson-500 to-transparent mt-2 rounded-full" />
+                                    </div>
+
+                                    <div className="flex flex-wrap gap-3 justify-end items-center">
+                                        <span className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-sm text-purple-200 font-arabic">
+                                            {selectedCharacter.type}
+                                        </span>
+                                        <span className="text-crimson-500 text-lg">•</span>
+                                        <span className="text-gray-400 font-arabic text-lg">
+                                            {selectedCharacter.realm}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                {/* Info Section - Clean Inlined */}
+                                <div className="space-y-6">
+                                    {/* Description */}
+                                    <div className="group">
+                                        <div className="flex gap-3 text-lg leading-relaxed text-gray-300 font-arabic">
+                                            <span className="font-bold text-crimson-400 flex-shrink-0">
+                                                الوصف:
+                                            </span>
+                                            <span className="font-light">
+                                                {selectedCharacter.description}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    {/* Profession */}
+                                    <div className="group">
+                                        <div className="flex gap-3 text-lg leading-relaxed text-gray-300 font-arabic">
+                                            <span className="font-bold text-crimson-400 flex-shrink-0">
+                                                المهنة:
+                                            </span>
+                                            <span className="font-light">
+                                                {selectedCharacter.profession}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    {/* Role */}
+                                    <div className="group">
+                                        <div className="flex gap-3 text-lg leading-relaxed text-gray-300 font-arabic">
+                                            <span className="font-bold text-crimson-400 flex-shrink-0">
+                                                الدور:
+                                            </span>
+                                            <span className="font-light">
+                                                {selectedCharacter.role}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Decorative "Signature" or Bottom Element */}
+                                <div className="pt-8 opacity-40">
+                                    <div className="h-px w-full bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                                </div>
+                            </div>
+
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </div >
     );
 };
 

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, ReactNode } from 'react';
+import { useState, useEffect, useRef, ReactNode, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 import ParticleBackground from './ParticleBackground';
 
@@ -36,30 +36,44 @@ const Realm3DScene = ({
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [showText, setShowText] = useState(false);
 
+  // Throttled mouse handler for better performance
+  const throttledMouseMove = useCallback((e: MouseEvent) => {
+    if (!containerRef.current) return;
+
+    const rect = containerRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width / 2) / rect.width;
+    const y = (e.clientY - rect.top - rect.height / 2) / rect.height;
+
+    setMousePosition({ x: x * 20, y: y * 20 });
+  }, []);
+
   // 3D parallax effect on mouse move
   useEffect(() => {
     if (!isActive) return;
 
+    let rafId: number;
+    let lastTime = 0;
+
     const handleMouseMove = (e: MouseEvent) => {
-      if (!containerRef.current) return;
-      
-      const rect = containerRef.current.getBoundingClientRect();
-      const x = (e.clientX - rect.left - rect.width / 2) / rect.width;
-      const y = (e.clientY - rect.top - rect.height / 2) / rect.height;
-      
-      setMousePosition({ x: x * 20, y: y * 20 });
+      const now = performance.now();
+      if (now - lastTime < 16) return; // Throttle to ~60fps
+      lastTime = now;
+
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => throttledMouseMove(e));
     };
 
     window.addEventListener('mousemove', handleMouseMove);
-    
+
     // Show text after a delay
     const timer = setTimeout(() => setShowText(true), 500);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
+      if (rafId) cancelAnimationFrame(rafId);
       clearTimeout(timer);
     };
-  }, [isActive]);
+  }, [isActive, throttledMouseMove]);
 
   const realmConfig = {
     human: {
@@ -97,32 +111,40 @@ const Realm3DScene = ({
   const config = realmConfig[realm];
 
   return (
-    <section 
+    <section
       ref={containerRef}
       className="relative min-h-screen overflow-hidden perspective-1000"
       style={{ perspective: '1000px' }}
     >
       {/* 3D Background Layers */}
-      <div 
+      <div
         className="absolute inset-0 transition-transform duration-100 ease-out"
         style={{
           transform: `translate3d(${mousePosition.x * -1.5}px, ${mousePosition.y * -1.5}px, -100px) scale(1.2)`,
+          willChange: 'transform',
+          backfaceVisibility: 'hidden',
         }}
       >
-        <div 
+        <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-125"
-          style={{ backgroundImage: `url(${backgroundImage})` }}
+          style={{
+            backgroundImage: `url(${backgroundImage})`,
+            willChange: 'transform',
+            transform: 'translateZ(0)',
+          }}
         />
       </div>
 
       {/* Middle Layer - Fog/Mist */}
-      <div 
+      <div
         className={cn(
           'absolute inset-0 transition-transform duration-150 ease-out',
           config.fogColor
         )}
         style={{
           transform: `translate3d(${mousePosition.x * -0.5}px, ${mousePosition.y * -0.5}px, -50px)`,
+          willChange: 'transform',
+          backfaceVisibility: 'hidden',
         }}
       />
 
@@ -136,13 +158,15 @@ const Realm3DScene = ({
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_30%,_hsl(260_40%_3%_/_0.8)_100%)]" />
 
       {/* Particles - Foreground */}
-      <div 
+      <div
         className="absolute inset-0 transition-transform duration-200 ease-out"
         style={{
           transform: `translate3d(${mousePosition.x * 0.5}px, ${mousePosition.y * 0.5}px, 50px)`,
+          willChange: 'transform',
+          backfaceVisibility: 'hidden',
         }}
       >
-        <ParticleBackground type={config.particleType} count={60} />
+        <ParticleBackground type={config.particleType} count={35} />
       </div>
 
       {/* Portal Markers */}
@@ -165,7 +189,7 @@ const Realm3DScene = ({
         >
           <span className="text-3xl">{portal.icon}</span>
           <span className="text-xs text-foreground/80 text-center px-1">{portal.label}</span>
-          
+
           {/* Portal glow */}
           <div className={cn(
             'absolute inset-0 rounded-full animate-ping opacity-20',
@@ -201,7 +225,7 @@ const Realm3DScene = ({
       <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 hidden md:block">
         <div className="scroll-box px-4 py-2 animate-fade-in">
           <p className="text-sm text-muted-foreground text-center">
-             اضغط <kbd className="px-1 bg-secondary/30 rounded mx-1">M</kbd> لفتح الخريطة
+            اضغط <kbd className="px-1 bg-secondary/30 rounded mx-1">M</kbd> لفتح الخريطة
           </p>
         </div>
       </div>
