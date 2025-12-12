@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import TypewriterText from './TypewriterText';
 import heroBg from '@/assets/hero-bg.jpg';
-import animatedGif from '@/assets/output-onlinegiftools (2).gif';
+import animatedGif from '@/assets/output-onlinegiftools.gif';
 
 interface LandingSectionProps {
   onEnter: () => void;
