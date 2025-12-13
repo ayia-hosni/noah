@@ -412,14 +412,14 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
       {!isActivated && (
         <div
           ref={bookRef}
-          className="fixed left-1/2 top-[35%] -translate-x-1/2 -translate-y-1/2 z-30 cursor-pointer book-container group"
+          className="fixed left-1/2 top-[40%] sm:top-[38%] md:top-[35%] -translate-x-1/2 -translate-y-1/2 z-30 cursor-pointer book-container group"
           onClick={handleBookClick}
         >
           <div className="relative">
             {/* Book Glow Effect - Magenta/Purple */}
             <div
               ref={bookGlowRef}
-              className="absolute inset-0 blur-3xl transition-all duration-500 group-hover:scale-[2.2] group-hover:opacity-90"
+              className="absolute inset-0 blur-2xl sm:blur-3xl transition-all duration-500 group-hover:scale-[2.2] group-hover:opacity-90"
               style={{
                 background: 'radial-gradient(circle, rgba(200, 100, 255, 0.7) 0%, rgba(150, 50, 200, 0.5) 30%, rgba(100, 30, 150, 0.3) 60%, transparent 80%)',
                 transform: 'scale(1.8)',
@@ -429,7 +429,7 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
 
             {/* Secondary inner glow */}
             <div
-              className="absolute inset-0 blur-xl transition-all duration-500 group-hover:scale-[1.6] group-hover:opacity-80"
+              className="absolute inset-0 blur-lg sm:blur-xl transition-all duration-500 group-hover:scale-[1.6] group-hover:opacity-80"
               style={{
                 background: 'radial-gradient(circle, rgba(255, 150, 200, 0.5) 0%, rgba(200, 80, 150, 0.3) 40%, transparent 70%)',
                 transform: 'scale(1.3)',
@@ -439,7 +439,7 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
 
             {/* Pulse ring on hover */}
             <div
-              className="absolute inset-0 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+              className="absolute inset-0 blur-xl sm:blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
               style={{
                 background: 'radial-gradient(circle, rgba(255, 200, 255, 0.6) 0%, rgba(220, 150, 255, 0.3) 50%, transparent 70%)',
                 transform: 'scale(2)',
@@ -450,16 +450,16 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
             <img
               src={book3d}
               alt="ابن عالمين - أسطورة العهد والنار"
-              className="relative w-52 md:w-72 lg:w-80 drop-shadow-2xl transition-all duration-500 group-hover:scale-110"
+              className="relative w-36 xs:w-44 sm:w-52 md:w-64 lg:w-72 xl:w-80 drop-shadow-2xl transition-all duration-500 group-hover:scale-110"
               style={{
                 filter: 'drop-shadow(0 0 40px rgba(200, 100, 255, 0.7)) drop-shadow(0 0 80px rgba(150, 50, 200, 0.5)) drop-shadow(0 0 120px rgba(100, 30, 150, 0.3))',
               }}
             />
 
             {/* Click hint */}
-            <div className="absolute -bottom-14 left-1/2 -translate-x-1/2 text-center w-full">
+            <div className="absolute -bottom-10 sm:-bottom-12 md:-bottom-14 left-1/2 -translate-x-1/2 text-center w-full">
               <span
-                className="text-purple-200/90 text-base font-arabic animate-pulse"
+                className="text-purple-200/90 text-sm sm:text-base font-arabic animate-pulse whitespace-nowrap"
                 style={{ textShadow: '0 0 10px rgba(200, 100, 255, 0.5)' }}
               >
                 اضغط على الكتاب
@@ -471,7 +471,7 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
 
       {/* Summary Text Container - Scrollable */}
       <div
-        className="relative w-full max-w-3xl mx-auto px-6 pt-32 pb-48 z-20 font-arabic flex flex-col items-center text-center"
+        className="relative w-full max-w-3xl mx-auto px-4 sm:px-6 md:px-8 pt-20 sm:pt-24 md:pt-32 pb-32 sm:pb-40 md:pb-48 z-20 font-arabic flex flex-col items-center text-center"
         dir="rtl"
       >
         {isActivated && summaryParts.map((part, index) => (
@@ -479,10 +479,10 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
             key={index}
             ref={el => paragraphsRef.current[index] = el}
             className={cn(
-              "mb-8 opacity-0 translate-y-8 w-full",
+              "mb-4 sm:mb-6 md:mb-8 opacity-0 translate-y-8 w-full",
               part.isTitle
-                ? "text-2xl md:text-3xl lg:text-4xl leading-relaxed text-amber-500 font-bold drop-shadow-[0_0_25px_rgba(245,158,11,0.5)]"
-                : "text-lg md:text-xl lg:text-2xl leading-loose text-white drop-shadow-[0_0_15px_rgba(180,100,220,0.5)]"
+                ? "text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl leading-relaxed text-amber-500 font-bold drop-shadow-[0_0_25px_rgba(245,158,11,0.5)]"
+                : "text-base sm:text-lg md:text-xl lg:text-2xl leading-relaxed sm:leading-loose text-white drop-shadow-[0_0_15px_rgba(180,100,220,0.5)]"
             )}
           >
             {part.text}
@@ -490,22 +490,22 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
         ))}
       </div>
       {/* Continue Button with Gradient Fade */}
-      <div className={`fixed bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-black via-black/80 to-transparent pointer-events-none transition-opacity duration-1000 ${showContinue ? 'opacity-100' : 'opacity-0'} z-30`} />
+      <div className={`fixed bottom-0 left-0 right-0 h-24 sm:h-32 md:h-40 bg-gradient-to-t from-black via-black/80 to-transparent pointer-events-none transition-opacity duration-1000 ${showContinue ? 'opacity-100' : 'opacity-0'} z-30`} />
 
       {showContinue && (
         <button
           ref={continueButtonRef}
           onClick={onBackToRealms}
           className={cn(
-            'fixed bottom-8 left-1/2 -translate-x-1/2 z-40',
-            'px-12 py-4 font-bold rounded-lg font-arabic text-lg',
+            'fixed bottom-4 sm:bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-40',
+            'px-6 sm:px-8 md:px-12 py-3 sm:py-4 font-bold rounded-lg font-arabic text-base sm:text-lg',
             'bg-purple-900/80 border-2 border-purple-400/70',
             'text-purple-100 hover:text-white',
             'hover:bg-purple-700/90 transition-all duration-300',
             'hover:shadow-[0_0_30px_rgba(180,100,220,0.6),0_0_60px_rgba(140,60,180,0.4)]',
             'hover:border-purple-300/90',
             'backdrop-blur-md shadow-xl',
-            'w-[90vw] md:w-auto min-w-[200px] whitespace-nowrap' // Mobile friendly width
+            'w-auto max-w-[90vw] min-w-[160px] sm:min-w-[200px] whitespace-nowrap'
           )}
           style={{ opacity: 0 }}
         >
