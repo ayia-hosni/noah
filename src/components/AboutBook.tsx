@@ -447,14 +447,25 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
               }}
             />
 
-            <img
-              src={book3d}
-              alt="ابن عالمين - أسطورة العهد والنار"
-              className="relative w-36 xs:w-44 sm:w-52 md:w-64 lg:w-72 xl:w-80 drop-shadow-2xl transition-all duration-500 group-hover:scale-110"
-              style={{
-                filter: 'drop-shadow(0 0 40px rgba(200, 100, 255, 0.7)) drop-shadow(0 0 80px rgba(150, 50, 200, 0.5)) drop-shadow(0 0 120px rgba(100, 30, 150, 0.3))',
-              }}
-            />
+            {/* Book with page flip effect */}
+            <div className="relative book-flip-container">
+              <img
+                src={book3d}
+                alt="ابن عالمين - أسطورة العهد والنار"
+                className="relative w-36 xs:w-44 sm:w-52 md:w-64 lg:w-72 xl:w-80 drop-shadow-2xl transition-all duration-500 group-hover:scale-105"
+                style={{
+                  filter: 'drop-shadow(0 0 40px rgba(200, 100, 255, 0.7)) drop-shadow(0 0 80px rgba(150, 50, 200, 0.5)) drop-shadow(0 0 120px rgba(100, 30, 150, 0.3))',
+                }}
+              />
+              {/* Animated pages overlay */}
+              <div className="absolute inset-0 pointer-events-none overflow-hidden">
+                <div className="page page-1" />
+                <div className="page page-2" />
+                <div className="page page-3" />
+              </div>
+              {/* Page glow on flip */}
+              <div className="page-glow" />
+            </div>
 
             {/* Click hint */}
             <div className="absolute -bottom-10 sm:-bottom-12 md:-bottom-14 left-1/2 -translate-x-1/2 text-center w-full">
@@ -545,6 +556,173 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
         .word-reveal {
           display: inline-block;
           transform-origin: center;
+        }
+
+        /* Page flip effect styles */
+        .book-flip-container {
+          perspective: 1000px;
+          transform-style: preserve-3d;
+        }
+
+        .page {
+          position: absolute;
+          top: 8%;
+          right: 12%;
+          width: 35%;
+          height: 84%;
+          background: linear-gradient(90deg, 
+            rgba(255, 250, 240, 0.9) 0%, 
+            rgba(245, 235, 220, 0.85) 50%,
+            rgba(235, 225, 210, 0.8) 100%
+          );
+          transform-origin: left center;
+          border-radius: 0 3px 3px 0;
+          opacity: 0;
+          box-shadow: 
+            -2px 0 8px rgba(0, 0, 0, 0.15),
+            inset -5px 0 15px rgba(0, 0, 0, 0.05);
+          pointer-events: none;
+        }
+
+        .page::before {
+          content: '';
+          position: absolute;
+          top: 10%;
+          left: 15%;
+          right: 10%;
+          bottom: 10%;
+          background: repeating-linear-gradient(
+            transparent 0px,
+            transparent 18px,
+            rgba(100, 80, 60, 0.08) 18px,
+            rgba(100, 80, 60, 0.08) 19px
+          );
+        }
+
+        .page::after {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 3px;
+          height: 100%;
+          background: linear-gradient(90deg,
+            rgba(0, 0, 0, 0.1) 0%,
+            transparent 100%
+          );
+        }
+
+        .group:hover .page-1 {
+          animation: pageFlip1 1.8s ease-in-out infinite;
+        }
+
+        .group:hover .page-2 {
+          animation: pageFlip2 1.8s ease-in-out infinite;
+          animation-delay: 0.15s;
+        }
+
+        .group:hover .page-3 {
+          animation: pageFlip3 1.8s ease-in-out infinite;
+          animation-delay: 0.3s;
+        }
+
+        @keyframes pageFlip1 {
+          0% {
+            transform: rotateY(0deg);
+            opacity: 0;
+          }
+          5% {
+            opacity: 0.9;
+          }
+          50% {
+            transform: rotateY(-160deg);
+            opacity: 0.7;
+          }
+          55% {
+            opacity: 0;
+          }
+          100% {
+            transform: rotateY(-180deg);
+            opacity: 0;
+          }
+        }
+
+        @keyframes pageFlip2 {
+          0% {
+            transform: rotateY(0deg);
+            opacity: 0;
+          }
+          5% {
+            opacity: 0.85;
+          }
+          50% {
+            transform: rotateY(-155deg);
+            opacity: 0.65;
+          }
+          55% {
+            opacity: 0;
+          }
+          100% {
+            transform: rotateY(-180deg);
+            opacity: 0;
+          }
+        }
+
+        @keyframes pageFlip3 {
+          0% {
+            transform: rotateY(0deg);
+            opacity: 0;
+          }
+          5% {
+            opacity: 0.8;
+          }
+          50% {
+            transform: rotateY(-150deg);
+            opacity: 0.6;
+          }
+          55% {
+            opacity: 0;
+          }
+          100% {
+            transform: rotateY(-180deg);
+            opacity: 0;
+          }
+        }
+
+        .page-glow {
+          position: absolute;
+          top: 50%;
+          right: 20%;
+          width: 30%;
+          height: 60%;
+          transform: translateY(-50%);
+          background: radial-gradient(ellipse, 
+            rgba(255, 220, 180, 0.4) 0%, 
+            rgba(255, 200, 150, 0.2) 40%,
+            transparent 70%
+          );
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 0.3s ease;
+        }
+
+        .group:hover .page-glow {
+          animation: pageGlowPulse 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pageGlowPulse {
+          0%, 100% {
+            opacity: 0;
+          }
+          25% {
+            opacity: 0.6;
+          }
+          50% {
+            opacity: 0.3;
+          }
+          75% {
+            opacity: 0.5;
+          }
         }
       `}</style>
     </section>
