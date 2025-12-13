@@ -1,9 +1,14 @@
-import { useState, useEffect, useRef, ReactNode, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 import ParticleBackground from './ParticleBackground';
-
 import MagicalScrollBox from './MagicalScrollBox';
 import TypewriterText from './TypewriterText';
+import gateClosed from '@/assets/gate-closed.png';
+import gateOpen from '@/assets/gate-open.png';
+import demonGateClosed from '@/assets/demon-gate-closed.png';
+import demonGateOpen from '@/assets/demon-gate-open.png';
+import humanGateClosed from '@/assets/human-gate-closed.png';
+import humanGateOpen from '@/assets/human-gate-open.png';
 
 interface Portal {
   realm: string;
@@ -12,6 +17,72 @@ interface Portal {
   icon: string;
   label: string;
 }
+
+const GatePortal = ({
+  portal,
+  onClick,
+  closedImg,
+  openImg
+}: {
+  portal: Portal;
+  onClick: () => void;
+  closedImg: string;
+  openImg: string;
+}) => {
+  const [isGateOpen, setIsGateOpen] = useState(false);
+
+  const handleClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsGateOpen(true);
+    // Delay navigation slightly to show opening animation
+    setTimeout(() => {
+      onClick();
+    }, 400);
+  };
+
+  return (
+    <div
+      className="absolute z-30 transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group flex flex-col items-center gap-2 transition-transform duration-300 hover:scale-110"
+      style={{ left: `${portal.x}%`, top: `${portal.y}%` }}
+      onClick={handleClick}
+      onMouseEnter={() => setIsGateOpen(true)}
+      onMouseLeave={() => setIsGateOpen(false)}
+    >
+      <div className="relative w-24 h-24 md:w-32 md:h-32">
+        <img
+          src={closedImg}
+          alt="Gate Closed"
+          className={cn(
+            "absolute inset-0 w-full h-full object-contain transition-opacity duration-300",
+            isGateOpen ? "opacity-0" : "opacity-100"
+          )}
+          style={{
+            filter: 'drop-shadow(0 0 15px rgba(255, 215, 0, 0.4))'
+          }}
+        />
+        <img
+          src={openImg}
+          alt="Gate Open"
+          className={cn(
+            "absolute inset-0 w-full h-full object-contain transition-opacity duration-300",
+            isGateOpen ? "opacity-100" : "opacity-0"
+          )}
+          style={{
+            filter: 'drop-shadow(0 0 25px rgba(255, 215, 0, 0.8))'
+          }}
+        />
+      </div>
+      <span
+        className={cn(
+          "text-amber-400 font-arabic text-sm md:text-base font-bold transition-all duration-300 whitespace-nowrap mt-2",
+          isGateOpen ? "text-amber-200 scale-105 drop-shadow-[0_0_10px_rgba(255,215,0,0.8)]" : "drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
+        )}
+      >
+        {portal.label}
+      </span>
+    </div>
+  );
+};
 
 interface Realm3DSceneProps {
   realm: 'human' | 'elven' | 'demon';
@@ -170,37 +241,70 @@ const Realm3DScene = ({
       </div>
 
       {/* Portal Markers */}
-      {config.portals.map((portal) => (
-        <button
-          key={portal.realm}
-          className={cn(
-            'absolute z-20 transform -translate-x-1/2 -translate-y-1/2',
-            'w-20 h-20 md:w-24 md:h-24 rounded-full',
-            'flex flex-col items-center justify-center gap-1',
-            'transition-all duration-300 cursor-pointer',
-            'bg-black/30 backdrop-blur-sm border-2',
-            'hover:scale-125 hover:bg-black/50',
-            portal.realm === 'demon' && 'border-demon-fire/50 hover:border-demon-fire shadow-demon',
-            portal.realm === 'elven' && 'border-elven-glow/50 hover:border-elven-glow shadow-elven',
-            portal.realm === 'human' && 'border-human-ash/50 hover:border-human-ash shadow-human',
-          )}
-          style={{ left: `${portal.x}%`, top: `${portal.y}%` }}
-          onClick={() => onPortalEnter(portal.realm)}
-        >
-          <span className="text-3xl">{portal.icon}</span>
-          <span className="text-xs text-foreground/80 text-center px-1">{portal.label}</span>
+      {config.portals.map((portal) => {
+        if (portal.realm === 'elven') {
+          return (
+            <GatePortal
+              key={portal.realm}
+              portal={portal}
+              onClick={() => onPortalEnter(portal.realm)}
+              closedImg={gateClosed}
+              openImg={gateOpen}
+            />
+          );
+        }
+        if (portal.realm === 'demon') {
+          return (
+            <GatePortal
+              key={portal.realm}
+              portal={portal}
+              onClick={() => onPortalEnter(portal.realm)}
+              closedImg={demonGateClosed}
+              openImg={demonGateOpen}
+            />
+          );
+        }
+        if (portal.realm === 'human') {
+          return (
+            <GatePortal
+              key={portal.realm}
+              portal={portal}
+              onClick={() => onPortalEnter(portal.realm)}
+              closedImg={humanGateClosed}
+              openImg={humanGateOpen}
+            />
+          );
+        }
+        return (
+          <button
+            key={portal.realm}
+            className={cn(
+              'absolute z-20 transform -translate-x-1/2 -translate-y-1/2',
+              'w-20 h-20 md:w-24 md:h-24 rounded-full',
+              'flex flex-col items-center justify-center gap-1',
+              'transition-all duration-300 cursor-pointer',
+              'bg-black/30 backdrop-blur-sm border-2',
+              'hover:scale-125 hover:bg-black/50',
+              portal.realm === 'demon' && 'border-demon-fire/50 hover:border-demon-fire shadow-demon',
+              portal.realm === 'elven' && 'border-elven-glow/50 hover:border-elven-glow shadow-elven',
+              portal.realm === 'human' && 'border-human-ash/50 hover:border-human-ash shadow-human',
+            )}
+            style={{ left: `${portal.x}%`, top: `${portal.y}%` }}
+            onClick={() => onPortalEnter(portal.realm)}
+          >
+            <span className="text-3xl">{portal.icon}</span>
+            <span className="text-xs text-foreground/80 text-center px-1">{portal.label}</span>
 
-          {/* Portal glow */}
-          <div className={cn(
-            'absolute inset-0 rounded-full animate-ping opacity-20',
-            portal.realm === 'demon' && 'bg-demon-fire',
-            portal.realm === 'elven' && 'bg-elven-glow',
-            portal.realm === 'human' && 'bg-human-smoke',
-          )} />
-        </button>
-      ))}
-
-
+            {/* Portal glow */}
+            <div className={cn(
+              'absolute inset-0 rounded-full animate-ping opacity-20',
+              portal.realm === 'demon' && 'bg-demon-fire',
+              portal.realm === 'elven' && 'bg-elven-glow',
+              portal.realm === 'human' && 'bg-human-smoke',
+            )} />
+          </button>
+        );
+      })}
 
       {/* Story Text Box */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 w-full max-w-2xl px-4">
@@ -229,7 +333,6 @@ const Realm3DScene = ({
           </p>
         </div>
       </div>
-
 
     </section>
   );
