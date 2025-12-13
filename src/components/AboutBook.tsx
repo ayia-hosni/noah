@@ -470,7 +470,7 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
 
       {/* Summary Text Container - Scrollable */}
       <div
-        className="relative w-full max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-20 z-20 font-arabic flex flex-col items-center justify-center min-h-[100dvh] text-center"
+        className="relative w-full max-w-4xl mx-auto px-3 sm:px-6 pt-20 md:pt-32 pb-24 z-20 font-arabic flex flex-col items-center text-center"
         dir="rtl"
       >
         {isActivated && summaryParts.map((part, index) => (
@@ -480,12 +480,14 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
             className={cn(
               "mb-6 md:mb-10 opacity-0 translate-y-8 w-full max-w-3xl mx-auto",
               part.isTitle
-                ? "text-lg sm:text-xl md:text-3xl lg:text-4xl leading-relaxed text-amber-500 font-bold drop-shadow-[0_0_25px_rgba(245,158,11,0.5)]"
-                : "text-sm sm:text-base md:text-xl lg:text-2xl leading-relaxed md:leading-loose text-white drop-shadow-[0_0_15px_rgba(180,100,220,0.5)]"
+                ? "text-xl md:text-3xl lg:text-4xl leading-relaxed text-amber-500 font-bold drop-shadow-[0_0_25px_rgba(245,158,11,0.5)]"
+                : "text-base md:text-xl lg:text-2xl leading-relaxed md:leading-loose text-white drop-shadow-[0_0_15px_rgba(180,100,220,0.5)]"
             )}
             style={{ textWrap: 'balance' }}
           >
-            {part.text}
+            {part.text === 'وفي خضم هذه الفوضى يبقى سؤال واحد يطارد الجميع: هل يمكن أن تولد لحظةُ توازنٍ في عالمٍ لا يعرف سوى الحرب؟ أم أن النهاية كُتبت منذ البداية… منذ لحظة نشأة التاريخ؟'
+              ? 'وفي\u00A0خضم\u00A0هذه\u00A0الفوضى يبقى سؤال واحد يطارد الجميع: هل يمكن أن تولد لحظةُ توازنٍ في عالمٍ لا يعرف سوى الحرب؟ أم أن النهاية كُتبت منذ البداية… منذ لحظة نشأة التاريخ؟'
+              : part.text}
           </div>
         ))}
 
