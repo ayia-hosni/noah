@@ -92,7 +92,7 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
 
                     <div className="p-4 md:p-6 h-full flex flex-col">
                         {/* Header */}
-                        <div className="flex items-center justify-between mb-4 md:mb-8 px-2 md:px-0">
+                        <div className="flex items-center justify-between mb-4 md:mb-8 pr-16 pl-2 md:px-0">
                             <h2 className="text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-crimson-400 to-purple-400 font-arabic drop-shadow-sm">
                                 شخصيات القصة
                             </h2>
