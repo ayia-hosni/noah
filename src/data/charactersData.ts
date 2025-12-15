@@ -39,5 +39,15 @@ export const charactersData: Character[] = [
         profession: 'صائد شياطين',
         role: 'الصياد الأكبر في نقابة الصيادين',
         image: '/khazan.jpg'
+    },
+    {
+        id: 'luther-gray',
+        name: 'لوثر جراي',
+        realm: 'عالم البشر',
+        type: 'بشري',
+        description: 'شعر ابيض - طويل القامة',
+        profession: 'قائد عسكري',
+        role: 'قائد فرقة تتبع الخوارق في بلاك واتش',
+        image: '/luther-gray.jpg'
     }
 ];

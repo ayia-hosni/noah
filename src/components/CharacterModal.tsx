@@ -75,13 +75,7 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
                     boxShadow: '0 20px 60px -10px rgba(0,0,0,0.8), 0 0 40px rgba(220, 20, 60, 0.1)'
                 }}
             >
-                {/* Close Button - Mobile: Top Right, Desktop: Top Right of Content Area */}
-                <button
-                    onClick={onClose}
-                    className="absolute top-4 right-4 z-50 p-2 rounded-full bg-black/40 hover:bg-crimson-600/40 border border-white/10 hover:border-crimson-500/50 transition-all duration-300 group backdrop-blur-md md:hidden"
-                >
-                    <X className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
-                </button>
+                {/* Mobile close button moved into the sidebar header for better mobile layout */}
 
 
                 {/* Sidebar - Character List */}
@@ -92,7 +86,15 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
 
                     <div className="p-4 md:p-6 h-full flex flex-col">
                         {/* Header */}
-                        <div className="flex items-center justify-between mb-4 md:mb-8 px-2 md:px-0">
+                        <div className="flex flex-col md:flex-row items-start md:items-center mb-4 md:mb-8 px-2 md:px-0">
+                            <button
+                                onClick={onClose}
+                                className="md:hidden self-start mb-2 p-2 rounded-full bg-black/40 hover:bg-crimson-600/40 border border-white/10 hover:border-crimson-500/50 transition-all duration-300"
+                                aria-label="Close"
+                            >
+                                <X className="w-5 h-5 text-gray-400 hover:text-white transition-colors" />
+                            </button>
+
                             <h2 className="text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-crimson-400 to-purple-400 font-arabic drop-shadow-sm">
                                 شخصيات القصة
                             </h2>
