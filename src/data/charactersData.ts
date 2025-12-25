@@ -84,6 +84,16 @@ export const charactersData: Character[] = [
         image: '/baron.jpg'
     },
     {
+        id: 'radmont',
+        name: 'رادمونت',
+        realm: 'عالم أورفالم',
+        type: 'شيطان',
+        description: 'رجل طويل القامة شاحب البشرة.',
+        profession: 'ملك أورفالم',
+        role: 'توحيد جميع العوالم في عالم واحد',
+        image: '/radmont.png'
+    },
+    {
         id: 'luther-gray',
         name: 'لوثر جراي',
         realm: 'عالم البشر',
