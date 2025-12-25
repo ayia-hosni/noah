@@ -124,7 +124,7 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
                                                 "w-14 h-14 rounded-full overflow-hidden border-2 transition-all duration-300",
                                                 isSelected ? "border-crimson-500 shadow-[0_0_15px_rgba(220,20,60,0.5)]" : "border-gray-600 opacity-70"
                                             )}>
-                                                <img src={character.image} alt={character.name} className="w-full h-full object-cover" />
+                                                <img src={character.image} alt={character.name} className="w-full h-full object-cover object-top" />
                                             </div>
                                             <span className={cn(
                                                 "text-[10px] font-arabic line-clamp-1",
@@ -144,7 +144,7 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
                                                     src={character.image}
                                                     alt={character.name}
                                                     className={cn(
-                                                        "w-full h-full object-cover transition-transform duration-700",
+                                                        "w-full h-full object-cover object-top transition-transform duration-700",
                                                         isSelected ? "scale-110" : "scale-100 group-hover:scale-110"
                                                     )}
                                                 />

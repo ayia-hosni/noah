@@ -4,6 +4,7 @@ import Realm3DScene from './Realm3DScene';
 import WorldMap from './WorldMap';
 import LandingSection from './LandingSection';
 import AboutBook from './AboutBook';
+import AboutAuthor from './AboutAuthor';
 import CharacterModal from './CharacterModal';
 
 // Import realm images
@@ -11,7 +12,7 @@ import realmHuman from '@/assets/realm-human.png';
 import realmElven from '@/assets/realm-elven.png';
 import realmDemon from '@/assets/realm-demon.png';
 
-type GameState = 'landing' | 'exploring' | 'fate';
+type GameState = 'landing' | 'exploring' | 'fate' | 'author';
 type RealmType = 'human' | 'elven' | 'demon';
 
 const InteractiveExperience = () => {
@@ -77,6 +78,14 @@ const InteractiveExperience = () => {
     }, 800);
   };
 
+  const handleOpenAuthor = () => {
+    setIsTransitioning(true);
+    setTimeout(() => {
+      setGameState('author');
+      setIsTransitioning(false);
+    }, 800);
+  };
+
   const handleBackToExploring = () => {
     setIsTransitioning(true);
     setTimeout(() => {
@@ -130,51 +139,76 @@ const InteractiveExperience = () => {
             isActive={!isMapOpen && !isTransitioning}
           />
 
-          {/* Action Buttons */}
-          <div className="fixed top-4 right-4 z-40 flex gap-3">
-            {/* Characters Button */}
-            <button
-              onClick={() => setIsCharacterModalOpen(true)}
-              className={cn(
-                'px-4 py-2 rounded-lg',
-                'bg-secondary/30 border border-crimson-500/50',
-                'text-crimson-400 hover:text-foreground',
-                'hover:bg-secondary/50 transition-all duration-300',
-                'hover:shadow-glow-crimson'
-              )}
-            >
-              <span className="text-sm font-arabic">⚔️ الشخصيات</span>
-            </button>
+          {/* Unified Responsive Top Bar */}
+          <div className="fixed top-0 left-0 right-0 p-2 md:p-4 z-40 flex flex-nowrap md:justify-between items-start pointer-events-none gap-2 overflow-x-auto no-scrollbar">
 
-            {/* Map Button */}
-            <button
-              onClick={() => setIsMapOpen(true)}
-              className={cn(
-                'px-4 py-2 rounded-lg',
-                'bg-secondary/30 border border-emerald-500/50',
-                'text-emerald-400 hover:text-foreground',
-                'hover:bg-secondary/50 transition-all duration-300',
-                'hover:shadow-glow-emerald'
-              )}
-            >
-              <span className="text-sm font-arabic">🗺️ الخريطة</span>
-            </button>
+            {/* Left Group: Story & Author */}
+            <div className="contents md:flex md:gap-2 pointer-events-auto shrink-0">
+              {/* Other Fate Button */}
+              <button
+                onClick={handleOpenFate}
+                className={cn(
+                  'flex-1 md:flex-none px-3 py-2 md:px-4 md:py-2 rounded-lg',
+                  'bg-secondary/30 border border-ancient-gold/50',
+                  'text-ancient-gold hover:text-foreground',
+                  'hover:bg-secondary/50 transition-all duration-300',
+                  'hover:shadow-glow-purple',
+                  'flex items-center justify-center gap-1.5 min-w-[max-content]'
+                )}
+              >
+                <span className="text-xs md:text-sm font-arabic whitespace-nowrap">📖 عن الكتاب</span>
+              </button>
+
+              {/* About Author Button */}
+              <button
+                onClick={handleOpenAuthor}
+                className={cn(
+                  'flex-1 md:flex-none px-3 py-2 md:px-4 md:py-2 rounded-lg',
+                  'bg-secondary/30 border border-purple-500/50',
+                  'text-purple-400 hover:text-foreground',
+                  'hover:bg-secondary/50 transition-all duration-300',
+                  'hover:shadow-[0_0_15px_rgba(168,85,247,0.5)]',
+                  'flex items-center justify-center gap-1.5 min-w-[max-content]'
+                )}
+              >
+                <span className="text-xs md:text-sm font-arabic whitespace-nowrap">✍️ عن الكاتب</span>
+              </button>
+            </div>
+
+            {/* Right Group: Tools */}
+            <div className="contents md:flex md:gap-2 pointer-events-auto shrink-0">
+              {/* Characters Button */}
+              <button
+                onClick={() => setIsCharacterModalOpen(true)}
+                className={cn(
+                  'flex-1 md:flex-none px-3 py-2 md:px-4 md:py-2 rounded-lg',
+                  'bg-secondary/30 border border-crimson-500/50',
+                  'text-crimson-400 hover:text-foreground',
+                  'hover:bg-secondary/50 transition-all duration-300',
+                  'hover:shadow-glow-crimson',
+                  'flex items-center justify-center gap-1.5 min-w-[max-content]'
+                )}
+              >
+                <span className="text-xs md:text-sm font-arabic whitespace-nowrap">⚔️ الشخصيات</span>
+              </button>
+
+              {/* Map Button */}
+              <button
+                onClick={() => setIsMapOpen(true)}
+                className={cn(
+                  'flex-1 md:flex-none px-3 py-2 md:px-4 md:py-2 rounded-lg',
+                  'bg-secondary/30 border border-emerald-500/50',
+                  'text-emerald-400 hover:text-foreground',
+                  'hover:bg-secondary/50 transition-all duration-300',
+                  'hover:shadow-glow-emerald',
+                  'flex items-center justify-center gap-1.5 min-w-[max-content]'
+                )}
+              >
+                <span className="text-xs md:text-sm font-arabic whitespace-nowrap">🗺️ الخريطة</span>
+              </button>
+            </div>
           </div>
 
-          {/* Fate Button - Moved to Left */}
-          <button
-            onClick={handleOpenFate}
-            className={cn(
-              'fixed top-4 left-4 z-40',
-              'px-4 py-2 rounded-lg',
-              'bg-secondary/30 border border-ancient-gold/50',
-              'text-ancient-gold hover:text-foreground',
-              'hover:bg-secondary/50 transition-all duration-300',
-              'hover:shadow-glow-purple'
-            )}
-          >
-            <span className="text-sm font-arabic">📖 عن الكتاب</span>
-          </button>
         </div>
       )}
 
@@ -185,6 +219,16 @@ const InteractiveExperience = () => {
           isTransitioning && 'opacity-0'
         )}>
           <AboutBook onBackToRealms={handleBackToExploring} />
+        </div>
+      )}
+
+      {/* About Author Page */}
+      {gameState === 'author' && (
+        <div className={cn(
+          'transition-opacity duration-500',
+          isTransitioning && 'opacity-0'
+        )}>
+          <AboutAuthor onBackToRealms={handleBackToExploring} />
         </div>
       )}
 

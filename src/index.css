@@ -17,43 +17,43 @@
     /* Core Dark Fantasy Palette */
     --background: 260 30% 4%;
     --foreground: 45 20% 90%;
-    
+
     --card: 260 25% 8%;
     --card-foreground: 45 20% 90%;
-    
+
     --popover: 260 25% 6%;
     --popover-foreground: 45 20% 90%;
-    
+
     /* Primary - Deep Crimson/Fire */
     --primary: 10 85% 50%;
     --primary-foreground: 45 20% 95%;
     --primary-glow: 10 90% 60%;
-    
+
     /* Secondary - Mystic Purple */
     --secondary: 280 60% 25%;
     --secondary-foreground: 280 30% 90%;
     --secondary-glow: 280 70% 50%;
-    
+
     /* Accent - Elven Cyan */
     --accent: 180 60% 40%;
     --accent-foreground: 180 20% 95%;
     --accent-glow: 180 80% 60%;
-    
+
     /* Muted */
     --muted: 260 20% 15%;
     --muted-foreground: 260 10% 60%;
-    
+
     /* Destructive - Demon Fire */
     --destructive: 15 95% 55%;
     --destructive-foreground: 45 20% 95%;
-    
+
     /* Borders & Inputs */
     --border: 280 30% 20%;
     --input: 280 30% 15%;
     --ring: 10 85% 50%;
-    
+
     --radius: 0.5rem;
-    
+
     /* Custom Fantasy Colors */
     --demon-fire: 15 95% 50%;
     --demon-ember: 25 100% 45%;
@@ -63,13 +63,13 @@
     --human-ash: 220 10% 40%;
     --void-black: 260 40% 3%;
     --ancient-gold: 45 80% 55%;
-    
+
     /* Gradients */
     --gradient-demon: linear-gradient(180deg, hsl(280 40% 8%) 0%, hsl(15 60% 10%) 50%, hsl(10 70% 15%) 100%);
     --gradient-elven: linear-gradient(180deg, hsl(260 30% 5%) 0%, hsl(180 30% 10%) 50%, hsl(160 40% 12%) 100%);
     --gradient-human: linear-gradient(180deg, hsl(260 30% 5%) 0%, hsl(220 20% 10%) 50%, hsl(220 15% 15%) 100%);
     --gradient-void: linear-gradient(180deg, hsl(260 40% 3%) 0%, hsl(280 30% 6%) 100%);
-    
+
     /* Shadows & Glows */
     --shadow-demon: 0 0 60px hsl(10 90% 50% / 0.4);
     --shadow-elven: 0 0 60px hsl(180 70% 50% / 0.3);
@@ -103,15 +103,15 @@
 }
 
 @layer components {
+
   /* Magical Scroll Box */
   .scroll-box {
     @apply relative p-6 md:p-8;
-    background: linear-gradient(135deg, 
-      hsl(260 30% 8% / 0.9) 0%, 
-      hsl(280 25% 6% / 0.95) 100%
-    );
+    background: linear-gradient(135deg,
+        hsl(260 30% 8% / 0.9) 0%,
+        hsl(280 25% 6% / 0.95) 100%);
     border: 1px solid hsl(280 40% 25% / 0.5);
-    box-shadow: 
+    box-shadow:
       inset 0 0 30px hsl(280 50% 20% / 0.2),
       0 0 20px hsl(280 60% 30% / 0.3),
       0 4px 30px hsl(0 0% 0% / 0.5);
@@ -124,11 +124,10 @@
     inset: -1px;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(135deg, 
-      hsl(280 60% 40% / 0.4) 0%, 
-      hsl(10 80% 50% / 0.2) 50%,
-      hsl(280 60% 40% / 0.4) 100%
-    );
+    background: linear-gradient(135deg,
+        hsl(280 60% 40% / 0.4) 0%,
+        hsl(10 80% 50% / 0.2) 50%,
+        hsl(280 60% 40% / 0.4) 100%);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
@@ -176,14 +175,14 @@
     @apply relative px-8 py-4 font-bold text-lg overflow-hidden;
     background: linear-gradient(135deg, hsl(280 50% 20%) 0%, hsl(10 60% 25%) 100%);
     border: 1px solid hsl(10 80% 50% / 0.5);
-    box-shadow: 
+    box-shadow:
       0 0 20px hsl(10 80% 50% / 0.3),
       inset 0 0 20px hsl(280 50% 30% / 0.2);
     animation: breathe 3s ease-in-out infinite;
   }
 
   .btn-mystical:hover {
-    box-shadow: 
+    box-shadow:
       0 0 40px hsl(10 80% 50% / 0.5),
       inset 0 0 30px hsl(280 50% 40% / 0.3);
     transform: scale(1.05);
@@ -193,7 +192,7 @@
   .title-fantasy {
     font-family: 'Amiri', serif;
     font-weight: 700;
-    text-shadow: 
+    text-shadow:
       0 0 10px hsl(10 80% 50% / 0.5),
       0 0 30px hsl(280 60% 50% / 0.3),
       0 4px 10px hsl(0 0% 0% / 0.8);
@@ -201,6 +200,7 @@
 }
 
 @layer utilities {
+
   /* Particle Float Animation */
   .particle {
     animation: float-particle 8s ease-in-out infinite;
@@ -212,87 +212,154 @@
   }
 
   /* Custom Scrollbar */
-  .scrollbar-thin::-webkit-scrollbar {
+  /* Custom Scrollbar - Global */
+  ::-webkit-scrollbar {
     width: 6px;
+    height: 6px;
   }
 
-  .scrollbar-track-transparent::-webkit-scrollbar-track {
+  ::-webkit-scrollbar-track {
     background: transparent;
   }
 
-  .scrollbar-thumb-crimson-600\/50::-webkit-scrollbar-thumb {
-    background: rgba(220, 20, 60, 0.5);
-    border-radius: 3px;
+  ::-webkit-scrollbar-thumb {
+    background: hsla(348, 83%, 47%, 0.3);
+    border-radius: 10px;
+    transition: all 0.3s ease;
   }
 
-  .scrollbar-thumb-crimson-600\/50::-webkit-scrollbar-thumb:hover {
-    background: rgba(220, 20, 60, 0.7);
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsla(348, 83%, 47%, 0.6);
+    box-shadow: 0 0 10px hsla(348, 83%, 47%, 0.4);
+  }
+
+  /* For Firefox */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: hsla(348, 83%, 47%, 0.3) transparent;
   }
 }
 
 
 /* Keyframes */
 @keyframes border-glow {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 @keyframes breathe {
-  0%, 100% { 
-    box-shadow: 
+
+  0%,
+  100% {
+    box-shadow:
       0 0 20px hsl(10 80% 50% / 0.3),
       inset 0 0 20px hsl(280 50% 30% / 0.2);
   }
-  50% { 
-    box-shadow: 
+
+  50% {
+    box-shadow:
       0 0 35px hsl(10 80% 50% / 0.5),
       inset 0 0 25px hsl(280 50% 40% / 0.3);
   }
 }
 
 @keyframes pulse-demon {
-  0%, 100% { transform: scale(1); opacity: 0.5; }
-  50% { transform: scale(1.1); opacity: 0.8; }
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
 }
 
 @keyframes pulse-elven {
-  0%, 100% { transform: scale(1); opacity: 0.5; }
-  50% { transform: scale(1.05); opacity: 0.7; }
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: scale(1.05);
+    opacity: 0.7;
+  }
 }
 
 @keyframes pulse-human {
-  0%, 100% { transform: scale(1); opacity: 0.4; }
-  50% { transform: scale(1.08); opacity: 0.6; }
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: scale(1.08);
+    opacity: 0.6;
+  }
 }
 
 @keyframes float-particle {
-  0%, 100% { 
+
+  0%,
+  100% {
     transform: translateY(0) translateX(0) rotate(0deg);
     opacity: 0.3;
   }
-  25% { 
+
+  25% {
     transform: translateY(-20px) translateX(10px) rotate(90deg);
     opacity: 0.6;
   }
-  50% { 
+
+  50% {
     transform: translateY(-40px) translateX(-5px) rotate(180deg);
     opacity: 0.4;
   }
-  75% { 
+
+  75% {
     transform: translateY(-20px) translateX(-15px) rotate(270deg);
     opacity: 0.7;
   }
 }
 
 @keyframes smoke-drift {
-  0% { transform: translateX(0) translateY(0); }
-  50% { transform: translateX(50px) translateY(-20px); }
-  100% { transform: translateX(0) translateY(0); }
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+
+  50% {
+    transform: translateX(50px) translateY(-20px);
+  }
+
+  100% {
+    transform: translateX(0) translateY(0);
+  }
 }
 
 @keyframes typing-cursor {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
 }
 
 @keyframes fade-in-up {
@@ -300,6 +367,7 @@
     opacity: 0;
     transform: translateY(30px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -307,15 +375,23 @@
 }
 
 @keyframes slow-zoom {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.1); }
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(1.1);
+  }
 }
 
 @keyframes ember-float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0) translateX(0);
     opacity: 1;
   }
+
   50% {
     transform: translateY(-100vh) translateX(20px);
     opacity: 0;
@@ -323,17 +399,22 @@
 }
 
 @keyframes ping {
-  75%, 100% {
+
+  75%,
+  100% {
     transform: scale(2);
     opacity: 0;
   }
 }
 
 @keyframes bounce {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(-5%);
     animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
   }
+
   50% {
     transform: translateY(0);
     animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
@@ -346,6 +427,7 @@
     opacity: 0;
     transform: scale(0.95);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -353,9 +435,12 @@
 }
 
 @keyframes crimson-glow-pulse {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow: 0 0 20px rgba(220, 20, 60, 0.4), 0 0 40px rgba(220, 20, 60, 0.2);
   }
+
   50% {
     box-shadow: 0 0 35px rgba(220, 20, 60, 0.7), 0 0 60px rgba(220, 20, 60, 0.4);
   }
@@ -366,12 +451,15 @@
     transform: translateY(0) translateX(0) scale(1);
     opacity: 0;
   }
+
   10% {
     opacity: 0.8;
   }
+
   90% {
     opacity: 0.4;
   }
+
   100% {
     transform: translateY(-100vh) translateX(20px) scale(0.5);
     opacity: 0;
@@ -383,10 +471,12 @@
     transform: translateX(0) translateY(0);
     opacity: 0.15;
   }
+
   50% {
     transform: translateX(30px) translateY(-15px);
     opacity: 0.25;
   }
+
   100% {
     transform: translateX(0) translateY(0);
     opacity: 0.15;
@@ -397,6 +487,7 @@
   from {
     opacity: 1;
   }
+
   to {
     opacity: 0;
   }
@@ -406,6 +497,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -414,4 +506,3 @@
 .perspective-1000 {
   perspective: 1000px;
 }
-

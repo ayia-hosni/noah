@@ -21,6 +21,28 @@ export const charactersData: Character[] = [
         image: '/riven-darval.jpg'
     },
     {
+        id: 'nika',
+        name: 'نيكا',
+        realm: 'عالم الجان',
+        type: 'روح',
+        description: 'بيضاء البشرة، شعر أشقر، حضور هادئ يخفي قوة قديمة.',
+        profession: 'إحدى الأرواح الخمسة القديمة',
+        role: 'الروح المختومة داخل جسد ريفن',
+        image: '/nika.jpg'
+    },
+
+    {
+        id: 'throckell',
+        name: 'تروكيل',
+        realm: 'عالم الجن',
+        type: 'جني',
+        description: 'طويل البنية شعر طويل بني',
+        profession: 'صائد شياطين',
+        role: 'قائد الفرقة الاولى في نقابة الصيادين',
+        image: '/throckell.jpg'
+    },
+
+    {
         id: 'saji',
         name: 'ساجي',
         realm: 'عالم الجان',
@@ -39,6 +61,27 @@ export const charactersData: Character[] = [
         profession: 'صائد شياطين',
         role: 'الصياد الأكبر في نقابة الصيادين',
         image: '/khazan.jpg'
+    },
+    {
+        id: 'airon',
+        name: 'أيرون',
+        realm: 'عالم الجان',
+        type: 'جني',
+        description: 'شعر أشقر، بشرة بيضاء، فارس منضبط لا يعرف التردد.',
+        profession: 'فارس مقدس',
+        role: 'تنفيذ أوامر الملك والفارس الأعلى',
+        image: '/airon.jpg'
+    },
+
+    {
+        id: 'the-baron',
+        name: 'البارون',
+        realm: 'عالم الجان',
+        type: 'مجهول',
+        description: 'رجل سمين اصلع',
+        profession: 'حاكم',
+        role: 'حاكم القرية المجهولة على طرف مملكة الجن',
+        image: '/baron.jpg'
     },
     {
         id: 'luther-gray',
