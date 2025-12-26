@@ -112,5 +112,15 @@ export const charactersData: Character[] = [
         profession: 'قائد عسكري',
         role: 'قائد فرقة تتبع الخوارق في بلاك واتش',
         image: '/luther-gray.jpg'
-    }
+    },
+    {
+        id: 'samuel-rabt',
+        name: 'صامويل رابت',
+        realm: 'عالم البشر',
+        type: 'بشري',
+        description: 'رجل أبيض البشرة طويل الشعر، ملامح هادئة.',
+        profession: 'زعيم منظمة إرهابية',
+        role: 'خلق الفساد ونشر نفوذ الشياطين داخل عالم البشر.',
+        image: '/samuel.jpg'
+    },
 ];
