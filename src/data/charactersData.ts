@@ -94,6 +94,16 @@ export const charactersData: Character[] = [
         image: '/radmont.png'
     },
     {
+        id: 'chupacabra',
+        name: 'التشوباكابرا',
+        realm: 'عالم أورفالم',
+        type: 'شيطان',
+        description: 'كائن قصير القامة رمادي البشرة، يشتهر بعينيه الزرقاوين المتوهجتين.',
+        profession: 'شيطان ساحر',
+        role: 'صناعة الأدوات السحرية واللعنات والتعاويذ لصالح الشياطين.',
+        image: '/chupacabra.jpg'
+    },
+    {
         id: 'luther-gray',
         name: 'لوثر جراي',
         realm: 'عالم البشر',
