@@ -15,7 +15,7 @@ export const charactersData: Character[] = [
         name: 'ريفن دارفال',
         realm: 'عالم الجان',
         type: 'نصف جني / نصف بشري',
-        description: 'شعر أسود – عيون حمراء متغيّرة',
+        description: 'رجل طويل القامة، بشرة بيضاء، شعر أسود قصير وعينان حمراوان لامعتان. يرتدي درعًا جلديًا أسود مع عباءة داكنة',
         profession: 'صائد شياطين',
         role: 'قائد الفرقة الثانية في نقابة الصيادين',
         image: '/riven-darval.jpg'
@@ -25,7 +25,7 @@ export const charactersData: Character[] = [
         name: 'نيكا',
         realm: 'عالم الجان',
         type: 'روح',
-        description: 'بيضاء البشرة، شعر أشقر، حضور هادئ يخفي قوة قديمة.',
+        description: 'فتاة متوسطة الطول، شعر أشقر قصير، ترتدي فستانًا أبيض شفافًا، يحيط بها وهج ذهبي خفيف.',
         profession: 'إحدى الأرواح الخمسة القديمة',
         role: 'الروح المختومة داخل جسد ريفن',
         image: '/nika.jpg'
@@ -36,7 +36,7 @@ export const charactersData: Character[] = [
         name: 'تروكيل',
         realm: 'عالم الجن',
         type: 'جني',
-        description: 'طويل البنية شعر طويل بني',
+        description: 'رجل طويل القامة، شعره طويل مربوط للخلف، لحية كثيفة، يرتدي درعًا جلديًا أسود',
         profession: 'صائد شياطين',
         role: 'قائد الفرقة الاولى في نقابة الصيادين',
         image: '/throckell.jpg'
@@ -47,7 +47,7 @@ export const charactersData: Character[] = [
         name: 'ساجي',
         realm: 'عالم الجان',
         type: 'جني',
-        description: 'شعر بني – عيون زرقاء',
+        description: 'رجل متوسط القامة، شعره طويل أسود، عيناه زرقاوان، يرتدي درع أسود بسيط ',
         profession: 'صائد شياطين',
         role: 'قائد الفرقة الثالثة في نقابة الصيادين',
         image: '/saji.jpg'
@@ -57,7 +57,7 @@ export const charactersData: Character[] = [
         name: 'خازان',
         realm: 'عالم الجان',
         type: 'جني',
-        description: 'شعر رمادي – عيون بنية',
+        description: 'رجل متوسط القامة، بشرته فاتحة، شعره قصير رمادي، يرتدي درعًا جلديًا داكنًا مزخرفًا بتفاصيل معدنية خفيفة.',
         profession: 'صائد شياطين',
         role: 'الصياد الأكبر في نقابة الصيادين',
         image: '/khazan.jpg'
@@ -67,7 +67,7 @@ export const charactersData: Character[] = [
         name: 'أيرون',
         realm: 'عالم الجان',
         type: 'جني',
-        description: 'شعر أشقر، بشرة بيضاء، فارس منضبط لا يعرف التردد.',
+        description: 'رجل طويل القامة، شعر أشقر، يرتدي درعًا فضيًا كاملًا ',
         profession: 'فارس مقدس',
         role: 'تنفيذ أوامر الملك والفارس الأعلى',
         image: '/airon.jpg'
@@ -78,7 +78,7 @@ export const charactersData: Character[] = [
         name: 'البارون',
         realm: 'عالم الجان',
         type: 'مجهول',
-        description: 'رجل سمين اصلع',
+        description: '  رجل ممتلئ الجسد، أصلع الرأس، يرتدي عباءة حمراء فاخرة مزخرفة بخيوط ذهبية.',
         profession: 'حاكم',
         role: 'حاكم القرية المجهولة على طرف مملكة الجن',
         image: '/baron.jpg'
@@ -88,10 +88,20 @@ export const charactersData: Character[] = [
         name: 'رادمونت',
         realm: 'عالم أورفالم',
         type: 'شيطان',
-        description: 'رجل طويل القامة شاحب البشرة.',
+        description: 'رجل طويل القامة، بشرته بيضاء شاحبة، شعره داكن، يرتدي ملابس سوداء..',
         profession: 'ملك أورفالم',
         role: 'توحيد جميع العوالم في عالم واحد',
         image: '/radmont.png'
+    },
+    {
+        id: 'farkas',
+        name: 'فاركاس',
+        realm: 'عالم أورفالم',
+        type: 'شيطان',
+        description: 'شيطان طويل القامة، جسده مغطّى بحراشف سوداء تشبه جلد التنين، له قرنان بارزان وجناحان ضخمان ممتدان من ظهره، وعينان حمراوان متوهجتان .',
+        profession: 'متحالف مع صامويل رابت',
+        role: 'قتل ريفن دارفال',
+        image: '/farkas.jpg'
     },
     {
         id: 'chupacabra',
@@ -108,7 +118,7 @@ export const charactersData: Character[] = [
         name: 'لوثر جراي',
         realm: 'عالم البشر',
         type: 'بشري',
-        description: 'شعر ابيض - طويل القامة',
+        description: 'رجل طويل القامة، شعره قصير رمادي، يرتدي بدلة سوداء رسمية بمظهر صارم.',
         profession: 'قائد عسكري',
         role: 'قائد فرقة تتبع الخوارق في بلاك واتش',
         image: '/luther-gray.jpg'
@@ -118,7 +128,7 @@ export const charactersData: Character[] = [
         name: 'صامويل رابت',
         realm: 'عالم البشر',
         type: 'بشري',
-        description: 'رجل أبيض البشرة طويل الشعر، ملامح هادئة.',
+        description: 'رجل أبيض البشرة، متوسط القامة، شعره أسود طويل، يرتدي ملابس سوداء رسمية ويضع دائمًا قفازات جلدية.',
         profession: 'زعيم منظمة إرهابية',
         role: 'خلق الفساد ونشر نفوذ الشياطين داخل عالم البشر.',
         image: '/samuel.jpg'
