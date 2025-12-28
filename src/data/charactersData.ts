@@ -104,6 +104,17 @@ export const charactersData: Character[] = [
         image: '/farkas.jpg'
     },
     {
+        id: 'merloth',
+        name: 'ميرلوث',
+        realm: 'عالم أورفالم',
+        type: 'شيطان',
+        description: 'شيطان طويل القامة يتكوّن جسده بالكامل من مادة هلامية خضراء لامعة، بملامح سائلة وكتلة جسدية غير ثابتة.',
+        profession: 'متحالف مع صامويل رابت',
+        role: 'السعي لتفعيل تعويذة التحام العوالم',
+        image: '/merloth.png'
+    },
+
+    {
         id: 'chupacabra',
         name: 'التشوباكابرا',
         realm: 'عالم أورفالم',
