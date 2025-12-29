@@ -18,7 +18,7 @@ interface ParticleBackgroundProps {
 }
 
 const ParticleBackground = ({
-  count = 30, // Reduced from 50 for better performance
+  count = 20, // Reduced for better performance
   type = 'dust',
   className = ''
 }: ParticleBackgroundProps) => {

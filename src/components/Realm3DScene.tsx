@@ -55,6 +55,9 @@ const Realm3DScene = ({
     let lastTime = 0;
 
     const handleMouseMove = (e: MouseEvent) => {
+      // Disable on touch devices or small screens
+      if (window.matchMedia('(hover: none)').matches || window.innerWidth < 768) return;
+
       const now = performance.now();
       if (now - lastTime < 16) return; // Throttle to ~60fps
       lastTime = now;

@@ -70,7 +70,7 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
     if (!embersContainerRef.current) return;
 
     const container = embersContainerRef.current;
-    const emberCount = 30; // Reduced from 60 for performance
+    const emberCount = 20; // Reduced for better mobile performance
 
     for (let i = 0; i < emberCount; i++) {
       const ember = document.createElement('div');
@@ -317,6 +317,7 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
       />
 
       {/* Lightning SVG - Fixed */}
+      {/* Lightning SVG - Optimised for Mobile: Removed complex filters */}
       <svg
         ref={lightningRef}
         className="fixed inset-0 w-full h-full pointer-events-none z-[3]"
@@ -327,84 +328,68 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
         {/* Main left lightning bolt */}
         <path
           d="M20 0 L22 12 L18 13 L24 28 L19 29 L26 48 L20 49 L28 70 L22 71 L30 100"
-          stroke="rgba(220, 150, 255, 1)"
-          strokeWidth="0.4"
+          stroke="rgba(220, 150, 255, 0.9)"
+          strokeWidth="0.6"
           fill="none"
-          filter="url(#lightning-glow)"
+          style={{ filter: 'drop-shadow(0 0 8px rgba(220, 150, 255, 0.8))' }}
         />
         {/* Branch from left bolt */}
         <path
           d="M24 28 L32 35 L28 36 L38 50"
-          stroke="rgba(220, 150, 255, 0.8)"
-          strokeWidth="0.25"
+          stroke="rgba(220, 150, 255, 0.7)"
+          strokeWidth="0.4"
           fill="none"
-          filter="url(#lightning-glow)"
+          style={{ filter: 'drop-shadow(0 0 5px rgba(220, 150, 255, 0.6))' }}
         />
 
         {/* Main right lightning bolt */}
         <path
           d="M85 0 L82 15 L88 16 L80 35 L86 36 L78 58 L84 59 L75 85 L82 86 L72 100"
-          stroke="rgba(220, 150, 255, 1)"
-          strokeWidth="0.4"
+          stroke="rgba(220, 150, 255, 0.9)"
+          strokeWidth="0.6"
           fill="none"
-          filter="url(#lightning-glow)"
+          style={{ filter: 'drop-shadow(0 0 8px rgba(220, 150, 255, 0.8))' }}
         />
         {/* Branch from right bolt */}
         <path
           d="M80 35 L70 42 L74 43 L65 55"
-          stroke="rgba(220, 150, 255, 0.8)"
-          strokeWidth="0.25"
+          stroke="rgba(220, 150, 255, 0.7)"
+          strokeWidth="0.4"
           fill="none"
-          filter="url(#lightning-glow)"
+          style={{ filter: 'drop-shadow(0 0 5px rgba(220, 150, 255, 0.6))' }}
         />
 
         {/* Center lightning bolt - brightest */}
         <path
           d="M50 0 L48 8 L54 9 L46 22 L53 23 L44 40 L52 41 L42 60 L50 61 L40 85"
           stroke="rgba(255, 200, 255, 1)"
-          strokeWidth="0.5"
+          strokeWidth="0.8"
           fill="none"
-          filter="url(#lightning-glow)"
+          style={{ filter: 'drop-shadow(0 0 10px rgba(255, 200, 255, 0.9))' }}
         />
 
         {/* Additional bolt - far right */}
         <path
           d="M95 0 L93 10 L97 11 L92 25 L96 26 L90 45"
-          stroke="rgba(200, 130, 255, 0.9)"
-          strokeWidth="0.3"
+          stroke="rgba(200, 130, 255, 0.8)"
+          strokeWidth="0.4"
           fill="none"
-          filter="url(#lightning-glow)"
         />
 
         {/* Additional bolt - far left */}
         <path
           d="M5 0 L8 8 L4 9 L10 22 L5 23 L12 40"
-          stroke="rgba(200, 130, 255, 0.9)"
-          strokeWidth="0.3"
+          stroke="rgba(200, 130, 255, 0.8)"
+          strokeWidth="0.4"
           fill="none"
-          filter="url(#lightning-glow)"
         />
-
-        <defs>
-          <filter id="lightning-glow" x="-100%" y="-100%" width="300%" height="300%">
-            <feGaussianBlur stdDeviation="0.8" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
       </svg>
 
-      {/* Thunder Flash Overlay - Fixed */}
+      {/* Thunder Flash Overlay - Simplified */}
       <div
         ref={thunderOverlayRef}
-        className="fixed inset-0 pointer-events-none z-[60]"
-        style={{
-          opacity: 0,
-          background: 'radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.95) 0%, rgba(200,150,255,0.6) 50%, rgba(150,100,200,0.3) 100%)',
-        }}
+        className="fixed inset-0 pointer-events-none z-[60] bg-white/80"
+        style={{ opacity: 0 }}
       />
 
       {/* Floating Book (Centered) */}
