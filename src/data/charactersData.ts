@@ -113,7 +113,6 @@ export const charactersData: Character[] = [
         role: 'السعي لتفعيل تعويذة التحام العوالم',
         image: '/merloth.png'
     },
-
     {
         id: 'chupacabra',
         name: 'التشوباكابرا',
