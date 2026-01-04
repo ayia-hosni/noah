@@ -6,11 +6,12 @@ import { X } from 'lucide-react';
 import realmHuman from '@/assets/realm-human.png';
 import realmElven from '@/assets/realm-elven.png';
 import realmDemon from '@/assets/realm-demon.png';
+import realmBear from '@/assets/realm-bear.jpg';
 
 interface WorldMapProps {
   isOpen: boolean;
   onClose: () => void;
-  onSelectRealm: (realm: 'human' | 'elven' | 'demon') => void;
+  onSelectRealm: (realm: 'human' | 'elven' | 'demon' | 'bear') => void;
   currentRealm?: string;
 }
 
@@ -18,36 +19,72 @@ const WorldMap = ({ isOpen, onClose, onSelectRealm, currentRealm }: WorldMapProp
   const [hoveredRealm, setHoveredRealm] = useState<string | null>(null);
 
   const realms = [
-    { 
-      id: 'human', 
-      name: 'عالم البشر', 
+    {
+      id: 'human',
+      name: 'أرض كوش',
       image: realmHuman,
       position: { x: 20, y: 50 },
-      color: 'human-smoke',
-      description: 'أرض الصراعات والطموح'
+      color: 'kush-gold',
+      description: 'أغنى الأمم الأربعة',
+      styles: {
+        border: 'border-[#FFD700]', // Gold
+        text: 'text-[#FFD700]',
+        shadow: 'shadow-[0_0_15px_rgba(255,215,0,0.6)]',
+        hoverBorder: 'hover:border-[#FFD700]',
+        glow: 'bg-[#FFD700]'
+      }
     },
-    { 
-      id: 'elven', 
-      name: 'عالم الجان', 
+    {
+      id: 'elven',
+      name: 'أرض أرك',
       image: realmElven,
-      position: { x: 50, y: 30 },
-      color: 'elven-glow',
-      description: 'أرض الأرواح والذكريات'
+      position: { x: 40, y: 50 },
+      color: 'ark-white',
+      description: 'قلب العالم الجديد النابض',
+      styles: {
+        border: 'border-white', // White
+        text: 'text-white',
+        shadow: 'shadow-[0_0_15px_rgba(255,255,255,0.6)]',
+        hoverBorder: 'hover:border-white',
+        glow: 'bg-white'
+      }
     },
-    { 
-      id: 'demon', 
-      name: 'أورفالم', 
+    {
+      id: 'demon',
+      name: 'أرض كال',
       image: realmDemon,
+      position: { x: 60, y: 50 },
+      color: 'kal-sand',
+      description: 'أرض الجفاف والموارد الشحيحة',
+      styles: {
+        border: 'border-[#E6D08A]', // Ramli (Sandy) - Adjusted to be visible
+        text: 'text-[#E6D08A]',
+        shadow: 'shadow-[0_0_15px_rgba(230,208,138,0.6)]',
+        hoverBorder: 'hover:border-[#E6D08A]',
+        glow: 'bg-[#E6D08A]'
+      }
+    },
+    {
+      id: 'bear',
+      name: 'أرض توبال',
+      image: realmBear,
       position: { x: 80, y: 50 },
-      color: 'demon-fire',
-      description: 'أرض الفوضى والنار'
+      color: 'tubal-blue',
+      description: 'أرض الجنود والسلاح',
+      styles: {
+        border: 'border-[#376aa3]', // Dark Blue
+        text: 'text-[#376aa3]',
+        shadow: 'shadow-[0_0_15px_rgba(0,0,139,0.6)]',
+        hoverBorder: 'hover:border-[#376aa3]',
+        glow: 'bg-[#376aa3]'
+      }
     },
   ];
 
   if (!isOpen) return null;
 
   return (
-    <div 
+    <div
       className={cn(
         'fixed inset-0 z-50 flex items-center justify-center',
         'bg-black/90 backdrop-blur-md',
@@ -56,7 +93,7 @@ const WorldMap = ({ isOpen, onClose, onSelectRealm, currentRealm }: WorldMapProp
       onClick={onClose}
     >
       {/* Close Button */}
-      <button 
+      <button
         className="absolute top-4 right-4 p-2 text-foreground/70 hover:text-foreground transition-colors z-50"
         onClick={onClose}
       >
@@ -66,22 +103,22 @@ const WorldMap = ({ isOpen, onClose, onSelectRealm, currentRealm }: WorldMapProp
       {/* Map Title */}
       <div className="absolute top-8 left-1/2 -translate-x-1/2 text-center">
         <h2 className="title-fantasy text-3xl md:text-4xl text-foreground mb-2">
-          خريطة العوالم
+          ممالك العالم ما بعد الكارثة
         </h2>
         <p className="text-muted-foreground text-sm">اختر وجهتك</p>
       </div>
 
       {/* Map Container */}
-      <div 
-        className="relative w-full max-w-4xl h-[70vh] mx-4"
+      <div
+        className="relative w-full max-w-6xl h-[60vh] mx-4"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Map Background - Parchment Style */}
         <div className="absolute inset-0 bg-gradient-to-br from-amber-950/30 via-stone-900/50 to-amber-950/30 rounded-2xl border border-ancient-gold/30" />
-        
+
         {/* Decorative Border */}
         <div className="absolute inset-2 border border-ancient-gold/20 rounded-xl" />
-        
+
         {/* Connection Lines */}
         <svg className="absolute inset-0 w-full h-full pointer-events-none">
           <defs>
@@ -91,25 +128,10 @@ const WorldMap = ({ isOpen, onClose, onSelectRealm, currentRealm }: WorldMapProp
               <stop offset="100%" stopColor="hsl(45 80% 55% / 0.3)" />
             </linearGradient>
           </defs>
-          {/* Human to Elven */}
-          <line 
-            x1="20%" y1="50%" x2="50%" y2="30%" 
-            stroke="url(#lineGradient)" 
-            strokeWidth="2"
-            strokeDasharray="8 4"
-          />
-          {/* Elven to Demon */}
-          <line 
-            x1="50%" y1="30%" x2="80%" y2="50%" 
-            stroke="url(#lineGradient)" 
-            strokeWidth="2"
-            strokeDasharray="8 4"
-          />
-          {/* Human to Demon (through center) */}
-          <path 
-            d="M 20% 50% Q 50% 70% 80% 50%" 
-            fill="none"
-            stroke="url(#lineGradient)" 
+          {/* Single Straight Line Connecting All */}
+          <line
+            x1="20%" y1="50%" x2="80%" y2="50%"
+            stroke="url(#lineGradient)"
             strokeWidth="2"
             strokeDasharray="8 4"
           />
@@ -125,7 +147,7 @@ const WorldMap = ({ isOpen, onClose, onSelectRealm, currentRealm }: WorldMapProp
               currentRealm === realm.id && 'scale-125'
             )}
             style={{ left: `${realm.position.x}%`, top: `${realm.position.y}%` }}
-            onClick={() => onSelectRealm(realm.id as 'human' | 'elven' | 'demon')}
+            onClick={() => onSelectRealm(realm.id as 'human' | 'elven' | 'demon' | 'bear')}
             onMouseEnter={() => setHoveredRealm(realm.id)}
             onMouseLeave={() => setHoveredRealm(null)}
           >
@@ -133,14 +155,14 @@ const WorldMap = ({ isOpen, onClose, onSelectRealm, currentRealm }: WorldMapProp
             <div className={cn(
               'w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden',
               'border-4 transition-all duration-300',
-              realm.id === 'demon' && 'border-demon-fire/70 hover:border-demon-fire shadow-demon',
-              realm.id === 'elven' && 'border-elven-glow/70 hover:border-elven-glow shadow-elven',
-              realm.id === 'human' && 'border-human-ash/70 hover:border-human-ash shadow-human',
+              realm.styles.border,
+              realm.styles.hoverBorder,
+              realm.styles.shadow,
               'group-hover:scale-110',
               currentRealm === realm.id && 'ring-4 ring-ancient-gold'
             )}>
-              <img 
-                src={realm.image} 
+              <img
+                src={realm.image}
                 alt={realm.name}
                 className="w-full h-full object-cover"
               />
@@ -153,9 +175,7 @@ const WorldMap = ({ isOpen, onClose, onSelectRealm, currentRealm }: WorldMapProp
             )}>
               <span className={cn(
                 'text-sm md:text-base font-bold block',
-                realm.id === 'demon' && 'text-demon-fire',
-                realm.id === 'elven' && 'text-elven-glow',
-                realm.id === 'human' && 'text-human-ash',
+                realm.styles.text
               )}>
                 {realm.name}
               </span>
@@ -176,24 +196,10 @@ const WorldMap = ({ isOpen, onClose, onSelectRealm, currentRealm }: WorldMapProp
             {/* Pulse Effect */}
             <div className={cn(
               'absolute inset-0 rounded-full animate-ping opacity-30',
-              realm.id === 'demon' && 'bg-demon-fire',
-              realm.id === 'elven' && 'bg-elven-glow',
-              realm.id === 'human' && 'bg-human-smoke',
+              realm.styles.glow
             )} />
           </button>
         ))}
-
-        {/* Center - The Nexus */}
-        <div 
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-        >
-          <div className="w-16 h-16 rounded-full bg-gradient-to-br from-secondary/50 to-primary/50 border-2 border-ancient-gold/50 flex items-center justify-center animate-glow-pulse">
-            <span className="text-2xl">⚔️</span>
-          </div>
-          <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-ancient-gold whitespace-nowrap">
-            نقطة التقاء العوالم
-          </span>
-        </div>
       </div>
 
       {/* Instructions */}

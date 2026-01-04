@@ -13,7 +13,7 @@ interface Particle {
 
 interface ParticleBackgroundProps {
   count?: number;
-  type?: 'dust' | 'ember' | 'magic';
+  type?: 'dust' | 'ember' | 'magic' | 'royal';
   className?: string;
 }
 
@@ -26,9 +26,23 @@ const ParticleBackground = ({
 
   useEffect(() => {
     const colors = {
-      dust: ['hsl(45 20% 70% / 0.3)', 'hsl(280 30% 60% / 0.2)', 'hsl(0 0% 80% / 0.2)'],
-      ember: ['hsl(10 90% 50% / 0.6)', 'hsl(25 100% 50% / 0.5)', 'hsl(40 100% 50% / 0.4)'],
-      magic: ['hsl(180 70% 50% / 0.4)', 'hsl(280 60% 60% / 0.3)', 'hsl(160 60% 50% / 0.3)'],
+      dust: [
+        'hsl(0 70% 50% / 0.25)',
+        'hsl(0 60% 40% / 0.2)',
+      ],
+      ember: [
+        'hsl(0 90% 55% / 0.6)',
+        'hsl(0 80% 45% / 0.5)',
+      ],
+      magic: [
+        'hsl(0 70% 50% / 0.35)',
+        'hsl(0 60% 40% / 0.25)',
+      ],
+      royal: [
+        'hsl(45 90% 60% / 0.6)',   // Gold
+        'hsl(40 60% 95% / 0.7)',   // Warm White
+      ],
+
     };
 
     const newParticles: Particle[] = Array.from({ length: count }, (_, i) => ({
@@ -63,7 +77,7 @@ const ParticleBackground = ({
             filter: type === 'ember' ? 'blur(1px)' : 'none',
             boxShadow: type === 'ember'
               ? `0 0 ${particle.size * 2}px ${particle.color}`
-              : type === 'magic'
+              : (type === 'magic' || type === 'royal')
                 ? `0 0 ${particle.size}px ${particle.color}`
                 : 'none',
             willChange: 'transform, opacity',

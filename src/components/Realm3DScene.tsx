@@ -1,20 +1,16 @@
-import { useState, useEffect, useRef, ReactNode, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 import ParticleBackground from './ParticleBackground';
-
 import MagicalScrollBox from './MagicalScrollBox';
 import TypewriterText from './TypewriterText';
-
-interface Portal {
-  realm: string;
-  x: number;
-  y: number;
-  icon: string;
-  label: string;
-}
+import kushSnake from '@/assets/kush-snake.png';
+import kingdomEagle from '@/assets/kingdom-eagle.png';
+import kingdomFox from '@/assets/kingdom-fox.png';
+import kingdomBear from '@/assets/kingdom-bear.png';
+import bearSymbol from '@/assets/bear-icon.png';
 
 interface Realm3DSceneProps {
-  realm: 'human' | 'elven' | 'demon';
+  realm: 'human' | 'elven' | 'demon' | 'bear';
   backgroundImage: string;
   title: string;
   description: string;
@@ -82,32 +78,42 @@ const Realm3DScene = ({
     human: {
       variant: 'human' as const,
       particleType: 'dust' as const,
-      gradient: 'from-human-smoke/80 via-transparent to-human-ash/60',
+      gradient: 'from-amber-900/60 via-transparent to-amber-600/30', // Gold/Royal Theme
       portals: [
         { realm: 'elven', x: 15, y: 40, icon: '🌙', label: 'إلى عالم الجان' },
-        { realm: 'demon', x: 85, y: 40, icon: '🔥', label: 'إلى أورفالم' },
+        { realm: 'demon', x: 85, y: 40, icon: '🦊', label: 'إلى أرض كال' },
       ],
-      fogColor: 'bg-human-smoke/20',
+      fogColor: 'bg-amber-600/10',
     },
     elven: {
       variant: 'elven' as const,
-      particleType: 'magic' as const,
-      gradient: 'from-elven-mist/80 via-transparent to-elven-glow/40',
+      particleType: 'royal' as const,
+      gradient: 'from-[#FFFDF7]/90 via-transparent to-[#FBF8E6]/50',
       portals: [
         { realm: 'human', x: 15, y: 40, icon: '🏛️', label: 'إلى عالم البشر' },
-        { realm: 'demon', x: 85, y: 40, icon: '🔥', label: 'إلى أورفالم' },
+        { realm: 'demon', x: 85, y: 40, icon: '🦊', label: 'إلى أرض كال' },
       ],
-      fogColor: 'bg-elven-mist/20',
+      fogColor: 'bg-[#FFFDF7]/15',
     },
     demon: {
       variant: 'demon' as const,
-      particleType: 'ember' as const,
-      gradient: 'from-demon-fire/60 via-transparent to-demon-ember/40',
+      particleType: 'dust' as const, // Desert dust
+      gradient: 'from-orange-900/60 via-transparent to-amber-700/40', // Sandy/Copper Theme
       portals: [
         { realm: 'human', x: 15, y: 40, icon: '🏛️', label: 'إلى عالم البشر' },
         { realm: 'elven', x: 85, y: 40, icon: '🌙', label: 'إلى عالم الجان' },
       ],
-      fogColor: 'bg-demon-fire/10',
+      fogColor: 'bg-orange-600/10',
+    },
+    bear: {
+      variant: 'bear' as const, // Using dedicated bear variant
+      particleType: 'royal' as const, // Royal for snow/ice feel? Or generic dust? Let's stick to dust or use royal for 'snow'
+      gradient: 'from-slate-900/60 via-transparent to-cyan-900/30', // Cold Blue Gradient
+      portals: [
+        { realm: 'human', x: 15, y: 40, icon: '🐍', label: 'إلى أرض كوش' },
+        { realm: 'elven', x: 85, y: 40, icon: '🌙', label: 'إلى أرض أرك' },
+      ],
+      fogColor: 'bg-cyan-100/10', // Cold fog
     },
   };
 
@@ -158,7 +164,16 @@ const Realm3DScene = ({
       )} />
 
       {/* Vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_30%,_hsl(260_40%_3%_/_0.8)_100%)]" />
+      <div className={cn(
+        "absolute inset-0",
+        realm === 'elven'
+          ? "bg-[radial-gradient(ellipse_at_center,_transparent_40%,_hsl(40_30%_90%_/_0.7)_100%)]" // Soft Royal White Vignette
+          : realm === 'demon'
+            ? "bg-[radial-gradient(ellipse_at_center,_transparent_30%,_hsl(30_40%_20%_/_0.6)_100%)]" // Sandy Vignette
+            : realm === 'bear'
+              ? "bg-[radial-gradient(ellipse_at_center,_transparent_30%,_hsl(200_50%_40%_/_0.4)_100%)]" // Cold Light Blue Vignette
+              : "bg-[radial-gradient(ellipse_at_center,_transparent_30%,_hsl(260_40%_3%_/_0.8)_100%)]" // Dark Vignette for others
+      )} />
 
       {/* Particles - Foreground */}
       <div
@@ -172,69 +187,384 @@ const Realm3DScene = ({
         <ParticleBackground type={config.particleType} count={35} />
       </div>
 
-      {/* Portal Markers */}
-      {config.portals.map((portal) => (
-        <button
-          key={portal.realm}
-          className={cn(
-            'absolute z-20 transform -translate-x-1/2 -translate-y-1/2',
-            'w-20 h-20 md:w-24 md:h-24 rounded-full',
-            'flex flex-col items-center justify-center gap-1',
-            'transition-all duration-300 cursor-pointer',
-            'bg-black/30 backdrop-blur-sm border-2',
-            'hover:scale-125 hover:bg-black/50',
-            portal.realm === 'demon' && 'border-demon-fire/50 hover:border-demon-fire shadow-demon',
-            portal.realm === 'elven' && 'border-elven-glow/50 hover:border-elven-glow shadow-elven',
-            portal.realm === 'human' && 'border-human-ash/50 hover:border-human-ash shadow-human',
-          )}
-          style={{ left: `${portal.x}%`, top: `${portal.y}%` }}
-          onClick={() => onPortalEnter(portal.realm)}
-        >
-          <span className="text-3xl">{portal.icon}</span>
-          <span className="text-xs text-foreground/80 text-center px-1">{portal.label}</span>
 
-          {/* Portal glow */}
-          <div className={cn(
-            'absolute inset-0 rounded-full animate-ping opacity-20',
-            portal.realm === 'demon' && 'bg-demon-fire',
-            portal.realm === 'elven' && 'bg-elven-glow',
-            portal.realm === 'human' && 'bg-human-smoke',
-          )} />
-        </button>
-      ))}
 
 
 
       {/* Story Text Box */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 w-full max-w-2xl px-4">
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 w-full max-w-4xl px-2 md:px-4">
         {showText && (
-          <MagicalScrollBox variant={config.variant} className="animate-fade-in-up">
-            <h2 className={cn(
-              'title-fantasy text-2xl md:text-3xl mb-4 text-center',
-              realm === 'demon' && 'text-demon-fire',
-              realm === 'elven' && 'text-elven-glow',
-              realm === 'human' && 'text-human-ash',
-            )}>
-              {title}
-            </h2>
-            <p className="text-base md:text-lg text-foreground/90 leading-relaxed text-center font-arabic">
-              <TypewriterText text={description} speed={30} />
-            </p>
+          <MagicalScrollBox
+            variant={config.variant}
+            className={cn(
+              "animate-fade-in-up !backdrop-blur-md !py-3 md:!py-6 transition-all duration-500",
+              realm !== 'elven' && realm !== 'demon' && realm !== 'bear' && "!bg-black/50" // Default dark for others
+            )
+            }
+          >
+            {realm === 'human' ? (
+              <div className="text-center font-arabic">
+                {/* Header */}
+                <h2 className="title-fantasy text-2xl md:text-4xl mb-1 text-amber-500 drop-shadow-[0_0_15px_rgba(245,158,11,0.6)]">
+                  {"أرض كوش"}
+                </h2>
+
+                {/* Description - 2 Lines on Mobile, 1 on Desktop */}
+                <div className="text-xs md:text-lg text-amber-100/90 mb-3 md:mb-4 font-bold leading-relaxed md:leading-normal whitespace-normal md:whitespace-nowrap overflow-hidden text-ellipsis px-1">
+                  {"أرض الذهب والماء والموارد - أغنى الأمم الأربعة وأكثرها قوة اقتصادية"}
+                </div>
+
+                {/* 3-Column Grid - Horizontal on Mobile too */}
+                <div className="grid grid-cols-3 gap-1 md:gap-4 text-amber-50/90 items-start md:items-center divide-x divide-x-reverse divide-amber-500/20 md:divide-none" dir="rtl">
+
+                  {/* Right Column: Wealth Sources */}
+                  <div className="flex flex-col items-center gap-1 md:border-l md:border-amber-500/20 md:pl-2">
+                    <h3 className="text-[10px] md:text-lg font-bold text-amber-400 mb-0 md:mb-1 whitespace-nowrap">{"مصدر الثروة"}</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-1 md:gap-x-4 gap-y-0 md:gap-y-1 text-[9px] md:text-base opacity-90 text-center md:text-right">
+                      <div className="whitespace-nowrap">{"الغذاء"}</div>
+                      <div className="whitespace-nowrap">{"الحرير"}</div>
+                      <div className="whitespace-nowrap">{"الطاقة"}</div>
+                      <div className="whitespace-nowrap">{"الذهب"}</div>
+                    </div>
+                  </div>
+
+                  {/* Center Column: Ruler */}
+                  <div className="flex flex-col items-center justify-center gap-1">
+                    <h3 className="text-[10px] md:text-lg font-bold text-amber-400 mb-0 md:mb-1 whitespace-nowrap">{"الحاكم الحالي"}</h3>
+                    <div className="text-[9px] md:text-lg font-bold whitespace-nowrap">{"الأميرة شارمين"}</div>
+                    <div className="text-[8px] md:text-xs opacity-70 whitespace-nowrap scale-90 md:scale-100 origin-top">{"(وصاية القائد نوح)"}</div>
+                  </div>
+
+                  {/* Left Column: Symbol */}
+                  <div className="flex flex-col items-center gap-1 md:border-r md:border-amber-500/20 md:pr-2">
+                    <h3 className="text-[10px] md:text-lg font-bold text-amber-400 mb-0 md:mb-1 whitespace-nowrap">{"الرمز"}</h3>
+                    {/* Snake PNG Icon */}
+                    <img
+                      src={kushSnake}
+                      alt="Snake Symbol"
+                      className="w-8 h-8 md:w-16 md:h-16 object-contain drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]"
+                    />
+                  </div>
+
+                </div>
+              </div>
+            ) : realm === 'bear' ? (
+              <div className="text-center font-arabic">
+                {/* Header */}
+                <h2
+                  className="title-fantasy text-2xl md:text-4xl mb-1 text-[#0891b2] !drop-shadow-none"
+                  style={{ textShadow: '0 0 15px rgba(34, 211, 238, 0.6)' }}
+                >
+                  {"أرض توبال"}
+                </h2>
+
+                {/* Description */}
+                <div className="text-xs md:text-lg text-cyan-800 mb-3 md:mb-4 font-bold leading-relaxed md:leading-normal whitespace-normal md:whitespace-nowrap overflow-hidden text-ellipsis px-1 !drop-shadow-none">
+                  {"أرض الجنود والسلاح والثروة البشرية الضخمة."}
+                </div>
+
+                {/* 3-Column Grid */}
+                <div className="grid grid-cols-3 gap-1 md:gap-4 text-cyan-950 items-start md:items-center divide-x divide-x-reverse divide-cyan-500/30 md:divide-none" dir="rtl">
+
+                  {/* Right Column: Wealth Sources */}
+                  <div className="flex flex-col items-center gap-1 md:border-l md:border-cyan-600/30 md:pl-2">
+                    <h3 className="text-[10px] md:text-lg font-bold text-[#0891b2] mb-0 md:mb-1 whitespace-nowrap !drop-shadow-none">{"مصدر الثروة"}</h3>
+                    <div className="grid grid-cols-1 gap-0 text-[9px] md:text-base font-semibold text-center md:text-right text-cyan-950 !drop-shadow-none">
+                      <div className="whitespace-nowrap">{"الجيش"}</div>
+                    </div>
+                  </div>
+
+                  {/* Center Column: Ruler */}
+                  <div className="flex flex-col items-center justify-center gap-1">
+                    <h3 className="text-[10px] md:text-lg font-bold text-[#0891b2] mb-0 md:mb-1 whitespace-nowrap !drop-shadow-none">{"الحاكم الحالي"}</h3>
+                    <div className="text-[8px] md:text-sm font-bold whitespace-nowrap text-cyan-950 !drop-shadow-none">{"آلبرت وأنستازيا"}</div>
+                    <div className="text-[7px] md:text-[10px] opacity-70 whitespace-nowrap scale-90 md:scale-100 origin-top text-cyan-800 !drop-shadow-none">{"(بتفويض من القائد كومر)"}</div>
+                  </div>
+
+                  {/* Left Column: Symbol */}
+                  <div className="flex flex-col items-center gap-1 md:border-r md:border-cyan-600/30 md:pr-2">
+                    <h3 className="text-[10px] md:text-lg font-bold text-[#0891b2] mb-0 md:mb-1 whitespace-nowrap !drop-shadow-none">{"الرمز"}</h3>
+                    <img
+                      src={kingdomBear}
+                      alt="Bear Symbol"
+                      className="w-8 h-8 md:w-16 md:h-16 object-contain"
+                      style={{ filter: "brightness(0.5) sepia(1) hue-rotate(170deg) saturate(3)" }} // Dark Blue Filter for Symbol
+                    />
+                  </div>
+
+                </div>
+              </div>
+            ) : realm === 'elven' ? (
+              <div className="text-center font-arabic">
+                {/* Header - Land of Ark */}
+                <h2
+                  className="title-fantasy text-2xl md:text-4xl mb-1 text-[#f59e0b]"
+                  style={{ textShadow: 'none' }}
+                >
+                  {"أرض أرك"}
+                </h2>
+
+                {/* Description */}
+                <div className="text-xs md:text-lg text-slate-600 mb-3 md:mb-4 font-bold leading-relaxed md:leading-normal whitespace-normal md:whitespace-nowrap overflow-hidden text-ellipsis px-1">
+                  {"قلب العالم الجديد النابض، ومركز علمه وثقافته وحكمه. مقصد قاطني الأمم الأخرى جميعًا."}
+                </div>
+
+                {/* 3-Column Grid */}
+                <div className="grid grid-cols-3 gap-1 md:gap-4 text-slate-700 items-start md:items-center divide-x divide-x-reverse divide-amber-500/30 md:divide-none" dir="rtl">
+
+                  {/* Right Column: Wealth Sources */}
+                  <div className="flex flex-col items-center gap-1 md:border-l md:border-amber-500/30 md:pl-2">
+                    <h3 className="text-[10px] md:text-lg font-bold text-amber-600 mb-0 md:mb-1 whitespace-nowrap">{"مصدر الثروة"}</h3>
+                    <div className="grid grid-cols-1 gap-0 md:gap-1 text-[9px] md:text-base font-semibold text-center md:text-right">
+                      <div className="whitespace-nowrap">{"العلوم"}</div>
+                      <div className="whitespace-nowrap">{"التجارة"}</div>
+                    </div>
+                  </div>
+
+                  {/* Center Column: Ruler */}
+                  <div className="flex flex-col items-center justify-center gap-1">
+                    <h3 className="text-[10px] md:text-lg font-bold text-amber-600 mb-0 md:mb-1 whitespace-nowrap">{"الحاكم الحالي"}</h3>
+                    <div className="text-[9px] md:text-lg font-bold whitespace-nowrap text-slate-800">{"القائد الأعلى نوح"}</div>
+                  </div>
+
+                  {/* Left Column: Symbol */}
+                  <div className="flex flex-col items-center gap-1 md:border-r md:border-amber-500/30 md:pr-2">
+                    <h3 className="text-[10px] md:text-lg font-bold text-amber-600 mb-0 md:mb-1 whitespace-nowrap">{"الرمز"}</h3>
+                    {/* Eagle PNG Icon */}
+                    <img
+                      src={kingdomEagle}
+                      alt="Eagle Symbol"
+                      className="w-8 h-8 md:w-16 md:h-16 object-contain drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]"
+                    />
+                  </div>
+
+                </div>
+              </div>
+            ) : realm === 'demon' ? (
+              <div className="text-center font-arabic">
+                {/* Header - Land of Kal */}
+                <h2
+                  className="title-fantasy text-2xl md:text-4xl mb-1 text-[#D4AF37] !drop-shadow-none"
+                  style={{ textShadow: 'none' }}
+                >
+                  {"أرض كال"}
+                </h2>
+
+                {/* Description */}
+                <div className="text-xs md:text-lg text-[#3B2A12] mb-3 md:mb-4 font-bold leading-relaxed md:leading-normal whitespace-normal md:whitespace-nowrap overflow-hidden text-ellipsis px-1">
+                  {"أرض شديدة الجفاف، قليلة الموارد، شديدة القرب من بوابات الجوج."}
+                </div>
+
+                {/* 3-Column Grid */}
+                <div className="grid grid-cols-3 gap-1 md:gap-4 text-[#3B2A12] items-start md:items-center divide-x divide-x-reverse divide-[#D4AF37]/50 md:divide-none" dir="rtl">
+
+                  {/* Right Column: Wealth Sources */}
+                  <div className="flex flex-col items-center gap-1 md:border-l md:border-[#D4AF37]/50 md:pl-2">
+                    <h3 className="text-[10px] md:text-lg font-bold text-[#A77C2D] mb-0 md:mb-1 whitespace-nowrap">{"مصدر الثروة"}</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-1 md:gap-x-4 gap-y-0 md:gap-y-1 text-[9px] md:text-base font-semibold text-center md:text-right">
+                      <div className="whitespace-nowrap">{"الدعارة"}</div>
+                      <div className="whitespace-nowrap">{"العبيد"}</div>
+                      <div className="whitespace-nowrap col-span-1 md:col-span-2 text-center">{"الموظفين الكفء"}</div>
+                    </div>
+                  </div>
+
+                  {/* Center Column: Ruler */}
+                  <div className="flex flex-col items-center justify-center gap-1">
+                    <h3 className="text-[10px] md:text-lg font-bold text-[#A77C2D] mb-0 md:mb-1 whitespace-nowrap">{"الحاكم الحالي"}</h3>
+                    <div className="text-[9px] md:text-lg font-bold whitespace-nowrap">{"الأمير جون"}</div>
+                    <div className="text-[8px] md:text-xs opacity-80 whitespace-nowrap scale-90 md:scale-100 origin-top">
+                      {"(تحت وصاية القائد نوح)"}
+                    </div>
+                  </div>
+
+                  {/* Left Column: Symbol */}
+                  <div className="flex flex-col items-center gap-1 md:border-r md:border-[#D4AF37]/50 md:pr-2">
+                    <h3 className="text-[10px] md:text-lg font-bold text-[#A77C2D] mb-0 md:mb-1 whitespace-nowrap">{"الرمز"}</h3>
+                    {/* Fox Icon - Flat Gold Color */}
+                    <div
+                      className="w-8 h-8 md:w-16 md:h-16 bg-[#D4AF37]"
+                      style={{
+                        maskImage: `url(${kingdomFox})`,
+                        WebkitMaskImage: `url(${kingdomFox})`,
+                        maskSize: 'contain',
+                        WebkitMaskSize: 'contain',
+                        maskRepeat: 'no-repeat',
+                        WebkitMaskRepeat: 'no-repeat',
+                        maskPosition: 'center',
+                        WebkitMaskPosition: 'center'
+                      }}
+                    />
+                  </div>
+
+                </div>
+              </div>
+            ) : (
+              // Generic layout for other realms
+              <>
+                <h2 className={cn(
+                  'title-fantasy text-2xl md:text-3xl mb-4 text-center',
+                  realm === 'demon' && 'text-demon-fire',
+                )}>
+                  {title}
+                </h2>
+                <p className="text-base md:text-lg text-foreground/90 leading-relaxed text-center font-arabic">
+                  <TypewriterText text={description} speed={30} />
+                </p>
+              </>
+            )}
           </MagicalScrollBox>
         )}
       </div>
 
-      {/* Map hint - Desktop only */}
-      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 hidden md:block">
-        <div className="scroll-box px-4 py-2 animate-fade-in">
-          <p className="text-sm text-muted-foreground text-center">
-            اضغط <kbd className="px-1 bg-secondary/30 rounded mx-1">M</kbd> لفتح الخريطة
-          </p>
-        </div>
+      {/* Top Navigation Bar - Fixed 4 Kingdoms */}
+      <div className={cn(
+        "absolute top-6 left-1/2 -translate-x-1/2 z-50 flex items-center justify-center gap-4 md:gap-8 px-6 py-3 rounded-full backdrop-blur-md transition-all duration-300",
+        realm === 'elven'
+          ? "bg-[#FFFDF7]/90 border border-[#D4AF37]/50 shadow-[0_0_20px_rgba(212,175,55,0.4)]" // Ark Theme: Ivory + Gold
+          : realm === 'demon'
+            ? "bg-[#FFFBF2] border border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.2)]" // Desert Royal Theme: Ivory + Gold
+            : realm === 'bear'
+              ? "bg-white border border-cyan-100 shadow-[0_0_20px_rgba(173,216,230,0.5)]" // Tobal: Pure White + Ice Blue
+              : "bg-black/40 border border-amber-500/30 shadow-[0_0_30px_rgba(0,0,0,0.5)]" // Default Dark Theme
+      )}>
+        {/* Kush (Snake) */}
+        <button
+          onClick={() => onPortalEnter('human')}
+          className={cn(
+            "relative group transition-all duration-300",
+            realm === 'human'
+              ? "scale-125 opacity-100"
+              : realm === 'bear'
+                ? "scale-100 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 hover:scale-110 hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]" // Light Blue Hover
+                : realm === 'demon'
+                  ? "scale-100 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 hover:scale-110"
+                  : "scale-100 opacity-50 hover:opacity-90 hover:scale-110"
+          )}
+        >
+          <div className={cn("absolute -inset-2 bg-amber-500/20 rounded-full blur-md transition-opacity duration-300",
+            realm === 'human' ? "opacity-100" : "opacity-0 group-hover:opacity-50"
+          )} />
+          <img
+            src={kushSnake}
+            alt="Land of Kush"
+            className={cn(
+              "w-8 h-8 md:w-10 md:h-10 object-contain drop-shadow-[0_0_5px_rgba(245,158,11,0.8)]",
+              (realm === 'demon' || realm === 'bear') && "sepia-[.3]" // Slight sepia for remaining color
+            )}
+          />
+        </button>
+
+        {/* Elven (Eagle) */}
+        <button
+          onClick={() => onPortalEnter('elven')}
+          className={cn(
+            "relative group transition-all duration-300",
+            realm === 'elven'
+              ? "scale-125 opacity-100"
+              : realm === 'bear'
+                ? "scale-100 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 hover:scale-110 hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]" // Light Blue Hover
+                : realm === 'demon'
+                  ? "scale-100 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 hover:scale-110"
+                  : "scale-100 opacity-50 hover:opacity-90 hover:scale-110"
+          )}
+        >
+          <div className={cn("absolute -inset-2 bg-amber-500/20 rounded-full blur-md transition-opacity duration-300",
+            realm === 'elven' ? "opacity-100" : "opacity-0 group-hover:opacity-50"
+          )} />
+          <img
+            src={kingdomEagle}
+            alt="Elven Realm"
+            className={cn(
+              "w-8 h-8 md:w-10 md:h-10 object-contain drop-shadow-[0_0_5px_rgba(245,158,11,0.8)]",
+              (realm === 'demon' || realm === 'bear') && "sepia-[.3]"
+            )}
+          />
+        </button>
+
+        {/* Demon (Fox) */}
+        <button
+          onClick={() => onPortalEnter('demon')}
+          className={cn(
+            "relative group transition-all duration-300",
+            realm === 'demon'
+              ? "scale-125 opacity-100"
+              : realm === 'bear'
+                ? "scale-100 opacity-50 hover:opacity-90 hover:scale-110 grayscale hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]" // Light Blue Hover
+                : "scale-100 opacity-50 hover:opacity-90 hover:scale-110"
+          )}
+        >
+          <div className={cn("absolute -inset-2 bg-[#D4AF37]/30 rounded-full blur-md transition-opacity duration-300",
+            realm === 'demon' ? "opacity-100" : "opacity-0 group-hover:opacity-50"
+          )} />
+
+          {realm === 'demon' ? (
+            /* Flat Gold Fox Icon using Mask */
+            <div
+              className="w-8 h-8 md:w-10 md:h-10 bg-[#D4AF37]"
+              style={{
+                maskImage: `url(${kingdomFox})`,
+                WebkitMaskImage: `url(${kingdomFox})`,
+                maskSize: 'contain',
+                WebkitMaskSize: 'contain',
+                maskRepeat: 'no-repeat',
+                WebkitMaskRepeat: 'no-repeat',
+                maskPosition: 'center',
+                WebkitMaskPosition: 'center'
+              }}
+            />
+          ) : (
+            <img
+              src={kingdomFox}
+              alt="Demon Realm"
+              className="w-8 h-8 md:w-10 md:h-10 object-contain drop-shadow-[0_0_5px_rgba(245,158,11,0.8)]"
+            />
+          )}
+        </button>
+
+        {/* Bear (Active) */}
+        <button
+          onClick={() => onPortalEnter('bear')}
+          className={cn(
+            "relative group transition-all duration-300",
+            realm === 'bear'
+              ? "scale-125 opacity-100"
+              : realm === 'demon'
+                ? "scale-100 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 hover:scale-110"
+                : "scale-100 opacity-50 hover:opacity-90 hover:scale-110"
+          )}
+        >
+          <div className={cn("absolute -inset-2 bg-cyan-400/30 rounded-full blur-md transition-opacity duration-300",
+            realm === 'bear' ? "opacity-100" : "opacity-0 group-hover:opacity-50"
+          )} />
+
+          {realm === 'bear' ? (
+            /* Flat Ice Blue Bear Icon using Mask */
+            <div
+              className="w-8 h-8 md:w-10 md:h-10 bg-[#376aa3]"
+              style={{
+                maskImage: `url(${kingdomBear})`,
+                WebkitMaskImage: `url(${kingdomBear})`,
+                maskSize: 'contain',
+                WebkitMaskSize: 'contain',
+                maskRepeat: 'no-repeat',
+                WebkitMaskRepeat: 'no-repeat',
+                maskPosition: 'center',
+                WebkitMaskPosition: 'center'
+              }}
+            />
+          ) : (
+            <img
+              src={kingdomBear}
+              alt="Kingdom of Bear"
+              className={cn(
+                "w-8 h-8 md:w-10 md:h-10 object-contain drop-shadow-[0_0_5px_rgba(245,158,11,0.8)]",
+                realm === 'demon' && "sepia-[.3]"
+              )}
+            />
+          )}
+        </button>
       </div>
-
-
-    </section>
+    </section >
   );
 };
 

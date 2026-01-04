@@ -18,8 +18,7 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
   // Refs for GSAP animations
   const bookRef = useRef<HTMLDivElement>(null);
   const bookGlowRef = useRef<HTMLDivElement>(null);
-  const thunderOverlayRef = useRef<HTMLDivElement>(null);
-  const lightningRef = useRef<SVGSVGElement>(null);
+  const dustContainerRef = useRef<HTMLDivElement>(null); // Replaced thunderOverlayRef
   const darkOverlayRef = useRef<HTMLDivElement>(null);
   const embersContainerRef = useRef<HTMLDivElement>(null);
   const continueButtonRef = useRef<HTMLButtonElement>(null);
@@ -27,23 +26,27 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
   // Split text into sections for staged reveal
   const summaryParts = useMemo(() => [
     {
-      text: 'الكتاب الذي يكشف سرَّ صراعِ العوالم الثلاثة… التي تقف جميعُها على حافة الانهيار.',
+      content: <span className="text-red-500 font-bold drop-shadow-[0_0_15px_rgba(220,20,60,0.8)]">الكتاب الذي يروي قصة العالم بعد انهياره</span>,
       isTitle: true,
     },
     {
-      text: 'عالم البشر، الغارق في أطماعه وصراعاته التي لا تنتهي. وعالم الجان، الأسيرُ لماضيه الممزق ودماء أسلافه التي لم تجف بعد. وأورفالم، حيثُ الشياطين لا تعرف سوى الكراهية والفوضى.',
+      content: (
+        <>
+          بدأ كل شيء حين اجتاح فيروس مظلم عالم البشر، وحول أغلب الكائنات الحيةعلى الأرض إلى وحوش <span className="text-red-500 font-bold drop-shadow-[0_0_10px_rgba(220,20,60,0.6)]">«الجوج»</span> .. سمّاه العلماء بـ <span className="text-red-500 font-bold drop-shadow-[0_0_10px_rgba(220,20,60,0.6)]">«فيروس نهاية البشرية»</span> ...
+        </>
+      ),
       isTitle: false,
     },
     {
-      text: 'كل عالم يزعمُ السعي وراء السلام، لكن ما يُسمّى بالسلام لم يكن يومًا سوى كذبة… قناعٌ هشّ يُخفي وجهًا مشوَّهًا بالحروب والمؤامرات.',
+      content: 'وحين اكتشفوا أن مصدر هذا الوباء كان الغطاء النباتي للأرض، اقترفوا خطيئتهم الكبرى.. أزالوا كلَّ ما هو أخضر على وجه الأرض.. وكان هذا آخر ما نعرفه عن العالم القديم قبل أن يفنى.',
       isTitle: false,
     },
     {
-      text: 'فالتحالفات تنهار قبل أن تكتمل، والدماء تسيل بلا نهاية، والظلام يتمدّد ليبتلع كل ما يقف في طريقه.',
+      content: 'لكن بعد ظلامٍ دام لنصف قرن، ولدت أربع قارّات وبشر حاولوا النجاة، وإنقاذ ما تبقّى من الحياة، لكن الإنسان يظل إنسان، يسعى إلى السيطرة، لنفوذ، الشاطة .. عادت الفوضى من جديد، وكثُرت المؤامرات ، وزاد خطر وحوش الجوج، وصارت الأرض على مشارف فناءٍ مؤكّد.',
       isTitle: false,
     },
     {
-      text: 'وفي خضمّ هذه الفوضى يبقى سؤال واحد يطارد الجميع: هل يمكن أن تولد لحظةُ توازنٍ في عالمٍ لا يعرف سوى الحرب؟ أم أن النهاية كُتبت منذ البداية… منذ لحظة نشأة التاريخ؟',
+      content: <span className="text-red-500 font-bold text-2xl md:text-3xl drop-shadow-[0_0_15px_rgba(220,20,60,0.8)]">حتّى ظهر نوح ..</span>,
       isTitle: false,
     },
   ], []);
@@ -113,89 +116,68 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
     };
   }, []);
 
-  // Continuous lightning flicker effect
-  useEffect(() => {
-    const flickerLightning = () => {
-      if (lightningRef.current && !isActivated) {
-        gsap.to(lightningRef.current, {
-          opacity: 0.3 + Math.random() * 0.4,
-          duration: 0.05,
-          onComplete: () => {
-            gsap.to(lightningRef.current, {
-              opacity: 0,
-              duration: 0.15,
-            });
-          }
-        });
-      }
-    };
-
-    const interval = setInterval(() => {
-      if (Math.random() > 0.7) {
-        flickerLightning();
-      }
-    }, 2000);
-
-    return () => clearInterval(interval);
-  }, [isActivated]);
-
-  // Thunder and lightning effect
-  const triggerThunder = useCallback(() => {
+  // Dust Storm Effect Logic
+  const triggerDustStorm = useCallback(() => {
     const tl = gsap.timeline();
 
-    // Intense flash sequence
-    tl.to(thunderOverlayRef.current, {
-      opacity: 1,
-      duration: 0.05,
-    })
-      .to(thunderOverlayRef.current, {
-        opacity: 0,
-        duration: 0.1,
-      })
-      .to(thunderOverlayRef.current, {
-        opacity: 0.9,
-        duration: 0.05,
-      }, '>0.08')
-      .to(thunderOverlayRef.current, {
-        opacity: 0,
-        duration: 0.15,
-      })
-      .to(thunderOverlayRef.current, {
-        opacity: 0.7,
-        duration: 0.05,
-      }, '>0.1')
-      .to(thunderOverlayRef.current, {
-        opacity: 0,
-        duration: 0.3,
-      });
+    if (!dustContainerRef.current) return tl;
 
-    // Show all lightning bolts
-    tl.to(lightningRef.current, {
-      opacity: 1,
-      duration: 0.05,
-    }, 0)
-      .to(lightningRef.current, {
-        opacity: 0,
-        duration: 0.1,
-      })
-      .to(lightningRef.current, {
-        opacity: 0.9,
-        duration: 0.05,
-      }, 0.15)
-      .to(lightningRef.current, {
-        opacity: 0,
-        duration: 0.2,
-      });
+    // Create dust particles
+    const dustParticles: HTMLDivElement[] = [];
+    const particleCount = 15;
+
+    // Clear previous
+    dustContainerRef.current.innerHTML = '';
+
+    for (let i = 0; i < particleCount; i++) {
+      const p = document.createElement('div');
+      const size = 100 + Math.random() * 300;
+      p.style.position = 'absolute';
+      p.style.width = `${size}px`;
+      p.style.height = `${size}px`;
+      p.style.background = 'radial-gradient(circle, rgba(100, 80, 70, 0.8) 0%, rgba(60, 50, 40, 0.4) 60%, transparent 100%)';
+      p.style.filter = 'blur(20px)';
+      p.style.borderRadius = '50%';
+      p.style.opacity = '0';
+      p.style.left = `${50 + (Math.random() - 0.5) * 60}%`;
+      p.style.top = `${50 + (Math.random() - 0.5) * 60}%`;
+      p.style.transform = 'translate(-50%, -50%) scale(0.5)';
+
+      dustContainerRef.current.appendChild(p);
+      dustParticles.push(p);
+    }
+
+    // Animate dust to cover center
+    tl.to(dustParticles, {
+      opacity: 0.9,
+      scale: 2.5,
+      duration: 2.5,
+      stagger: 0.1,
+      ease: 'power2.out',
+    }, 0);
+
+    // Add some rotation and slight movement
+    tl.to(dustParticles, {
+      x: () => (Math.random() - 0.5) * 200,
+      y: () => (Math.random() - 0.5) * 200,
+      rotation: () => (Math.random() - 0.5) * 90,
+      duration: 3,
+      ease: 'sine.inOut',
+    }, 0);
+
+    // Fade out dust slowly after covering
+    tl.to(dustParticles, {
+      opacity: 0,
+      scale: 3,
+      duration: 1.5,
+      stagger: 0.05,
+    }, '+=0.5');
 
     // Darken background
     tl.to(darkOverlayRef.current, {
-      opacity: 0.7,
-      duration: 0.1,
-    }, 0)
-      .to(darkOverlayRef.current, {
-        opacity: 0.4,
-        duration: 0.8,
-      });
+      opacity: 0.8,
+      duration: 1,
+    }, 0);
 
     return tl;
   }, []);
@@ -213,7 +195,7 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
       ease: 'power2.in',
     });
 
-    // Glow explosion before disappearing
+    // Glow explosion before disappearing - RED
     tl.to(bookGlowRef.current, {
       scale: 4,
       opacity: 0,
@@ -277,14 +259,14 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
 
     const masterTl = gsap.timeline();
 
-    // Trigger thunder effect
-    masterTl.add(triggerThunder());
+    // Trigger dust storm effect
+    masterTl.add(triggerDustStorm());
 
     // Make book disappear
-    masterTl.add(disappearBook(), 0.3);
+    masterTl.add(disappearBook(), 0.5);
 
     // Reveal text state trigger
-    masterTl.add(() => setTextRevealed(true), 1.0);
+    masterTl.add(() => setTextRevealed(true), 2.5);
   };
 
   return (
@@ -316,80 +298,10 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
         className="fixed inset-0 pointer-events-none overflow-hidden z-[2]"
       />
 
-      {/* Lightning SVG - Fixed */}
-      {/* Lightning SVG - Optimised for Mobile: Removed complex filters */}
-      <svg
-        ref={lightningRef}
-        className="fixed inset-0 w-full h-full pointer-events-none z-[3]"
-        style={{ opacity: 0 }}
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
-      >
-        {/* Main left lightning bolt */}
-        <path
-          d="M20 0 L22 12 L18 13 L24 28 L19 29 L26 48 L20 49 L28 70 L22 71 L30 100"
-          stroke="rgba(220, 150, 255, 0.9)"
-          strokeWidth="0.6"
-          fill="none"
-          style={{ filter: 'drop-shadow(0 0 8px rgba(220, 150, 255, 0.8))' }}
-        />
-        {/* Branch from left bolt */}
-        <path
-          d="M24 28 L32 35 L28 36 L38 50"
-          stroke="rgba(220, 150, 255, 0.7)"
-          strokeWidth="0.4"
-          fill="none"
-          style={{ filter: 'drop-shadow(0 0 5px rgba(220, 150, 255, 0.6))' }}
-        />
-
-        {/* Main right lightning bolt */}
-        <path
-          d="M85 0 L82 15 L88 16 L80 35 L86 36 L78 58 L84 59 L75 85 L82 86 L72 100"
-          stroke="rgba(220, 150, 255, 0.9)"
-          strokeWidth="0.6"
-          fill="none"
-          style={{ filter: 'drop-shadow(0 0 8px rgba(220, 150, 255, 0.8))' }}
-        />
-        {/* Branch from right bolt */}
-        <path
-          d="M80 35 L70 42 L74 43 L65 55"
-          stroke="rgba(220, 150, 255, 0.7)"
-          strokeWidth="0.4"
-          fill="none"
-          style={{ filter: 'drop-shadow(0 0 5px rgba(220, 150, 255, 0.6))' }}
-        />
-
-        {/* Center lightning bolt - brightest */}
-        <path
-          d="M50 0 L48 8 L54 9 L46 22 L53 23 L44 40 L52 41 L42 60 L50 61 L40 85"
-          stroke="rgba(255, 200, 255, 1)"
-          strokeWidth="0.8"
-          fill="none"
-          style={{ filter: 'drop-shadow(0 0 10px rgba(255, 200, 255, 0.9))' }}
-        />
-
-        {/* Additional bolt - far right */}
-        <path
-          d="M95 0 L93 10 L97 11 L92 25 L96 26 L90 45"
-          stroke="rgba(200, 130, 255, 0.8)"
-          strokeWidth="0.4"
-          fill="none"
-        />
-
-        {/* Additional bolt - far left */}
-        <path
-          d="M5 0 L8 8 L4 9 L10 22 L5 23 L12 40"
-          stroke="rgba(200, 130, 255, 0.8)"
-          strokeWidth="0.4"
-          fill="none"
-        />
-      </svg>
-
-      {/* Thunder Flash Overlay - Simplified */}
+      {/* Dust Storm Container - Replaces Lightning */}
       <div
-        ref={thunderOverlayRef}
-        className="fixed inset-0 pointer-events-none z-[60] bg-white/80"
-        style={{ opacity: 0 }}
+        ref={dustContainerRef}
+        className="fixed inset-0 pointer-events-none z-[50] overflow-hidden"
       />
 
       {/* Floating Book (Centered) */}
@@ -400,32 +312,32 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
           onClick={handleBookClick}
         >
           <div className="relative">
-            {/* Book Glow Effect - Magenta/Purple */}
+            {/* Book Glow Effect - Blood Red */}
             <div
               ref={bookGlowRef}
               className="absolute inset-0 blur-3xl transition-all duration-500 group-hover:scale-[2.2] group-hover:opacity-90"
               style={{
-                background: 'radial-gradient(circle, rgba(200, 100, 255, 0.7) 0%, rgba(150, 50, 200, 0.5) 30%, rgba(100, 30, 150, 0.3) 60%, transparent 80%)',
+                background: 'radial-gradient(circle, rgba(220, 20, 60, 0.7) 0%, rgba(178, 34, 34, 0.5) 30%, rgba(139, 0, 0, 0.3) 60%, transparent 80%)',
                 transform: 'scale(1.8)',
                 opacity: 0.6,
               }}
             />
 
-            {/* Secondary inner glow */}
+            {/* Secondary inner glow - Red */}
             <div
               className="absolute inset-0 blur-xl transition-all duration-500 group-hover:scale-[1.6] group-hover:opacity-80"
               style={{
-                background: 'radial-gradient(circle, rgba(255, 150, 200, 0.5) 0%, rgba(200, 80, 150, 0.3) 40%, transparent 70%)',
+                background: 'radial-gradient(circle, rgba(255, 69, 0, 0.5) 0%, rgba(220, 20, 60, 0.3) 40%, transparent 70%)',
                 transform: 'scale(1.3)',
                 opacity: 0.6,
               }}
             />
 
-            {/* Pulse ring on hover */}
+            {/* Pulse ring on hover - Red */}
             <div
               className="absolute inset-0 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
               style={{
-                background: 'radial-gradient(circle, rgba(255, 200, 255, 0.6) 0%, rgba(220, 150, 255, 0.3) 50%, transparent 70%)',
+                background: 'radial-gradient(circle, rgba(255, 69, 0, 0.6) 0%, rgba(220, 20, 60, 0.3) 50%, transparent 70%)',
                 transform: 'scale(2)',
                 animation: 'pulse-ring 2s ease-in-out infinite',
               }}
@@ -436,15 +348,15 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
               alt="ابن عالمين - أسطورة العهد والنار"
               className="relative w-52 md:w-72 lg:w-80 drop-shadow-2xl transition-all duration-500 group-hover:scale-110"
               style={{
-                filter: 'drop-shadow(0 0 40px rgba(200, 100, 255, 0.7)) drop-shadow(0 0 80px rgba(150, 50, 200, 0.5)) drop-shadow(0 0 120px rgba(100, 30, 150, 0.3))',
+                filter: 'drop-shadow(0 0 40px rgba(220, 20, 60, 0.7)) drop-shadow(0 0 80px rgba(178, 34, 34, 0.5)) drop-shadow(0 0 120px rgba(139, 0, 0, 0.3))',
               }}
             />
 
             {/* Click hint */}
             <div className="absolute -bottom-14 left-1/2 -translate-x-1/2 text-center w-full">
               <span
-                className="text-purple-200/90 text-base font-arabic animate-pulse"
-                style={{ textShadow: '0 0 10px rgba(200, 100, 255, 0.5)' }}
+                className="text-red-200/90 text-base font-arabic animate-pulse"
+                style={{ textShadow: '0 0 10px rgba(220, 20, 60, 0.5)' }}
               >
                 اضغط على الكتاب
               </span>
@@ -470,9 +382,7 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
             )}
             style={{ textWrap: 'balance' }}
           >
-            {part.text === 'وفي خضم هذه الفوضى يبقى سؤال واحد يطارد الجميع: هل يمكن أن تولد لحظةُ توازنٍ في عالمٍ لا يعرف سوى الحرب؟ أم أن النهاية كُتبت منذ البداية… منذ لحظة نشأة التاريخ؟'
-              ? 'وفي\u00A0خضم\u00A0هذه\u00A0الفوضى يبقى سؤال واحد يطارد الجميع: هل يمكن أن تولد لحظةُ توازنٍ في عالمٍ لا يعرف سوى الحرب؟ أم أن النهاية كُتبت منذ البداية… منذ لحظة نشأة التاريخ؟'
-              : part.text}
+            {part.content}
           </div>
         ))}
 
@@ -483,11 +393,12 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
             className={cn(
               'mt-8 md:mt-12 z-40',
               'px-12 py-4 font-bold rounded-lg font-arabic text-lg',
-              'bg-purple-900/80 border-2 border-purple-400/70',
-              'text-purple-100 hover:text-white',
-              'hover:bg-purple-700/90 transition-all duration-300',
-              'hover:shadow-[0_0_30px_rgba(180,100,220,0.6),0_0_60px_rgba(140,60,180,0.4)]',
-              'hover:border-purple-300/90',
+              'bg-gradient-to-r from-amber-600 via-yellow-500 to-amber-600', // Golden Gradient
+              'border-2 border-yellow-300/70',
+              'text-white hover:text-white', // white text for contrast on Gold
+              'hover:from-amber-500 hover:via-yellow-400 hover:to-amber-500 transition-all duration-300',
+              'hover:shadow-[0_0_30px_rgba(255,215,0,0.6),0_0_60px_rgba(255,140,0,0.4)]',
+              'hover:border-yellow-200/90',
               'backdrop-blur-md shadow-xl',
               'w-full md:w-auto min-w-[200px] whitespace-nowrap'
             )}

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 import gsap from 'gsap';
-import aboutBookBg from '@/assets/about-book-bg.png';
+import aboutBookBg from '@/assets/hero-bg.jpg';
 import authorImage from '@/assets/author-image.jpg';
 
 interface AboutAuthorProps {
@@ -32,7 +32,7 @@ const AboutAuthor = ({ onBackToRealms }: AboutAuthorProps) => {
             ember.style.height = ember.style.width;
 
             // Randomize ember color between purple and pink
-            const hue = 280 + Math.random() * 60; // 280-340 (purple to pink)
+            const hue = 0 + Math.random() * 30; // 0-30 (red to orange)
             ember.style.background = `radial-gradient(circle, hsl(${hue}, 100%, 70%) 0%, hsl(${hue}, 100%, 60%) 40%, transparent 70%)`;
             ember.style.boxShadow = `0 0 ${4 + Math.random() * 6}px hsl(${hue}, 100%, 60%), 0 0 ${8 + Math.random() * 12}px hsl(${hue}, 80%, 50%)`;
             ember.style.willChange = 'transform, opacity';
@@ -135,8 +135,8 @@ const AboutAuthor = ({ onBackToRealms }: AboutAuthorProps) => {
             >
                 {/* Author Image with styled frame */}
                 <div className="relative mb-8 group">
-                    <div className="absolute inset-0 bg-purple-500/20 blur-xl rounded-full transform scale-110 group-hover:scale-125 transition-transform duration-700" />
-                    <div className="relative p-2 rounded-2xl border border-purple-500/30 bg-black/40 backdrop-blur-sm">
+                    <div className="absolute inset-0 bg-red-600/20 blur-xl rounded-full transform scale-110 group-hover:scale-125 transition-transform duration-700" />
+                    <div className="relative p-2 rounded-2xl border border-red-500/50 bg-black/40 backdrop-blur-sm">
                         <div className="relative rounded-xl overflow-hidden border border-white/10 shadow-2xl">
                             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 opacity-60" />
                             <img
@@ -146,10 +146,10 @@ const AboutAuthor = ({ onBackToRealms }: AboutAuthorProps) => {
                             />
                         </div>
                         {/* Corner accents */}
-                        <div className="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-purple-400/50 rounded-tl-lg" />
-                        <div className="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-purple-400/50 rounded-tr-lg" />
-                        <div className="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-purple-400/50 rounded-bl-lg" />
-                        <div className="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-purple-400/50 rounded-br-lg" />
+                        <div className="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-red-500 rounded-tl-lg" />
+                        <div className="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-red-500 rounded-tr-lg" />
+                        <div className="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-red-500 rounded-bl-lg" />
+                        <div className="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-red-500 rounded-br-lg" />
                     </div>
                 </div>
 
@@ -157,9 +157,8 @@ const AboutAuthor = ({ onBackToRealms }: AboutAuthorProps) => {
                     عن الكاتب
                 </h2>
 
-                <p className="text-xl md:text-2xl lg:text-3xl leading-relaxed md:leading-loose text-white font-arabic drop-shadow-[0_0_15px_rgba(180,100,220,0.5)] max-w-3xl">
-                    احمد إكرامي من مواليد طنطا سنه 2003 يهوي كتابة الروايات من التصنيف الرعب و الفانتازيا و يعد هذا العمل بمثابة التعاون الأول مع دار غيوم للنشر و التوزيع
-                </p>
+                <p className="text-xl md:text-2xl lg:text-3xl leading-relaxed md:leading-loose text-white font-arabic drop-shadow-[0_0_15px_rgba(220,50,50,0.5)] max-w-3xl">
+                    أحمد حسام الصاوي اخصائي علاج طبيعي و كاتب و روائي وناشر وممثل صوتي وصانع محتوى مصري ولد بمدينة كفر الشيخ. له خمس مؤلفات منشورة (ثأر أنوبيس) جزئي مصور داموس (الكابوس) (أرض العهد) و جزئي نوح. يقدم محتوى أكاديمي في الكتابة و صناعة الأعمال الأدبية باسم نوح على حسابات فيس بوك و تيكتوك... </p>
 
                 {showContinue && (
                     <button
@@ -168,11 +167,11 @@ const AboutAuthor = ({ onBackToRealms }: AboutAuthorProps) => {
                         className={cn(
                             'mt-12 z-40',
                             'px-12 py-4 font-bold rounded-lg font-arabic text-lg',
-                            'bg-purple-900/80 border-2 border-purple-400/70',
-                            'text-purple-100 hover:text-white',
-                            'hover:bg-purple-700/90 transition-all duration-300',
-                            'hover:shadow-[0_0_30px_rgba(180,100,220,0.6),0_0_60px_rgba(140,60,180,0.4)]',
-                            'hover:border-purple-300/90',
+                            'bg-red-900/90 border-2 border-red-500',
+                            'text-red-50 hover:text-white',
+                            'hover:bg-red-700/90 transition-all duration-300',
+                            'hover:shadow-[0_0_30px_rgba(220,20,60,0.6),0_0_60px_rgba(180,0,0,0.4)]',
+                            'hover:border-red-400/90',
                             'backdrop-blur-md shadow-xl'
                         )}
                         style={{ opacity: 0 }}

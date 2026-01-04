@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import TypewriterText from './TypewriterText';
 import heroBg from '@/assets/hero-bg.jpg';
-import animatedGif from '@/assets/output-onlinegiftools.gif';
+import animatedGif from '@/assets/output-onlinegiftools.png';
 
 interface LandingSectionProps {
   onEnter: () => void;
@@ -16,15 +16,15 @@ const FloatingParticle = ({ delay, duration, size, left, type }: {
   type: 'ember' | 'magic' | 'dust';
 }) => {
   const colors = {
-    ember: 'radial-gradient(circle, rgba(255, 60, 60, 0.9) 0%, rgba(255, 120, 50, 0.5) 50%, transparent 100%)',
-    magic: 'radial-gradient(circle, rgba(180, 100, 255, 0.8) 0%, rgba(255, 20, 147, 0.4) 50%, transparent 100%)',
-    dust: 'radial-gradient(circle, rgba(255, 255, 255, 0.6) 0%, rgba(200, 180, 255, 0.3) 50%, transparent 100%)',
+    ember: 'radial-gradient(circle, rgba(139, 0, 0, 0.9) 0%, rgba(255, 0, 0, 0.5) 50%, transparent 100%)', // Blood Red
+    magic: 'radial-gradient(circle, rgba(220, 20, 60, 0.8) 0%, rgba(178, 34, 34, 0.4) 50%, transparent 100%)', // Crimson
+    dust: 'radial-gradient(circle, rgba(205, 92, 92, 0.6) 0%, rgba(128, 0, 0, 0.3) 50%, transparent 100%)', // Indian Red
   };
 
   const glows = {
-    ember: '0 0 12px rgba(255, 80, 50, 0.8), 0 0 25px rgba(255, 50, 30, 0.4)',
-    magic: '0 0 10px rgba(180, 100, 255, 0.7), 0 0 20px rgba(255, 20, 147, 0.4)',
-    dust: '0 0 6px rgba(255, 255, 255, 0.5)',
+    ember: '0 0 12px rgba(139, 0, 0, 0.8), 0 0 25px rgba(255, 0, 0, 0.4)',
+    magic: '0 0 10px rgba(220, 20, 60, 0.7), 0 0 20px rgba(178, 34, 34, 0.4)',
+    dust: '0 0 6px rgba(205, 92, 92, 0.5)',
   };
 
   return (
@@ -72,8 +72,8 @@ const FloatingRune = ({ index }: { index: number }) => {
       style={{
         left: `${50 + radius * Math.cos((angle * Math.PI) / 180)}%`,
         top: `${50 + radius * Math.sin((angle * Math.PI) / 180)}%`,
-        color: index % 2 === 0 ? 'rgba(255, 20, 147, 0.7)' : 'rgba(180, 100, 255, 0.6)',
-        textShadow: `0 0 10px ${index % 2 === 0 ? 'rgba(255, 20, 147, 0.8)' : 'rgba(180, 100, 255, 0.8)'}`,
+        color: 'rgba(255, 215, 0, 0.8)',
+        textShadow: '0 0 10px rgba(255, 215, 0, 0.8)',
         animation: `runeOrbit ${15 + index * 2}s linear infinite, runeGlow 2s ease-in-out infinite`,
         animationDelay: `${index * 0.5}s`,
         transform: 'translate(-50%, -50%)',
@@ -148,7 +148,7 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
   const parallaxY = (mousePos.y - 0.5) * 20;
 
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[hsl(var(--void-black))]">
+    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[hsl(0_0%_30%)]">
       {/* Background Image with Parallax */}
       <div
         className="absolute inset-0 z-0"
@@ -168,10 +168,7 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
             willChange: 'transform',
           }}
         />
-        {/* Enhanced multi-layer overlays */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[hsl(260_40%_3%/0.8)] via-[hsl(280_50%_8%/0.6)] to-[hsl(260_40%_3%/0.95)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,_hsl(280_60%_30%/0.2)_0%,_transparent_50%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_80%,_hsl(10_80%_40%/0.15)_0%,_transparent_50%)]" />
+        {/* Background cleared as requested */}
       </div>
 
       {/* Animated fog/mist layers */}
@@ -214,8 +211,8 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
       {/* Lightning effect */}
       <Lightning active={lightning} />
 
-      {/* Vignette with radial gradient for dramatic focus */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,_transparent_0%,_hsl(260_40%_3%/0.5)_60%,_hsl(260_40%_3%/0.9)_100%)] z-[3]" />
+      {/* Vignette with radial gradient for dramatic focus - Lighter Grey as requested */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,_transparent_0%,_hsl(0_0%_60%/0.2)_60%,_hsl(0_0%_60%/0.6)_100%)] z-[3]" />
 
       {/* Scanline overlay for cinematic feel */}
       <div
@@ -235,134 +232,58 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
       >
         {/* Animated Creature with enhanced magical effects */}
         <div className="relative w-72 h-72 md:w-[24rem] md:h-[24rem] lg:w-[30rem] lg:h-[30rem] mb-8">
-          {/* Outer mystical ring */}
+          {/* Outer mystical ring - Gold */}
           <div
             className="absolute inset-[-25%] rounded-full"
             style={{
-              border: '1px solid rgba(255, 20, 147, 0.15)',
+              border: '1px solid rgba(255, 215, 0, 0.3)',
               animation: 'rotateRing 30s linear infinite',
             }}
           />
           <div
             className="absolute inset-[-18%] rounded-full"
             style={{
-              border: '1px dashed rgba(180, 100, 255, 0.2)',
+              border: '1px dashed rgba(255, 215, 0, 0.4)',
               animation: 'rotateRing 25s linear infinite reverse',
             }}
           />
 
-          {/* Pulsing energy field */}
-          <div
-            className="absolute inset-[-20%] rounded-full blur-3xl"
-            style={{
-              background: 'radial-gradient(circle, hsl(340 80% 50% / 0.35) 0%, hsl(280 60% 40% / 0.2) 40%, transparent 70%)',
-              animation: 'energyPulse 4s ease-in-out infinite',
-            }}
-          />
+          {/* Cleared background effects as requested - removed pulsing energy, aura, and inner glow */}
 
-          {/* Rotating conic gradient aura */}
-          <div
-            className="absolute inset-[-12%] rounded-full"
-            style={{
-              background: 'conic-gradient(from 0deg, transparent 0%, hsl(340 80% 50% / 0.25) 10%, transparent 20%, hsl(280 60% 50% / 0.2) 30%, transparent 40%, hsl(340 80% 50% / 0.25) 50%, transparent 60%, hsl(280 60% 50% / 0.2) 70%, transparent 80%, hsl(340 80% 50% / 0.25) 90%, transparent 100%)',
-              animation: 'rotateAura 15s linear infinite',
-              filter: 'blur(15px)',
-            }}
-          />
+          {/* Floating runes removed as requested */}
 
-          {/* Inner glow ring */}
-          <div
-            className="absolute inset-0 rounded-full"
-            style={{
-              background: 'radial-gradient(circle, transparent 40%, hsl(340 80% 50% / 0.2) 55%, hsl(280 60% 50% / 0.15) 70%, transparent 85%)',
-              animation: 'pulseGlow 3s ease-in-out infinite',
-            }}
-          />
-
-          {/* Dark vignette center for depth */}
-          <div
-            className="absolute inset-[10%] rounded-full blur-xl"
-            style={{
-              background: 'radial-gradient(circle, hsl(260 40% 3% / 0.7) 0%, transparent 70%)',
-            }}
-          />
-
-          {/* Floating runes around creature - Reduced from 8 to 6 */}
-          {[...Array(6)].map((_, i) => (
-            <FloatingRune key={i} index={i} />
-          ))}
-
-          {/* Creature image with blend mode */}
+          {/* Creature image with blend mode - Removed drop shadows */}
           <img
             src={animatedGif}
             alt="Dragon Animation"
             className="w-full h-full object-contain relative z-10"
             style={{
-              filter: 'drop-shadow(0 0 25px hsl(340 80% 50% / 0.7)) drop-shadow(0 0 50px hsl(280 60% 50% / 0.6)) drop-shadow(0 0 80px hsl(260 40% 3%))',
-              mixBlendMode: 'lighten',
+              // Removed extensive drop shadows to make it "clear"
+              filter: 'drop-shadow(0 0 10px rgba(255, 215, 0, 0.2))',
+              mixBlendMode: 'normal',
             }}
           />
 
-          {/* Orbiting particles - Reduced from 12 to 8 */}
-          <div className="absolute inset-0 z-20 pointer-events-none">
-            {[...Array(8)].map((_, i) => (
-              <div
-                key={i}
-                className="absolute w-1 h-1 md:w-1.5 md:h-1.5 rounded-full"
-                style={{
-                  background: i % 3 === 0 ? 'hsl(340 80% 60%)' : i % 3 === 1 ? 'hsl(280 60% 60%)' : 'hsl(45 80% 70%)',
-                  left: `${50 + 38 * Math.cos((i * Math.PI * 2) / 8)}%`,
-                  top: `${50 + 38 * Math.sin((i * Math.PI * 2) / 8)}%`,
-                  boxShadow: `0 0 6px ${i % 3 === 0 ? 'hsl(340 80% 60%)' : i % 3 === 1 ? 'hsl(280 60% 60%)' : 'hsl(45 80% 70%)'}`,
-                  animation: `orbitParticle ${8 + i * 0.4}s linear infinite`,
-                  animationDelay: `${i * 0.25}s`,
-                  willChange: 'transform',
-                }}
-              />
-            ))}
-          </div>
+          {/* Orbiting particles removed as requested */}
         </div>
 
         {/* Main Title */}
-        <div className="mb-5 relative">
-          {/* Title glow backdrop */}
-          <div
-            className="absolute inset-0 blur-2xl -z-10"
-            style={{
-              background: 'radial-gradient(ellipse at center, hsl(340 80% 50% / 0.2) 0%, transparent 70%)',
-            }}
-          />
-          <h1
-            className="text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-wide"
-            style={{
-              fontFamily: "'SC_REHAN', 'Amiri', serif",
-              background: 'linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(280 30% 95%) 30%, hsl(340 50% 85%) 60%, hsl(280 40% 75%) 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-              filter: 'drop-shadow(0 0 15px hsl(0 0% 100% / 0.3)) drop-shadow(0 4px 20px hsl(260 40% 3%))',
-              letterSpacing: '0.06em',
-              animation: 'titleGlow 5s ease-in-out infinite',
-            }}
-          >
-            ابن عالمين
-          </h1>
-        </div>
 
         {/* Subtitle with typewriter */}
         <div className="mb-10 relative">
           <p
             className="text-xl md:text-2xl lg:text-3xl font-semibold"
             style={{
-              fontFamily: "'SC_REHAN', 'Amiri', serif",
-              color: 'hsl(340 80% 65%)',
-              letterSpacing: '0.15em',
-              textShadow: '0 0 20px hsl(340 80% 50% / 0.7), 0 0 40px hsl(280 60% 50% / 0.5), 0 2px 10px hsl(260 40% 3%)',
+              fontFamily: "'Deco Type Thuluth', 'Amiri', serif",
+              color: '#000000ff', // Changed to Black as requested
+              letterSpacing: '0.01em',
+              // Removed colored shadows to keep it clean, added white glow for readability against any dark spots
+              textShadow: '0 0 15px rgba(255, 255, 255, 0.4)',
               animation: 'subtitlePulse 4s ease-in-out infinite',
             }}
           >
             <TypewriterText
-              text="✦ أسطورة العهد والنار ✦"
+              text="✦ فلما ساء كل شيء و كَفَر ظهر نوح ✦"
               speed={70}
               onComplete={() => setShowButton(true)}
             />
@@ -370,16 +291,16 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
         </div>
 
         {/* Novel badge */}
-        <div className="absolute top-6 right-6 md:right-12 lg:right-16">
+        <div className="absolute top-6 right- md:right-5 lg:right-1">
           <div
             className="px-4 py-2 md:px-5 md:py-2.5 rounded-full backdrop-blur-md"
             style={{
               fontFamily: "'SC_REHAN', 'Amiri', serif",
-              color: 'hsl(340 80% 70%)',
-              border: '1px solid hsl(340 80% 50% / 0.5)',
-              background: 'linear-gradient(135deg, hsl(260 40% 8% / 0.8) 0%, hsl(280 30% 12% / 0.8) 100%)',
-              textShadow: '0 0 12px hsl(340 80% 50% / 0.8)',
-              boxShadow: '0 0 20px hsl(340 80% 50% / 0.3), inset 0 0 15px hsl(280 60% 50% / 0.1)',
+              color: '#ffffff',
+              border: '1px solid hsl(0 80% 60% / 0.5)',
+              background: 'linear-gradient(135deg, hsl(0 80% 50%) 0%, hsl(10 80% 40%) 100%)', // Red
+              textShadow: '0 0 12px hsl(0 80% 50% / 0.8)',
+              boxShadow: '0 0 20px hsl(0 80% 50% / 0.3), inset 0 0 15px hsl(0 60% 50% / 0.1)',
               fontSize: '1.1rem',
               animation: 'badgePulse 4s ease-in-out infinite',
             }}
@@ -395,29 +316,29 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
             className="group relative px-10 py-4 md:px-14 md:py-5 text-xl md:text-2xl font-bold rounded-xl overflow-hidden cursor-pointer"
             style={{
               fontFamily: "'SC_REHAN', 'Amiri', serif",
-              background: 'linear-gradient(135deg, hsl(280 40% 12%) 0%, hsl(320 50% 18%) 40%, hsl(340 60% 22%) 100%)',
-              border: '1px solid hsl(340 80% 50% / 0.6)',
-              color: 'hsl(0 0% 100%)',
-              textShadow: '0 0 12px hsl(340 80% 50% / 0.8)',
-              boxShadow: '0 0 25px hsl(340 80% 50% / 0.4), 0 0 50px hsl(280 60% 50% / 0.2), inset 0 0 25px hsl(340 80% 50% / 0.1)',
+              background: 'linear-gradient(135deg, hsl(45 90% 50%) 0%, hsl(40 80% 45%) 100%)', // Golden
+              border: '1px solid hsl(45 90% 60% / 0.6)',
+              color: '#ffffff', // White text as requested
+              textShadow: '0 0 3px rgba(0,0,0,0.5)', // Dark shadow for better contrast on gold
+              boxShadow: '0 0 25px hsl(45 90% 50% / 0.4), 0 0 50px hsl(45 60% 50% / 0.2), inset 0 0 25px hsl(45 90% 50% / 0.1)',
               transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.boxShadow = '0 0 40px hsl(340 80% 50% / 0.6), 0 0 80px hsl(280 60% 50% / 0.4), inset 0 0 35px hsl(340 80% 50% / 0.2)';
+              e.currentTarget.style.boxShadow = '0 0 40px hsl(45 90% 50% / 0.6), 0 0 80px hsl(45 60% 50% / 0.4), inset 0 0 35px hsl(45 90% 50% / 0.2)';
               e.currentTarget.style.transform = 'scale(1.05) translateY(-2px)';
-              e.currentTarget.style.borderColor = 'hsl(340 80% 60% / 0.8)';
+              e.currentTarget.style.borderColor = 'hsl(45 90% 60% / 0.8)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.boxShadow = '0 0 25px hsl(340 80% 50% / 0.4), 0 0 50px hsl(280 60% 50% / 0.2), inset 0 0 25px hsl(340 80% 50% / 0.1)';
+              e.currentTarget.style.boxShadow = '0 0 25px hsl(45 90% 50% / 0.4), 0 0 50px hsl(45 60% 50% / 0.2), inset 0 0 25px hsl(45 90% 50% / 0.1)';
               e.currentTarget.style.transform = 'scale(1) translateY(0)';
-              e.currentTarget.style.borderColor = 'hsl(340 80% 50% / 0.6)';
+              e.currentTarget.style.borderColor = 'hsl(45 90% 50% / 0.6)';
             }}
           >
             {/* Shimmer effect */}
             <div
               className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
               style={{
-                background: 'linear-gradient(90deg, transparent 0%, hsl(0 0% 100% / 0.1) 50%, transparent 100%)',
+                background: 'linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%)',
                 animation: 'shimmer 2s ease-in-out infinite',
               }}
             />
@@ -425,16 +346,16 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
             <div
               className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
               style={{
-                background: 'radial-gradient(circle at center, hsl(340 80% 50% / 0.2) 0%, transparent 70%)',
+                background: 'radial-gradient(circle at center, hsl(45 90% 50% / 0.2) 0%, transparent 70%)',
               }}
             />
-            <span className="relative z-10">نبذة الكتاب ✦</span>
+            <span className="relative z-10">✦نبذة الكتاب ✦</span>
           </button>
         </div>
       </div>
 
-      {/* Bottom gradient fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[hsl(260_40%_3%)] via-[hsl(260_40%_3%/0.7)] to-transparent z-[4]" />
+      {/* Bottom gradient fade - Grey */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[hsl(0_0%_30%)] via-[hsl(0_0%_30%/0.7)] to-transparent z-[4]" />
 
       {/* CSS Animations */}
       <style>{`
@@ -478,15 +399,15 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
             filter: drop-shadow(0 0 15px hsl(0 0% 100% / 0.3)) drop-shadow(0 4px 20px hsl(260 40% 3%)); 
           }
           50% { 
-            filter: drop-shadow(0 0 25px hsl(0 0% 100% / 0.5)) drop-shadow(0 0 40px hsl(340 80% 50% / 0.3)) drop-shadow(0 4px 20px hsl(260 40% 3%)); 
+            filter: drop-shadow(0 0 25px hsl(0 0% 100% / 0.5)) drop-shadow(0 0 40px hsl(45 90% 50% / 0.3)) drop-shadow(0 4px 20px hsl(260 40% 3%)); 
           }
         }
         @keyframes subtitlePulse {
           0%, 100% { 
-            text-shadow: 0 0 20px hsl(340 80% 50% / 0.7), 0 0 40px hsl(280 60% 50% / 0.5), 0 2px 10px hsl(260 40% 3%);
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
           }
           50% { 
-            text-shadow: 0 0 30px hsl(340 80% 50% / 1), 0 0 60px hsl(280 60% 50% / 0.7), 0 0 80px hsl(340 80% 50% / 0.4), 0 2px 10px hsl(260 40% 3%);
+            text-shadow: 0 0 25px rgba(255, 255, 255, 0.6), 0 0 10px rgba(255, 215, 0, 0.3);
           }
         }
         @keyframes fogDriftSlow {
@@ -496,11 +417,11 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
         }
         @keyframes badgePulse {
           0%, 100% { 
-            box-shadow: 0 0 20px hsl(340 80% 50% / 0.3), inset 0 0 15px hsl(280 60% 50% / 0.1);
+            box-shadow: 0 0 20px hsl(0 80% 50% / 0.3), inset 0 0 15px hsl(0 60% 50% / 0.1);
             transform: scale(1);
           }
           50% { 
-            box-shadow: 0 0 30px hsl(340 80% 50% / 0.5), inset 0 0 20px hsl(280 60% 50% / 0.2);
+            box-shadow: 0 0 30px hsl(0 80% 50% / 0.5), inset 0 0 20px hsl(0 60% 50% / 0.2);
             transform: scale(1.03);
           }
         }
