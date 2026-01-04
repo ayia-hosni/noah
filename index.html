@@ -29,6 +29,40 @@
 <body>
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
+  
+  <script>
+    // Mobile Loading Fix
+    // This ensures that any loading screen is removed even if window.onload fails
+    (function () {
+      function removeLoader() {
+        // 1. Hide potential loader elements
+        const loaderIds = ['loader', 'preloader', 'loading-screen'];
+        loaderIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.style.display = 'none';
+        });
+
+        // 2. Reset body overflow to allow scrolling
+        // We explicitly clear the inline style that might have been added
+        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
+
+        // console.log('Loader cleanup executed via fix script.');
+      }
+
+      // Attempt to run on DOMContentLoaded
+      document.addEventListener('DOMContentLoaded', () => {
+        // Run immediately if ready, or small delay
+        setTimeout(removeLoader, 1000);
+      });
+
+      // Fallback: Force run after 3 seconds regardless of events
+      setTimeout(removeLoader, 3000);
+
+      // Also try window.onload just in case
+      window.addEventListener('load', removeLoader);
+    })();
+  </script>
 </body>
 
 </html>
