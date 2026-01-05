@@ -38,7 +38,7 @@ const FloatingParticle = ({ delay, duration, size, left, type }: {
         background: colors[type],
         animation: `floatUp ${duration}s ease-out ${delay}s infinite`,
         boxShadow: glows[type],
-        willChange: 'transform, opacity',
+        // removed will-change
         transform: 'translateZ(0)',
         backfaceVisibility: 'hidden',
       }}
@@ -89,16 +89,19 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
   const [lightning, setLightning] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 });
 
-  // Generate particles with different types
-  const particles = useMemo(() =>
-    Array.from({ length: 35 }, (_, i) => ({
+  // Generate particles with different types - Reduced count on mobile
+  const particles = useMemo(() => {
+    const isMobile = window.innerWidth < 768;
+    const count = isMobile ? 8 : 35; // Drastically reduce partical count on mobile
+    return Array.from({ length: count }, (_, i) => ({
       id: i,
       delay: Math.random() * 8,
       duration: 10 + Math.random() * 8,
       size: 2 + Math.random() * 6,
       left: Math.random() * 100,
       type: ['ember', 'magic', 'dust'][Math.floor(Math.random() * 3)] as 'ember' | 'magic' | 'dust',
-    })),
+    }));
+  },
     []);
 
   // Random lightning effect
@@ -109,7 +112,9 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
     };
 
     const interval = setInterval(() => {
-      if (Math.random() > 0.7) triggerLightning();
+      // Reduce lightning frequency on mobile
+      const chance = window.innerWidth < 768 ? 0.9 : 0.7;
+      if (Math.random() > chance) triggerLightning();
     }, 5000);
 
     return () => clearInterval(interval);
@@ -123,8 +128,10 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
     });
   }, []);
 
-  // Mouse parallax effect with throttling
+  // Mouse parallax effect with throttling - Disabled on mobile
   useEffect(() => {
+    if (window.innerWidth < 768) return; // Disable parallax on mobile
+
     let rafId: number;
     let lastTime = 0;
 
@@ -155,8 +162,8 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
         style={{
           transform: `translate(${parallaxX * 0.3}px, ${parallaxY * 0.3}px) scale(1.1)`,
           transition: 'transform 0.3s ease-out',
-          willChange: 'transform',
           backfaceVisibility: 'hidden',
+          // removed will-change
         }}
       >
         <img
@@ -165,7 +172,7 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
           className="w-full h-full object-cover"
           style={{
             animation: 'slowZoom 40s ease-in-out infinite alternate',
-            willChange: 'transform',
+            // removed will-change
           }}
         />
         {/* Background cleared as requested */}
@@ -178,8 +185,8 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
           style={{
             background: 'linear-gradient(90deg, transparent 0%, hsl(280 60% 40% / 0.25) 30%, hsl(280 60% 40% / 0.25) 70%, transparent 100%)',
             animation: 'fogDriftSlow 25s ease-in-out infinite',
-            willChange: 'transform',
             transform: 'translateZ(0)',
+            // removed will-change
           }}
         />
         <div
@@ -188,8 +195,8 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
             background: 'linear-gradient(270deg, transparent 0%, hsl(340 80% 50% / 0.2) 40%, hsl(340 80% 50% / 0.2) 60%, transparent 100%)',
             animation: 'fogDriftSlow 30s ease-in-out infinite reverse',
             animationDelay: '-10s',
-            willChange: 'transform',
             transform: 'translateZ(0)',
+            // removed will-change
           }}
         />
         {/* Low ground fog */}

@@ -4,6 +4,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // Global Error Handler for Mobile Debugging
+    window.onerror = function (msg, url, line, col, error) {
+      var errorBox = document.createElement("div");
+      errorBox.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:99999;background:#8b0000;color:white;padding:20px;font-size:14px;font-family:monospace;white-space:pre-wrap;overflow:auto;max-height:50vh;text-align:left;direction:ltr;";
+      errorBox.innerHTML = "<strong>⚠️ Mobile Application Error:</strong><br/>" + msg + "<br/><br/><strong>Location:</strong> " + url + ":" + line + ":" + col;
+      document.body.appendChild(errorBox);
+      return false;
+    };
+  </script>
   <title>نوح</title>
   <meta name="description"
     content="رحلة ملحمية عبر ثلاثة عوالم على حافة الانهيار. اكتشف أسرار عالم البشر، عالم الجان، وأرض كال في تجربة تفاعلية فريدة." />
@@ -26,10 +36,10 @@
 
 </head>
 
-<body>
+<body style="background-color: #0a0a0a; color: #e5e5e5; margin: 0;">
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
-  
+
   <script>
     // Mobile Loading Fix
     // This ensures that any loading screen is removed even if window.onload fails
