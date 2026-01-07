@@ -1,11 +1,13 @@
 /* Dark Fantasy Design System - نوح  */
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+/* REMOVED: Blocking @import that caused white screen on slow mobile connections */
+/* Google Fonts will be loaded via non-blocking <link> in index.html instead */
 
 @font-face {
   font-family: 'SC_REHAN';
   src: url('/src/assets/SC_REHAN.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
+  font-display: swap; /* Critical: Show fallback font immediately, swap when loaded */
 }
 
 @tailwind base;

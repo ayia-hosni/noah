@@ -1,36 +1,57 @@
-import { useState, useEffect, lazy, Suspense } from "react";
+import { lazy, Suspense, useState, useEffect, startTransition } from "react";
 import Boot from "./components/Boot";
 
-// Lazy load EVERYTHING heavy - even providers
+// Lazy load EVERYTHING heavy - but start loading immediately
 const MainApp = lazy(() => import("./MainApp"));
 
 /**
- * First-Paint Safe Boot Pattern
- * 1. Render Boot instantly (no heavy imports)
- * 2. After first paint + delay, load MainApp
- * 3. Ensures mobile browsers don't kill the page
+ * Mobile-First Safe Boot Pattern
+ * 
+ * Phase 1: Show Boot Screen immediately (CSS-only, zero JS)
+ * Phase 2: React hydrates, Boot component renders (still lightweight)
+ * Phase 3: After idle, start loading MainApp
+ * Phase 4: MainApp replaces Boot when ready
+ * 
+ * This prevents white screen on weak mobile devices by ensuring
+ * something visible appears before heavy JS executes.
  */
 export default function App() {
-  const [isBooted, setIsBooted] = useState(false);
+  const [shouldLoadApp, setShouldLoadApp] = useState(false);
 
   useEffect(() => {
-    // Use requestAnimationFrame to ensure first paint happened
-    requestAnimationFrame(() => {
-      // Then delay loading heavy content
-      const timer = setTimeout(() => {
-        setIsBooted(true);
-      }, 1000); // 1 second delay after first paint
+    // Use requestIdleCallback on supported browsers, setTimeout fallback
+    const loadApp = () => {
+      startTransition(() => {
+        setShouldLoadApp(true);
+      });
+    };
 
-      return () => clearTimeout(timer);
-    });
+    // Check if device is likely low-powered (mobile)
+    const isMobile = window.innerWidth < 768 || 
+      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+    if (isMobile) {
+      // On mobile: Delay loading to ensure boot screen renders first
+      // Use requestIdleCallback if available for optimal timing
+      if ('requestIdleCallback' in window) {
+        (window as Window & { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => void })
+          .requestIdleCallback(loadApp, { timeout: 500 });
+      } else {
+        // Fallback: small delay to let boot screen paint
+        setTimeout(loadApp, 100);
+      }
+    } else {
+      // On desktop: Load immediately (no delay needed)
+      loadApp();
+    }
   }, []);
 
-  // Show Boot screen until ready
-  if (!isBooted) {
+  // Show boot screen until MainApp is ready to load
+  if (!shouldLoadApp) {
     return <Boot />;
   }
 
-  // Load full app after boot
+  // Once ready, load MainApp with Boot as fallback
   return (
     <Suspense fallback={<Boot />}>
       <MainApp />

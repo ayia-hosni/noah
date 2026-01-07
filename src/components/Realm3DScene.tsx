@@ -3,11 +3,6 @@ import { cn } from '@/lib/utils';
 import ParticleBackground from './ParticleBackground';
 import MagicalScrollBox from './MagicalScrollBox';
 import TypewriterText from './TypewriterText';
-import kushSnake from '@/assets/kush-snake.png';
-import kingdomEagle from '@/assets/kingdom-eagle.png';
-import kingdomFox from '@/assets/kingdom-fox.png';
-import kingdomBear from '@/assets/kingdom-bear.png';
-import bearSymbol from '@/assets/bear-icon.png';
 
 interface Realm3DSceneProps {
   realm: 'human' | 'elven' | 'demon' | 'bear';
@@ -32,6 +27,36 @@ const Realm3DScene = ({
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [showText, setShowText] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+
+  // Dynamic animal icon loading - prevents icons from initial bundle
+  const [animalIcons, setAnimalIcons] = useState<{
+    kushSnake: string;
+    kingdomEagle: string;
+    kingdomFox: string;
+    kingdomBear: string;
+  }>({
+    kushSnake: '',
+    kingdomEagle: '',
+    kingdomFox: '',
+    kingdomBear: ''
+  });
+
+  // Load animal icons dynamically after mount
+  useEffect(() => {
+    Promise.all([
+      import('@/assets/kush-snake.png'),
+      import('@/assets/kingdom-eagle.png'),
+      import('@/assets/kingdom-fox.png'),
+      import('@/assets/kingdom-bear.png')
+    ]).then(([snake, eagle, fox, bear]) => {
+      setAnimalIcons({
+        kushSnake: snake.default,
+        kingdomEagle: eagle.default,
+        kingdomFox: fox.default,
+        kingdomBear: bear.default
+      });
+    });
+  }, []);
 
   // Safe mobile detection inside useEffect
   useEffect(() => {
@@ -249,7 +274,7 @@ const Realm3DScene = ({
                     <h3 className="text-[10px] md:text-lg font-bold text-amber-400 mb-0 md:mb-1 whitespace-nowrap">{"الرمز"}</h3>
                     {/* Snake PNG Icon */}
                     <img
-                      src={kushSnake}
+                      src={animalIcons.kushSnake}
                       alt="Snake Symbol"
                       loading="lazy"
                       decoding="async"
@@ -299,8 +324,8 @@ const Realm3DScene = ({
                       <div
                         className="w-8 h-8 bg-[#376aa3]"
                         style={{
-                          maskImage: `url(${kingdomBear})`,
-                          WebkitMaskImage: `url(${kingdomBear})`,
+                          maskImage: `url(${animalIcons.kingdomBear})`,
+                          WebkitMaskImage: `url(${animalIcons.kingdomBear})`,
                           maskSize: 'contain',
                           WebkitMaskSize: 'contain',
                           maskRepeat: 'no-repeat',
@@ -311,7 +336,7 @@ const Realm3DScene = ({
                       />
                     ) : (
                       <img
-                        src={kingdomBear}
+                        src={animalIcons.kingdomBear}
                         alt="Bear Symbol"
                         loading="lazy"
                         decoding="async"
@@ -361,7 +386,7 @@ const Realm3DScene = ({
                     <h3 className="text-[10px] md:text-lg font-bold text-amber-600 mb-0 md:mb-1 whitespace-nowrap">{"الرمز"}</h3>
                     {/* Eagle PNG Icon */}
                     <img
-                      src={kingdomEagle}
+                      src={animalIcons.kingdomEagle}
                       alt="Eagle Symbol"
                       loading="lazy"
                       decoding="async"
@@ -415,8 +440,8 @@ const Realm3DScene = ({
                     <div
                       className="w-8 h-8 md:w-16 md:h-16 bg-[#D4AF37]"
                       style={{
-                        maskImage: `url(${kingdomFox})`,
-                        WebkitMaskImage: `url(${kingdomFox})`,
+                        maskImage: `url(${animalIcons.kingdomFox})`,
+                        WebkitMaskImage: `url(${animalIcons.kingdomFox})`,
                         maskSize: 'contain',
                         WebkitMaskSize: 'contain',
                         maskRepeat: 'no-repeat',
@@ -476,7 +501,7 @@ const Realm3DScene = ({
             realm === 'human' ? "opacity-100" : "opacity-0 group-hover:opacity-50"
           )} />
           <img
-            src={kushSnake}
+            src={animalIcons.kushSnake}
             alt="Land of Kush"
             loading="lazy"
             decoding="async"
@@ -505,7 +530,7 @@ const Realm3DScene = ({
             realm === 'elven' ? "opacity-100" : "opacity-0 group-hover:opacity-50"
           )} />
           <img
-            src={kingdomEagle}
+            src={animalIcons.kingdomEagle}
             alt="Elven Realm"
             loading="lazy"
             decoding="async"
@@ -537,8 +562,8 @@ const Realm3DScene = ({
             <div
               className="w-11 h-11 md:w-10 md:h-10 bg-[#D4AF37]"
               style={{
-                maskImage: `url(${kingdomFox})`,
-                WebkitMaskImage: `url(${kingdomFox})`,
+                maskImage: `url(${animalIcons.kingdomFox})`,
+                WebkitMaskImage: `url(${animalIcons.kingdomFox})`,
                 maskSize: 'contain',
                 WebkitMaskSize: 'contain',
                 maskRepeat: 'no-repeat',
@@ -549,7 +574,7 @@ const Realm3DScene = ({
             />
           ) : (
             <img
-              src={kingdomFox}
+              src={animalIcons.kingdomFox}
               alt="Demon Realm"
               loading="lazy"
               decoding="async"
@@ -579,8 +604,8 @@ const Realm3DScene = ({
             <div
               className="w-11 h-11 md:w-10 md:h-10 bg-[#376aa3]"
               style={{
-                maskImage: `url(${kingdomBear})`,
-                WebkitMaskImage: `url(${kingdomBear})`,
+                maskImage: `url(${animalIcons.kingdomBear})`,
+                WebkitMaskImage: `url(${animalIcons.kingdomBear})`,
                 maskSize: 'contain',
                 WebkitMaskSize: 'contain',
                 maskRepeat: 'no-repeat',
@@ -591,7 +616,7 @@ const Realm3DScene = ({
             />
           ) : (
             <img
-              src={kingdomBear}
+              src={animalIcons.kingdomBear}
               alt="Kingdom of Bear"
               loading="lazy"
               decoding="async"

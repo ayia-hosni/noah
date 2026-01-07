@@ -1,7 +1,5 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import TypewriterText from './TypewriterText';
-import heroBg from '@/assets/hero-bg.jpg';
-import animatedGif from '@/assets/output-onlinegiftools.png';
 
 interface LandingSectionProps {
   onEnter: () => void;
@@ -90,6 +88,25 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
   const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 });
   const [isMobile, setIsMobile] = useState(false);
 
+  // Dynamic image loading - prevents heavy images from being in initial bundle
+  const [images, setImages] = useState<{ heroBg: string; animatedGif: string }>({
+    heroBg: '',
+    animatedGif: ''
+  });
+
+  // Load images dynamically after mount
+  useEffect(() => {
+    Promise.all([
+      import('@/assets/hero-bg.jpg'),
+      import('@/assets/output-onlinegiftools.png')
+    ]).then(([bg, gif]) => {
+      setImages({
+        heroBg: bg.default,
+        animatedGif: gif.default
+      });
+    });
+  }, []);
+
   // Safe mobile detection inside useEffect
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
@@ -175,7 +192,7 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
         }}
       >
         <img
-          src={heroBg}
+          src={images.heroBg}
           alt="Background"
           loading="lazy"
           decoding="async"
@@ -298,7 +315,7 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
 
           {/* Creature image with blend mode - Removed drop shadows */}
           <img
-            src={animatedGif}
+            src={images.animatedGif}
             alt="Dragon Animation"
             loading="lazy"
             decoding="async"

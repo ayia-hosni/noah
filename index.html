@@ -3,7 +3,46 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <!-- Critical Inline CSS for Instant Boot Screen - loads before any JS -->
+  <style>
+    /* Boot screen styles - must render before React loads */
+    #root:empty::before {
+      content: 'ابن عالمين';
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0a0a0a;
+      color: #D4AF37;
+      font-size: 1.5rem;
+      font-weight: bold;
+      font-family: system-ui, sans-serif;
+      z-index: 9999;
+    }
+
+    #root:empty::after {
+      content: 'جاري التحميل...';
+      position: fixed;
+      bottom: 45%;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: rgba(212, 175, 55, 0.7);
+      font-size: 0.875rem;
+      font-family: system-ui, sans-serif;
+      z-index: 9999;
+    }
+
+    /* Prevent flash of white */
+    html,
+    body {
+      background: #0a0a0a;
+    }
+  </style>
+
   <script>
     // Global Error Handler for Mobile Debugging
     window.onerror = function (msg, url, line, col, error) {
@@ -16,7 +55,7 @@
   </script>
   <title>نوح</title>
   <meta name="description" content="دأ كل شيء حين اجتاح فيروس مظلم عالم البشر، وحول أغلب الكائنات الحيةعلى الأرض إلى وحوش «الجوج» .. سمّاه العلماء ب «فيروس نهاية البشرية» ...
-وحين اكتشفوا أن مصدر هذا الوباء كان الغطاء النباتي للأرض، اقترفوا خطيئتهم الكبرى.. أزالوا كلَّ ما هو أخضر على وجه الأرض.. وكان هذا آخر ما نعرفه عن العالم القديم قبل أن يفنى.
+وحين اكتشفوا أن مصدر هذا الوباء كان الغطاء النباتي للأرض، اقترفوا خطيئتهم الكبرى.. أزالوا كلَّ ما هو أخضر على وجه الأرض.. وكان هذا آخر ما نعرفه عن العالم القديم قبل أن يفنى.
 لكن بعد ظلامٍ دام لنصف قرن، ولدت أربع قارّات وبشر حاولوا النجاة، وإنقاذ ما تبقّى من الحياة، لكن الإنسان يظل إنسان، يسعى إلى السيطرة، لنفوذ، الشاطة .. عادت الفوضى من جديد، وكثُرت المؤامرات ، وزاد خطر وحوش الجوج، وصارت الأرض على مشارف فناءٍ مؤكّد.
 حتّى ظهر نوح .." />
   <meta name="author" content="أحمد الصاوي" />
@@ -36,6 +75,22 @@
   <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
 
   <link rel="canonical" href="https://lovable.dev" />
+
+  <!-- REMOVED: Heavy image preloads that block first paint -->
+  <!-- These images will load lazily when components mount -->
+
+  <!-- Non-blocking font loading - preconnect first for faster loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Load fonts asynchronously - won't block rendering -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
+    media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap">
+  </noscript>
 
 </head>
 

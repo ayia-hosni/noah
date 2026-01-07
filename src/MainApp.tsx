@@ -11,8 +11,8 @@ const Index = lazy(() => import("./pages/Index"));
 const LandofBear = lazy(() => import("./pages/LandOfBear"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
-// Music loads after boot - safe now
-import Music from "@/components/Music";
+// Music loads lazily after app mount - reduces initial bundle
+const Music = lazy(() => import("@/components/Music"));
 
 const queryClient = new QueryClient();
 
@@ -24,7 +24,9 @@ export default function MainApp() {
     return (
         <QueryClientProvider client={queryClient}>
             <TooltipProvider>
-                <Music />
+                <Suspense fallback={null}>
+                    <Music />
+                </Suspense>
                 <Toaster />
                 <Sonner />
                 <BrowserRouter>

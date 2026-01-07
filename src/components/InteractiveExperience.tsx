@@ -3,20 +3,13 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import LoadingSpinner from './LoadingSpinner';
 
-// Eagerly loaded - needed immediately for landing page
-import LandingSection from './LandingSection';
-
-// Lazy loaded - only when user navigates to these sections
+// All heavy components lazy loaded - nothing eagerly imported
+const LandingSection = lazy(() => import('./LandingSection'));
 const Realm3DScene = lazy(() => import('./Realm3DScene'));
 const WorldMap = lazy(() => import('./WorldMap'));
 const AboutBook = lazy(() => import('./AboutBook'));
 const AboutAuthor = lazy(() => import('./AboutAuthor'));
 const CharacterModal = lazy(() => import('./CharacterModal'));
-
-// Import realm images
-import realmHuman from '@/assets/realm-human.webp';
-import realmElven from '@/assets/realm-elven.png';
-import realmDemon from '@/assets/realm-demon.png';
 
 type GameState = 'landing' | 'exploring' | 'fate' | 'author';
 type RealmType = 'human' | 'elven' | 'demon';
@@ -49,6 +42,28 @@ const InteractiveExperience = () => {
     const [isCharacterModalOpen, setIsCharacterModalOpen] = useState(false);
     const [isTransitioning, setIsTransitioning] = useState(false);
 
+    // Dynamic realm image loading - prevents heavy images from initial bundle
+    const [realmImages, setRealmImages] = useState<Record<RealmType, string>>({
+        human: '',
+        elven: '',
+        demon: ''
+    });
+
+    // Load realm images dynamically after mount
+    useEffect(() => {
+        Promise.all([
+            import('@/assets/realm-human.webp'),
+            import('@/assets/realm-elven.png'),
+            import('@/assets/realm-demon.png')
+        ]).then(([human, elven, demon]) => {
+            setRealmImages({
+                human: human.default,
+                elven: elven.default,
+                demon: demon.default
+            });
+        });
+    }, []);
+
     // Sync state with URL changes (back/forward navigation)
     useEffect(() => {
         const path = location.pathname.substring(1);
@@ -63,19 +78,19 @@ const InteractiveExperience = () => {
             title: 'عالم البشر',
             description: `عالم عقلاني تحكمه التكنولوجيا والمنظمات السرّية التي تراقب الخوارق.
 لا يعرف أغلب البشر بوجود الجان، لكن الصراع الخفي يقترب من الانفجار.`,
-            backgroundImage: realmHuman,
+            backgroundImage: realmImages.human,
         },
         elven: {
             title: 'عالم الجان',
             description: `عالم كان ممزقًا بصراعات القبائل حتى وُحِّد بالقوة تحت حكم فاليمور.
 يحكمه الآن نظام صارم يوازن بين السحر والقوة، بينما التوتر القديم ما زال مشتعل خلف الظلال`,
-            backgroundImage: realmElven,
+            backgroundImage: realmImages.elven,
         },
         demon: {
             title: 'عالم أورفالم',
             description: `أرض محرّمة على الجان وجحيم مفتوح للبشر، لا يجرؤ أحد على دخولها إلا من استعد لمواجهة شياطينها.
 عالم متصدّع تتجمع فيه اللعنات القديمة، ولا ينجو من يعبره إلا من يحمل قوة تتجاوز حدود عالَمه.`,
-            backgroundImage: realmDemon,
+            backgroundImage: realmImages.demon,
         },
     };
 
@@ -166,7 +181,9 @@ const InteractiveExperience = () => {
                     'transition-opacity duration-500',
                     isTransitioning && 'opacity-0'
                 )}>
-                    <LandingSection onEnter={handleOpenFate} />
+                    <Suspense fallback={<LoadingSpinner />}>
+                        <LandingSection onEnter={handleOpenFate} />
+                    </Suspense>
                 </div>
             )}
 

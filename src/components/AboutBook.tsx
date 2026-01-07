@@ -1,8 +1,10 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { cn } from '@/lib/utils';
-import gsap from 'gsap';
-import book3d from '@/assets/book-3d.png';
-import aboutBookBg from '@/assets/about-book-bg.png';
+
+// REMOVED: Static imports that bloat initial bundle
+// import gsap from 'gsap';
+// import book3d from '@/assets/book-3d.png';
+// import aboutBookBg from '@/assets/about-book-bg.png';
 
 interface AboutBookProps {
   onBackToRealms: () => void;
@@ -15,6 +17,14 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
   const [textRevealed, setTextRevealed] = useState(false);
   const paragraphsRef = useRef<(HTMLDivElement | null)[]>([]);
 
+  // Dynamic asset loading state
+  const [gsapModule, setGsapModule] = useState<typeof import('gsap').default | null>(null);
+  const [images, setImages] = useState<{ book3d: string; aboutBookBg: string }>({
+    book3d: '',
+    aboutBookBg: ''
+  });
+  const [isMobile, setIsMobile] = useState(false);
+
   // Refs for GSAP animations
   const bookRef = useRef<HTMLDivElement>(null);
   const bookGlowRef = useRef<HTMLDivElement>(null);
@@ -22,6 +32,30 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
   const darkOverlayRef = useRef<HTMLDivElement>(null);
   const embersContainerRef = useRef<HTMLDivElement>(null);
   const continueButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Load dynamic imports after component mounts
+  useEffect(() => {
+    const mobile = window.innerWidth < 768;
+    setIsMobile(mobile);
+
+    // Load images dynamically - always needed
+    Promise.all([
+      import('@/assets/book-3d.png'),
+      import('@/assets/about-book-bg.png')
+    ]).then(([book, bg]) => {
+      setImages({
+        book3d: book.default,
+        aboutBookBg: bg.default
+      });
+    });
+
+    // Load GSAP only on non-mobile devices
+    if (!mobile) {
+      import('gsap').then(module => {
+        setGsapModule(module.default);
+      });
+    }
+  }, []);
 
   // Split text into sections for staged reveal
   const summaryParts = useMemo(() => [
@@ -38,7 +72,7 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
       isTitle: false,
     },
     {
-      content: 'وحين اكتشفوا أن مصدر هذا الوباء كان الغطاء النباتي للأرض، اقترفوا خطيئتهم الكبرى.. أزالوا كلَّ ما هو أخضر على وجه الأرض.. وكان هذا آخر ما نعرفه عن العالم القديم قبل أن يفنى.',
+      content: 'وحين اكتشفوا أن مصدر هذا الوباء كان الغطاء النباتي للأرض، اقترفوا خطيئتهم الكبرى.. أزالوا كلَّ ما هو أخضر على وجه الأرض.. وكان هذا آخر ما نعرفه عن العالم القديم قبل أن يفنى.',
       isTitle: false,
     },
     {
@@ -53,32 +87,47 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
 
   // Initialize idle floating animation for the book with tilt
   useEffect(() => {
-    if (bookRef.current) {
-      // Set initial tilt
-      gsap.set(bookRef.current, { rotation: -8 });
+    // Skip if GSAP not loaded yet or no book
+    if (!gsapModule || !bookRef.current) return;
 
-      gsap.to(bookRef.current, {
-        y: -20,
-        rotation: -5,
-        duration: 3.5,
-        ease: 'power1.inOut',
-        yoyo: true,
-        repeat: -1,
-      });
-    }
-  }, []);
+    const gsap = gsapModule;
+
+    // Use will-change for better performance
+    bookRef.current.style.willChange = 'transform';
+
+    // Set initial tilt
+    gsap.set(bookRef.current, { rotation: -8 });
+
+    gsap.to(bookRef.current, {
+      y: -20,
+      rotation: -5,
+      duration: 3.5,
+      ease: 'power1.inOut',
+      yoyo: true,
+      repeat: -1,
+    });
+
+    return () => {
+      if (bookRef.current) {
+        bookRef.current.style.willChange = 'auto';
+      }
+    };
+  }, [gsapModule]);
 
   // Create floating embers (red/orange particles) - DISABLED ON MOBILE
   useEffect(() => {
     // Skip heavy animations on mobile to prevent freeze
-    const isMobile = window.innerWidth < 768;
-    if (isMobile) return;
+    if (isMobile || !gsapModule) return;
 
     if (!embersContainerRef.current) return;
 
+    const gsap = gsapModule;
     const container = embersContainerRef.current;
     const emberCount = 20;
-    const tweens: gsap.core.Tween[] = [];
+    const tweens: ReturnType<typeof gsap.fromTo>[] = [];
+
+    // Use DocumentFragment to batch DOM insertions (prevents multiple reflows)
+    const fragment = document.createDocumentFragment();
 
     for (let i = 0; i < emberCount; i++) {
       const ember = document.createElement('div');
@@ -86,40 +135,51 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
       ember.style.left = `${Math.random() * 100}%`;
       ember.style.width = `${2 + Math.random() * 4}px`;
       ember.style.height = ember.style.width;
+      ember.style.willChange = 'transform, opacity'; // Optimize for animation
 
       const hue = 15 + Math.random() * 25;
       ember.style.background = `radial-gradient(circle, hsl(${hue}, 100%, 60%) 0%, hsl(${hue}, 100%, 50%) 40%, transparent 70%)`;
       ember.style.boxShadow = `0 0 ${4 + Math.random() * 6}px hsl(${hue}, 100%, 50%), 0 0 ${8 + Math.random() * 12}px hsl(${hue}, 80%, 40%)`;
 
-      container.appendChild(ember);
+      fragment.appendChild(ember);
 
-      const tween = gsap.fromTo(ember,
-        {
-          y: window.innerHeight + 50,
-          x: 0,
-          opacity: 0,
-        },
-        {
-          y: -100,
-          x: () => (Math.random() - 0.5) * 150,
-          opacity: () => 0.4 + Math.random() * 0.6,
-          duration: 8 + Math.random() * 8,
-          repeat: -1,
-          delay: Math.random() * 10,
-          ease: 'none',
-        }
-      );
-      tweens.push(tween);
+      // Defer animation setup to next frame
+      requestAnimationFrame(() => {
+        const tween = gsap.fromTo(ember,
+          {
+            y: window.innerHeight + 50,
+            x: 0,
+            opacity: 0,
+          },
+          {
+            y: -100,
+            x: () => (Math.random() - 0.5) * 150,
+            opacity: () => 0.4 + Math.random() * 0.6,
+            duration: 8 + Math.random() * 8,
+            repeat: -1,
+            delay: Math.random() * 10,
+            ease: 'none',
+          }
+        );
+        tweens.push(tween);
+      });
     }
+
+    // Single DOM insertion instead of 20
+    container.appendChild(fragment);
 
     return () => {
       tweens.forEach(t => t.kill());
       container.innerHTML = '';
     };
-  }, []);
+  }, [isMobile, gsapModule]);
 
   // Dust Storm Effect Logic
   const triggerDustStorm = useCallback(() => {
+    // Skip if GSAP not loaded (mobile)
+    if (!gsapModule) return { then: () => { } };
+
+    const gsap = gsapModule;
     const tl = gsap.timeline();
 
     if (!dustContainerRef.current) return tl;
@@ -130,6 +190,9 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
 
     // Clear previous
     dustContainerRef.current.innerHTML = '';
+
+    // Use DocumentFragment for batched insertion
+    const fragment = document.createDocumentFragment();
 
     for (let i = 0; i < particleCount; i++) {
       const p = document.createElement('div');
@@ -144,10 +207,14 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
       p.style.left = `${50 + (Math.random() - 0.5) * 60}%`;
       p.style.top = `${50 + (Math.random() - 0.5) * 60}%`;
       p.style.transform = 'translate(-50%, -50%) scale(0.5)';
+      p.style.willChange = 'transform, opacity'; // Optimize for animation
 
-      dustContainerRef.current.appendChild(p);
+      fragment.appendChild(p);
       dustParticles.push(p);
     }
+
+    // Single DOM insertion
+    dustContainerRef.current.appendChild(fragment);
 
     // Animate dust to cover center
     tl.to(dustParticles, {
@@ -182,10 +249,21 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
     }, 0);
 
     return tl;
-  }, []);
+  }, [gsapModule]);
 
   // Book disappear animation
   const disappearBook = useCallback(() => {
+    // Skip if GSAP not loaded (mobile) - use CSS fallback
+    if (!gsapModule) {
+      if (bookRef.current) {
+        bookRef.current.style.transition = 'all 0.5s ease-out';
+        bookRef.current.style.opacity = '0';
+        bookRef.current.style.transform = 'scale(0)';
+      }
+      return { then: () => { } };
+    }
+
+    const gsap = gsapModule;
     const tl = gsap.timeline();
 
     // Scale down and fade out
@@ -206,69 +284,103 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
     }, 0);
 
     return tl;
-  }, []);
+  }, [gsapModule]);
 
   // Optimized Text Reveal - Animates Paragraphs instead of Words
   useEffect(() => {
     if (textRevealed && paragraphsRef.current.length > 0) {
       const validParagraphs = paragraphsRef.current.filter(p => p !== null) as HTMLDivElement[];
 
-      gsap.fromTo(validParagraphs,
-        {
-          y: 40,
-          opacity: 0,
-          scale: 0.95
-        },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 0.8,
-          stagger: 0.6, // Slower stagger for readability
-          ease: 'power3.out',
-          onComplete: () => {
-            setShowContinue(true);
+      // Use GSAP if available, otherwise CSS transitions
+      if (gsapModule) {
+        gsapModule.fromTo(validParagraphs,
+          {
+            y: 40,
+            opacity: 0,
+            scale: 0.95
+          },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.8,
+            stagger: 0.6, // Slower stagger for readability
+            ease: 'power3.out',
+            onComplete: () => {
+              setShowContinue(true);
+            }
           }
-        }
-      );
+        );
+      } else {
+        // CSS fallback for mobile
+        validParagraphs.forEach((p, i) => {
+          setTimeout(() => {
+            p.style.transition = 'all 0.5s ease-out';
+            p.style.opacity = '1';
+            p.style.transform = 'translateY(0) scale(1)';
+          }, i * 600);
+        });
+        setTimeout(() => setShowContinue(true), validParagraphs.length * 600 + 500);
+      }
     }
-  }, [textRevealed]);
+  }, [textRevealed, gsapModule]);
 
   // Continue button fade in
   useEffect(() => {
     if (showContinue && continueButtonRef.current) {
-      gsap.fromTo(continueButtonRef.current,
-        {
-          opacity: 0,
-          scale: 0.8,
-          y: 20,
-        },
-        {
-          opacity: 1,
-          scale: 1,
-          y: 0,
-          duration: 0.8,
-          ease: 'elastic.out(1, 0.6)',
-        }
-      );
+      if (gsapModule) {
+        gsapModule.fromTo(continueButtonRef.current,
+          {
+            opacity: 0,
+            scale: 0.8,
+            y: 20,
+          },
+          {
+            opacity: 1,
+            scale: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'elastic.out(1, 0.6)',
+          }
+        );
+      } else {
+        // CSS fallback for mobile
+        continueButtonRef.current.style.transition = 'all 0.5s ease-out';
+        continueButtonRef.current.style.opacity = '1';
+        continueButtonRef.current.style.transform = 'scale(1) translateY(0)';
+      }
     }
-  }, [showContinue]);
+  }, [showContinue, gsapModule]);
 
   // Handle book click
   const handleBookClick = () => {
     if (isActivated) return;
     setIsActivated(true);
 
-    const masterTl = gsap.timeline();
+    // Check if GSAP is loaded
+    if (gsapModule) {
+      const gsap = gsapModule;
+      const masterTl = gsap.timeline();
 
-    // Trigger dust storm effect
-    masterTl.add(triggerDustStorm());
+      // Trigger dust storm effect
+      const dustStorm = triggerDustStorm();
+      if ('add' in dustStorm) {
+        masterTl.add(dustStorm);
+      }
 
-    // Make book disappear
-    masterTl.add(disappearBook(), 0.5);
+      // Make book disappear
+      const bookDisappear = disappearBook();
+      if ('add' in bookDisappear) {
+        masterTl.add(bookDisappear, 0.5);
+      }
 
-    // Reveal text state trigger
-    masterTl.add(() => setTextRevealed(true), 2.5);
+      // Reveal text state trigger
+      masterTl.add(() => setTextRevealed(true), 2.5);
+    } else {
+      // CSS fallback for mobile - simple sequential transitions
+      disappearBook();
+      setTimeout(() => setTextRevealed(true), 500);
+    }
   };
 
   return (
@@ -280,7 +392,7 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
       <div
         className="fixed inset-0 bg-cover bg-center z-0"
         style={{
-          backgroundImage: `url(${aboutBookBg})`,
+          backgroundImage: images.aboutBookBg ? `url(${images.aboutBookBg})` : 'none',
           backgroundSize: 'cover',
           backgroundPosition: 'center center',
           backgroundRepeat: 'no-repeat',
@@ -346,8 +458,8 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
             />
 
             <img
-              src={book3d}
-              alt="ابن عالمين - أسطورة العهد والنار"
+              src={images.book3d}
+              alt="نوح"
               loading="lazy"
               decoding="async"
               className="relative w-52 md:w-72 lg:w-80 drop-shadow-2xl transition-all duration-500 group-hover:scale-110"
