@@ -17,12 +17,17 @@ const AboutAuthor = ({ onBackToRealms }: AboutAuthorProps) => {
     const darkOverlayRef = useRef<HTMLDivElement>(null);
     const embersContainerRef = useRef<HTMLDivElement>(null);
 
-    // Create floating embers (purple/pink particles)
+    // Create floating embers - DISABLED ON MOBILE
     useEffect(() => {
+        // Skip heavy animations on mobile to prevent freeze
+        const isMobile = window.innerWidth < 768;
+        if (isMobile) return;
+
         if (!embersContainerRef.current) return;
 
         const container = embersContainerRef.current;
         const emberCount = 30;
+        const tweens: gsap.core.Tween[] = [];
 
         for (let i = 0; i < emberCount; i++) {
             const ember = document.createElement('div');
@@ -31,15 +36,13 @@ const AboutAuthor = ({ onBackToRealms }: AboutAuthorProps) => {
             ember.style.width = `${2 + Math.random() * 4}px`;
             ember.style.height = ember.style.width;
 
-            // Randomize ember color between purple and pink
-            const hue = 0 + Math.random() * 30; // 0-30 (red to orange)
+            const hue = 0 + Math.random() * 30;
             ember.style.background = `radial-gradient(circle, hsl(${hue}, 100%, 70%) 0%, hsl(${hue}, 100%, 60%) 40%, transparent 70%)`;
             ember.style.boxShadow = `0 0 ${4 + Math.random() * 6}px hsl(${hue}, 100%, 60%), 0 0 ${8 + Math.random() * 12}px hsl(${hue}, 80%, 50%)`;
-            ember.style.willChange = 'transform, opacity';
 
             container.appendChild(ember);
 
-            gsap.fromTo(ember,
+            const tween = gsap.fromTo(ember,
                 {
                     y: window.innerHeight + 50,
                     x: 0,
@@ -55,9 +58,11 @@ const AboutAuthor = ({ onBackToRealms }: AboutAuthorProps) => {
                     ease: 'none',
                 }
             );
+            tweens.push(tween);
         }
 
         return () => {
+            tweens.forEach(t => t.kill());
             container.innerHTML = '';
         };
     }, []);
@@ -142,6 +147,8 @@ const AboutAuthor = ({ onBackToRealms }: AboutAuthorProps) => {
                             <img
                                 src={authorImage}
                                 alt="احمد إكرامي"
+                                loading="lazy"
+                                decoding="async"
                                 className="w-48 h-64 object-cover object-top transform group-hover:scale-105 transition-transform duration-700 ease-out"
                             />
                         </div>

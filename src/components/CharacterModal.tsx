@@ -120,7 +120,7 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
                                                 "w-14 h-14 rounded-full overflow-hidden border-2 transition-all",
                                                 isSelected ? "border-red-600 shadow-sm" : "border-gray-700 opacity-60"
                                             )}>
-                                                <img src={character.image} alt={character.name} className="w-full h-full object-cover object-top" />
+                                                <img src={character.image} alt={character.name} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" />
                                             </div>
                                             <span className={cn(
                                                 "text-[10px] font-arabic line-clamp-1",
@@ -136,7 +136,7 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
                                                     ? "border-red-600 shadow-[0_0_10px_rgba(220,20,60,0.5)] scale-105"
                                                     : "border-gray-700 opacity-70 group-hover:border-red-900/30"
                                             )}>
-                                                <img src={character.image} alt={character.name} className="w-full h-full object-cover object-top" />
+                                                <img src={character.image} alt={character.name} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" />
                                             </div>
 
                                             <div className="flex-1 text-right">
@@ -182,6 +182,8 @@ const CharacterModal = ({ isOpen, onClose }: CharacterModalProps) => {
                                         <img
                                             src={selectedCharacter.image}
                                             alt={selectedCharacter.name}
+                                            loading="lazy"
+                                            decoding="async"
                                             className="w-full h-full object-cover object-top transition-transform duration-700"
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />

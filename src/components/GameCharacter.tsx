@@ -14,11 +14,11 @@ interface GameCharacterProps {
   onPortalEnter?: (realm: string) => void;
 }
 
-const GameCharacter = ({ 
-  onOpenMap, 
+const GameCharacter = ({
+  onOpenMap,
   boundaries,
   portalPositions = [],
-  onPortalEnter 
+  onPortalEnter
 }: GameCharacterProps) => {
   const [position, setPosition] = useState<Position>({ x: 50, y: 70 });
   const [direction, setDirection] = useState<'left' | 'right'>('right');
@@ -117,7 +117,7 @@ const GameCharacter = ({
 
   const handleTouchMove = (e: React.TouchEvent) => {
     if (!touchStartRef.current) return;
-    
+
     const touch = e.touches[0];
     const dx = (touch.clientX - touchStartRef.current.x) * 0.1;
     const dy = (touch.clientY - touchStartRef.current.y) * 0.1;
@@ -159,13 +159,13 @@ const GameCharacter = ({
       onClick={onOpenMap}
     >
       {/* Character Shadow */}
-      <div 
+      <div
         className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-16 h-4 bg-black/40 rounded-full blur-sm"
         style={{ transform: `scaleX(${direction === 'left' ? -1 : 1})` }}
       />
-      
+
       {/* Character */}
-      <div 
+      <div
         className={cn(
           'w-20 h-28 md:w-24 md:h-32 rounded-lg overflow-hidden',
           'border-2 border-secondary/50 shadow-glow-purple',
@@ -173,14 +173,16 @@ const GameCharacter = ({
           isMoving && 'animate-bounce'
         )}
       >
-        <img 
-          src={heroCharacter} 
-          alt="البطل" 
+        <img
+          src={heroCharacter}
+          alt="البطل"
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-top"
           draggable={false}
         />
       </div>
-      
+
       {/* Glow Effect */}
       <div className={cn(
         'absolute -inset-3 bg-secondary/30 rounded-full blur-xl -z-10',

@@ -1,34 +1,39 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import LandofBear from "./pages/LandofBear";
-import NotFound from "./pages/NotFound";
+import { useState, useEffect, lazy, Suspense } from "react";
+import Boot from "./components/Boot";
 
-import Music from "@/components/Music";
+// Lazy load EVERYTHING heavy - even providers
+const MainApp = lazy(() => import("./MainApp"));
 
-const queryClient = new QueryClient();
-
+/**
+ * First-Paint Safe Boot Pattern
+ * 1. Render Boot instantly (no heavy imports)
+ * 2. After first paint + delay, load MainApp
+ * 3. Ensures mobile browsers don't kill the page
+ */
 export default function App() {
+  const [isBooted, setIsBooted] = useState(false);
+
+  useEffect(() => {
+    // Use requestAnimationFrame to ensure first paint happened
+    requestAnimationFrame(() => {
+      // Then delay loading heavy content
+      const timer = setTimeout(() => {
+        setIsBooted(true);
+      }, 1000); // 1 second delay after first paint
+
+      return () => clearTimeout(timer);
+    });
+  }, []);
+
+  // Show Boot screen until ready
+  if (!isBooted) {
+    return <Boot />;
+  }
+
+  // Load full app after boot
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Music />
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/human" element={<Index />} />
-            <Route path="/elven" element={<Index />} />
-            <Route path="/demon" element={<Index />} />
-            <Route path="/bear" element={<LandofBear />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </TooltipProvider>
-    </QueryClientProvider>
+    <Suspense fallback={<Boot />}>
+      <MainApp />
+    </Suspense>
   );
 }

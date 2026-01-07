@@ -20,7 +20,7 @@ export const charactersData: Character[] = [
 تدرج كجندي في الجيش حتى بلغ عصبة المنتقمون بإشراف اللواء علي نفسه،
 وكان ملازمًا لآدم حتى تأكد من خيانته.
 القائد الأعلى للأمم الأربعة جميعًا.`,
-        image: '/noah.png'
+        image: '/noah.webp'
     },
     {
         id: 'adam',
@@ -28,7 +28,7 @@ export const charactersData: Character[] = [
         realm: 'عالم الجان',
         land: 'ark',
         news: 'الملك الخائن آدم (أو المعروف بمونتو) استغل الحكم ليحقق انتقامه لأبيه من كل قتلته واستتر بقناع نزعه عنه القائد نوح بعد أن قتله جراء أفعاله الخبيثة',
-        image: '/adam.jpg'
+        image: '/adam.webp'
     },
     {
         id: 'radmont',
@@ -36,7 +36,7 @@ export const charactersData: Character[] = [
         realm: 'عالم أورفالم',
         land: 'ark',
         news: 'لا توجد أخبار حالياً',
-        image: '/lili.png'
+        image: '/lili.webp'
     },
     {
         id: 'ali',
@@ -44,7 +44,7 @@ export const charactersData: Character[] = [
         realm: 'عالم الجن',
         land: 'ark',
         news: 'أسطورة آرك الأولى. عرف بقبضته الحديدية في تطبيق القانون. قاد  الثورة لاسقاط الصقر العجوز. و أنشأ عصبة المنتقمون لفرض السلام و  الوحدة على العالم. إلا أنه قتل في ظروف غامضة. وهو ما دفع ابنه  الخائن آدم أن يصير مونتو للانتقام من قتلته.',
-        image: '/ali.png'
+        image: '/ali.webp'
     },
     {
         id: 'monto',
@@ -52,7 +52,7 @@ export const charactersData: Character[] = [
         realm: 'عالم الجان',
         land: 'ark',
         news: 'قناع استخدمه الخائن لتحقيق انتقامه من قتله ابيه و فرض هيمنته  جنونه على العالم الجديد. استطاع القائد نوح أن يفضحه و يحق عليه  العدل',
-        image: '/monto.png'
+        image: '/monto.webp'
     },
     {
         id: 'khazan',
@@ -60,7 +60,7 @@ export const charactersData: Character[] = [
         realm: 'عالم الجان',
         land: 'koush',
         news: 'اكثر نساء الامم الأربعة جمالا وجاذبية. اختارت أن تعزل أخاها الساقط كوش حينما علمت بخيانته. سامحها القائد الأعلى نوح و قرر توطيد  حكمها على بلاد كوش تحت وصايته',
-        image: '/sharmen.png'
+        image: '/sharmen.webp'
     },
     {
         id: 'airon',
@@ -68,7 +68,7 @@ export const charactersData: Character[] = [
         realm: 'عالم الجان',
         land: 'koush',
         news: 'لا توجد أخبار حالياً',
-        image: '/Kous.png'
+        image: '/Kous.webp'
     },
     {
         id: 'the-baron',
@@ -76,7 +76,7 @@ export const charactersData: Character[] = [
         realm: 'عالم الجان',
         land: 'koush',
         news: 'أهم القادة العسكريين في بلاد كوش، وهو من مهد انتقالها بعد الانتفاضة لوريثي العرش كوش وشارمين.قتله مونتو(الخائن آدم) بعد أن علم  باشتراكه في مؤامرة لاسقاطه',
-        image: '/Gabrial.png'
+        image: '/Gabrial.webp'
     },
 
     {
@@ -85,7 +85,7 @@ export const charactersData: Character[] = [
         realm: 'عالم أورفالم',
         land: 'tobal',
         news: 'قائد توبال، و أخ في السلاح مع القائد نوح. واجه مونتو (الخائن آدم) إلا أنه فشل في اسقاطه، وبعد قتل القائد نوح لآدم صار المستشار الاول للامم الاربعه. تاركا امته توبال في قبضة الحرب الاهلية',
-        image: '/comer.png'
+        image: '/comer.webp'
     },
     {
         id: 'albert',
@@ -93,7 +93,7 @@ export const charactersData: Character[] = [
         realm: 'عالم أورفالم',
         land: 'tobal',
         news: 'أنبه أبناء الأسرة الحاكمة في توبال. يهوى التاريخ و الموسيقى ومنعزل  عن أمور الحكم و السياسة تماماًً',
-        image: '/albert.png'
+        image: '/albert.webp'
     },
     {
         id: 'anastasia',
@@ -101,7 +101,7 @@ export const charactersData: Character[] = [
         realm: 'عالم أورفالم',
         land: 'tobal',
         news: 'الحاكم الداخلي الفعلي لأرض توبال. شديدة الدهاء. إلا أنه لا يغلبها إلا  عشقها لأسرتها. علمت بخيانة اخيها الكسندر و أخفت الأمر، وهو ما  نبذها من حضن أخيها كومر.',
-        image: '/anastasia.png'
+        image: '/anastasia.webp'
     },
     {
         id: 'alex',
@@ -109,7 +109,7 @@ export const charactersData: Character[] = [
         realm: 'عالم البشر',
         land: 'tobal',
         news: 'اصغر أمراء توبال. يرى نفسه مخلصا للعالم بنور الرب. اسس عصبة صليب المور وقاد حربا أهلية على أخيه ينادي فيها الناس لاتباع النور.',
-        image: '/alex.png'
+        image: '/alex.webp'
     },
     {
         id: 'light',
@@ -117,7 +117,7 @@ export const charactersData: Character[] = [
         realm: 'عالم البشر',
         land: 'tobal',
         news: 'جماعة منشقة عن الشعب و الجيش التوبالي يقودها حامل الصليب الامير الساقط الكسندر. تأتي بأ الجوج و مصائب العالم من غضب الرب على عباده و ان طاعتهم واجبه لبلوغ النور. تفتعل الحرب الأهلية في توبال و يزداد اتباعها يوم بعد يوم',
-        image: '/light.png'
+        image: '/light.webp'
     },
     {
         id: 'jacoup',
@@ -125,7 +125,7 @@ export const charactersData: Character[] = [
         realm: 'عالم البشر',
         land: 'kal',
         news: 'قائد بلاد الكال السابق قتله مونتو(الخائن آدم) بعد أن اختلفا في أهدافهما. له تاريخ ممتد في تجارة البغاء و النخاسة. وصلت رأسه مقطوعه إلى  آرك',
-        image: '/jac.jpg'
+        image: '/jac.webp'
     },
     {
         id: 'mariam',
@@ -133,7 +133,7 @@ export const charactersData: Character[] = [
         realm: 'عالم البشر',
         land: 'kal',
         news: 'من أصل كالي إلا أن قلب القائد نوح قد أسكنها جواره على عرش العالم، وفي الأصل هي أستاذة في جامعة آرك',
-        image: '/mariam.png'
+        image: '/mariam.webp'
     },
     {
         id: 'GEB',
@@ -141,7 +141,7 @@ export const charactersData: Character[] = [
         realm: 'عالم البشر',
         land: 'a',
         news: 'مسبب الزلازل جهاز استخدمه مونتو ( الخائن آدم) لبث الرعب في العالم. دمر به جزءا واسعا من البنية التحتية للعاصمة التوبالية بحادثمؤسف اودي بحياة اغلب ساكني العاصمة.تم تفكيكه إلى الأبد',
-        image: '/GEB.png'
+        image: '/GEB.webp'
     },
     {
         id: 'gog',
@@ -149,7 +149,7 @@ export const charactersData: Character[] = [
         realm: 'عالم البشر',
         land: 'a',
         news: 'كائنات اكثر شراية من الجوج غالبا ما تكون من اصل بشرى تصرفاتها  اكثر عقلانية و شذوذا عن الجوج و يجرى دراستها الان',
-        image: '/gog.png'
+        image: '/gog.webp'
     },
     {
         id: 'human gog',
@@ -157,7 +157,7 @@ export const charactersData: Character[] = [
         realm: 'عالم البشر',
         land: 'a',
         news: 'لا يوجد معلومات كافية',
-        image: 'human gog.png'
+        image: 'human gog.webp'
     },
     {
         id: 'animal gog',
@@ -165,6 +165,6 @@ export const charactersData: Character[] = [
         realm: 'عالم البشر',
         land: 'a',
         news: 'لا يوجد معلومات كافية',
-        image: 'animal gog.png'
+        image: 'animal gog.webp'
     },
 ];

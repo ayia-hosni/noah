@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 import { X } from 'lucide-react';
 
 // Import realm images
-import realmHuman from '@/assets/realm-human.png';
+import realmHuman from '@/assets/realm-human.webp';
 import realmElven from '@/assets/realm-elven.png';
 import realmDemon from '@/assets/realm-demon.png';
 import realmBear from '@/assets/realm-bear.jpg';
@@ -164,6 +164,8 @@ const WorldMap = ({ isOpen, onClose, onSelectRealm, currentRealm }: WorldMapProp
               <img
                 src={realm.image}
                 alt={realm.name}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>

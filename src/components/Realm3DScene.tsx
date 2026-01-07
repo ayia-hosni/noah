@@ -31,6 +31,15 @@ const Realm3DScene = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [showText, setShowText] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Safe mobile detection inside useEffect
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   // Throttled mouse handler for better performance
   const throttledMouseMove = useCallback((e: MouseEvent) => {
@@ -51,8 +60,8 @@ const Realm3DScene = ({
     let lastTime = 0;
 
     const handleMouseMove = (e: MouseEvent) => {
-      // Disable on touch devices or small screens
-      if (window.matchMedia('(hover: none)').matches || window.innerWidth < 768) return;
+      // Disable on touch devices or mobile
+      if (isMobile) return;
 
       const now = performance.now();
       if (now - lastTime < 16) return; // Throttle to ~60fps
@@ -184,7 +193,7 @@ const Realm3DScene = ({
           backfaceVisibility: 'hidden',
         }}
       >
-        <ParticleBackground type={config.particleType} count={35} />
+        <ParticleBackground type={config.particleType} count={isMobile ? 0 : 35} />
       </div>
 
 
@@ -197,15 +206,15 @@ const Realm3DScene = ({
           <MagicalScrollBox
             variant={config.variant}
             className={cn(
-              "animate-fade-in-up !backdrop-blur-md !py-3 md:!py-6 transition-all duration-500",
-              realm !== 'elven' && realm !== 'demon' && realm !== 'bear' && "!bg-black/50" // Default dark for others
+              "animate-fade-in-up md:backdrop-blur-md !py-3 md:!py-6 transition-all duration-500", // Removed blur on mobile
+              realm !== 'elven' && realm !== 'demon' && realm !== 'bear' && "!bg-black/80 md:!bg-black/50" // Darker opaque bg on mobile
             )
             }
           >
             {realm === 'human' ? (
               <div className="text-center font-arabic">
                 {/* Header */}
-                <h2 className="title-fantasy text-2xl md:text-4xl mb-1 text-amber-500 drop-shadow-[0_0_15px_rgba(245,158,11,0.6)]">
+                <h2 className="title-fantasy text-2xl md:text-4xl mb-1 text-amber-500 md:drop-shadow-[0_0_15px_rgba(245,158,11,0.6)]">
                   {"أرض كوش"}
                 </h2>
 
@@ -242,6 +251,8 @@ const Realm3DScene = ({
                     <img
                       src={kushSnake}
                       alt="Snake Symbol"
+                      loading="lazy"
+                      decoding="async"
                       className="w-8 h-8 md:w-16 md:h-16 object-contain drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]"
                     />
                   </div>
@@ -253,7 +264,7 @@ const Realm3DScene = ({
                 {/* Header */}
                 <h2
                   className="title-fantasy text-2xl md:text-4xl mb-1 text-[#0891b2] !drop-shadow-none"
-                  style={{ textShadow: '0 0 15px rgba(34, 211, 238, 0.6)' }}
+                  style={{ textShadow: isMobile ? 'none' : '0 0 15px rgba(34, 211, 238, 0.6)' }}
                 >
                   {"أرض توبال"}
                 </h2>
@@ -284,12 +295,30 @@ const Realm3DScene = ({
                   {/* Left Column: Symbol */}
                   <div className="flex flex-col items-center gap-1 md:border-r md:border-cyan-600/30 md:pr-2">
                     <h3 className="text-[10px] md:text-lg font-bold text-[#0891b2] mb-0 md:mb-1 whitespace-nowrap !drop-shadow-none">{"الرمز"}</h3>
-                    <img
-                      src={kingdomBear}
-                      alt="Bear Symbol"
-                      className="w-8 h-8 md:w-16 md:h-16 object-contain"
-                      style={{ filter: "brightness(0.5) sepia(1) hue-rotate(170deg) saturate(3)" }} // Dark Blue Filter for Symbol
-                    />
+                    {isMobile ? (
+                      <div
+                        className="w-8 h-8 bg-[#376aa3]"
+                        style={{
+                          maskImage: `url(${kingdomBear})`,
+                          WebkitMaskImage: `url(${kingdomBear})`,
+                          maskSize: 'contain',
+                          WebkitMaskSize: 'contain',
+                          maskRepeat: 'no-repeat',
+                          WebkitMaskRepeat: 'no-repeat',
+                          maskPosition: 'center',
+                          WebkitMaskPosition: 'center'
+                        }}
+                      />
+                    ) : (
+                      <img
+                        src={kingdomBear}
+                        alt="Bear Symbol"
+                        loading="lazy"
+                        decoding="async"
+                        className="w-8 h-8 md:w-16 md:h-16 object-contain"
+                        style={{ filter: "brightness(0.5) sepia(1) hue-rotate(170deg) saturate(3)" }} // Dark Blue Filter for Symbol
+                      />
+                    )}
                   </div>
 
                 </div>
@@ -334,6 +363,8 @@ const Realm3DScene = ({
                     <img
                       src={kingdomEagle}
                       alt="Eagle Symbol"
+                      loading="lazy"
+                      decoding="async"
                       className="w-8 h-8 md:w-16 md:h-16 object-contain drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]"
                     />
                   </div>
@@ -418,7 +449,7 @@ const Realm3DScene = ({
 
       {/* Top Navigation Bar - Fixed 4 Kingdoms */}
       <div className={cn(
-        "absolute top-6 left-1/2 -translate-x-1/2 z-50 flex items-center justify-center gap-4 md:gap-8 px-6 py-3 rounded-full backdrop-blur-md transition-all duration-300",
+        "absolute top-24 md:top-6 left-1/2 -translate-x-1/2 z-50 flex items-center justify-center gap-4 md:gap-8 px-6 py-3 rounded-full md:backdrop-blur-md transition-all duration-300", // Moved down on mobile (top-28 -> top-24), removed blur on mobile
         realm === 'elven'
           ? "bg-[#FFFDF7]/90 border border-[#D4AF37]/50 shadow-[0_0_20px_rgba(212,175,55,0.4)]" // Ark Theme: Ivory + Gold
           : realm === 'demon'
@@ -435,7 +466,7 @@ const Realm3DScene = ({
             realm === 'human'
               ? "scale-125 opacity-100"
               : realm === 'bear'
-                ? "scale-100 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 hover:scale-110 hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]" // Light Blue Hover
+                ? "scale-100 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 hover:scale-110 md:hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]" // Light Blue Hover
                 : realm === 'demon'
                   ? "scale-100 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 hover:scale-110"
                   : "scale-100 opacity-50 hover:opacity-90 hover:scale-110"
@@ -447,8 +478,10 @@ const Realm3DScene = ({
           <img
             src={kushSnake}
             alt="Land of Kush"
+            loading="lazy"
+            decoding="async"
             className={cn(
-              "w-8 h-8 md:w-10 md:h-10 object-contain drop-shadow-[0_0_5px_rgba(245,158,11,0.8)]",
+              "w-11 h-11 md:w-10 md:h-10 object-contain md:drop-shadow-[0_0_5px_rgba(245,158,11,0.8)]", // Shadow only on desktop
               (realm === 'demon' || realm === 'bear') && "sepia-[.3]" // Slight sepia for remaining color
             )}
           />
@@ -462,7 +495,7 @@ const Realm3DScene = ({
             realm === 'elven'
               ? "scale-125 opacity-100"
               : realm === 'bear'
-                ? "scale-100 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 hover:scale-110 hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]" // Light Blue Hover
+                ? "scale-100 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 hover:scale-110 md:hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]" // Light Blue Hover
                 : realm === 'demon'
                   ? "scale-100 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 hover:scale-110"
                   : "scale-100 opacity-50 hover:opacity-90 hover:scale-110"
@@ -474,8 +507,10 @@ const Realm3DScene = ({
           <img
             src={kingdomEagle}
             alt="Elven Realm"
+            loading="lazy"
+            decoding="async"
             className={cn(
-              "w-8 h-8 md:w-10 md:h-10 object-contain drop-shadow-[0_0_5px_rgba(245,158,11,0.8)]",
+              "w-11 h-11 md:w-10 md:h-10 object-contain md:drop-shadow-[0_0_5px_rgba(245,158,11,0.8)]", // Shadow only on desktop
               (realm === 'demon' || realm === 'bear') && "sepia-[.3]"
             )}
           />
@@ -489,7 +524,7 @@ const Realm3DScene = ({
             realm === 'demon'
               ? "scale-125 opacity-100"
               : realm === 'bear'
-                ? "scale-100 opacity-50 hover:opacity-90 hover:scale-110 grayscale hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]" // Light Blue Hover
+                ? "scale-100 opacity-50 hover:opacity-90 hover:scale-110 grayscale md:hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]" // Light Blue Hover
                 : "scale-100 opacity-50 hover:opacity-90 hover:scale-110"
           )}
         >
@@ -500,7 +535,7 @@ const Realm3DScene = ({
           {realm === 'demon' ? (
             /* Flat Gold Fox Icon using Mask */
             <div
-              className="w-8 h-8 md:w-10 md:h-10 bg-[#D4AF37]"
+              className="w-11 h-11 md:w-10 md:h-10 bg-[#D4AF37]"
               style={{
                 maskImage: `url(${kingdomFox})`,
                 WebkitMaskImage: `url(${kingdomFox})`,
@@ -516,7 +551,9 @@ const Realm3DScene = ({
             <img
               src={kingdomFox}
               alt="Demon Realm"
-              className="w-8 h-8 md:w-10 md:h-10 object-contain drop-shadow-[0_0_5px_rgba(245,158,11,0.8)]"
+              loading="lazy"
+              decoding="async"
+              className="w-11 h-11 md:w-10 md:h-10 object-contain md:drop-shadow-[0_0_5px_rgba(245,158,11,0.8)]"
             />
           )}
         </button>
@@ -540,7 +577,7 @@ const Realm3DScene = ({
           {realm === 'bear' ? (
             /* Flat Ice Blue Bear Icon using Mask */
             <div
-              className="w-8 h-8 md:w-10 md:h-10 bg-[#376aa3]"
+              className="w-11 h-11 md:w-10 md:h-10 bg-[#376aa3]"
               style={{
                 maskImage: `url(${kingdomBear})`,
                 WebkitMaskImage: `url(${kingdomBear})`,
@@ -556,8 +593,10 @@ const Realm3DScene = ({
             <img
               src={kingdomBear}
               alt="Kingdom of Bear"
+              loading="lazy"
+              decoding="async"
               className={cn(
-                "w-8 h-8 md:w-10 md:h-10 object-contain drop-shadow-[0_0_5px_rgba(245,158,11,0.8)]",
+                "w-11 h-11 md:w-10 md:h-10 object-contain md:drop-shadow-[0_0_5px_rgba(245,158,11,0.8)]",
                 realm === 'demon' && "sepia-[.3]"
               )}
             />

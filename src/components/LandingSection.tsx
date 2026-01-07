@@ -88,12 +88,20 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
   const [showButton, setShowButton] = useState(false);
   const [lightning, setLightning] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 });
+  const [isMobile, setIsMobile] = useState(false);
 
-  // Generate particles with different types - Reduced count on mobile
+  // Safe mobile detection inside useEffect
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  // Generate particles - only on desktop
   const particles = useMemo(() => {
-    const isMobile = window.innerWidth < 768;
-    const count = isMobile ? 8 : 35; // Drastically reduce partical count on mobile
-    return Array.from({ length: count }, (_, i) => ({
+    if (isMobile) return [];
+    return Array.from({ length: 35 }, (_, i) => ({
       id: i,
       delay: Math.random() * 8,
       duration: 10 + Math.random() * 8,
@@ -101,24 +109,25 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
       left: Math.random() * 100,
       type: ['ember', 'magic', 'dust'][Math.floor(Math.random() * 3)] as 'ember' | 'magic' | 'dust',
     }));
-  },
-    []);
+  }, [isMobile]);
 
   // Random lightning effect
   useEffect(() => {
+    // Skip lightning on mobile entirely
+    if (isMobile) return;
+
     const triggerLightning = () => {
       setLightning(true);
       setTimeout(() => setLightning(false), 150);
     };
 
     const interval = setInterval(() => {
-      // Reduce lightning frequency on mobile
-      const chance = window.innerWidth < 768 ? 0.9 : 0.7;
+      const chance = 0.7;
       if (Math.random() > chance) triggerLightning();
     }, 5000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [isMobile]);
 
   // Throttled mouse parallax effect
   const throttledMouseMove = useCallback((e: MouseEvent) => {
@@ -130,7 +139,7 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
 
   // Mouse parallax effect with throttling - Disabled on mobile
   useEffect(() => {
-    if (window.innerWidth < 768) return; // Disable parallax on mobile
+    if (isMobile) return; // Disable parallax on mobile
 
     let rafId: number;
     let lastTime = 0;
@@ -156,70 +165,79 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
 
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[hsl(0_0%_30%)]">
-      {/* Background Image with Parallax */}
+      {/* Background Image with Parallax - Simplified for Mobile */}
       <div
         className="absolute inset-0 z-0"
-        style={{
+        style={isMobile ? {} : {
           transform: `translate(${parallaxX * 0.3}px, ${parallaxY * 0.3}px) scale(1.1)`,
           transition: 'transform 0.3s ease-out',
           backfaceVisibility: 'hidden',
-          // removed will-change
         }}
       >
         <img
           src={heroBg}
           alt="Background"
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover"
-          style={{
+          style={isMobile ? {} : {
             animation: 'slowZoom 40s ease-in-out infinite alternate',
-            // removed will-change
           }}
         />
         {/* Background cleared as requested */}
       </div>
 
-      {/* Animated fog/mist layers */}
-      <div className="absolute inset-0 z-[1] pointer-events-none overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-30"
-          style={{
-            background: 'linear-gradient(90deg, transparent 0%, hsl(280 60% 40% / 0.25) 30%, hsl(280 60% 40% / 0.25) 70%, transparent 100%)',
-            animation: 'fogDriftSlow 25s ease-in-out infinite',
-            transform: 'translateZ(0)',
-            // removed will-change
-          }}
-        />
-        <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            background: 'linear-gradient(270deg, transparent 0%, hsl(340 80% 50% / 0.2) 40%, hsl(340 80% 50% / 0.2) 60%, transparent 100%)',
-            animation: 'fogDriftSlow 30s ease-in-out infinite reverse',
-            animationDelay: '-10s',
-            transform: 'translateZ(0)',
-            // removed will-change
-          }}
-        />
-        {/* Low ground fog */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-1/3 opacity-40"
-          style={{
-            background: 'linear-gradient(to top, hsl(260 30% 5% / 0.9) 0%, transparent 100%)',
-          }}
-        />
-      </div>
+      {/* Animated fog/mist layers - REMOVED ON MOBILE */}
+      {!isMobile && (
+        <div className="absolute inset-0 z-[1] pointer-events-none overflow-hidden">
+          <div
+            className="absolute inset-0 opacity-30"
+            style={{
+              background: 'linear-gradient(90deg, transparent 0%, hsl(280 60% 40% / 0.25) 30%, hsl(280 60% 40% / 0.25) 70%, transparent 100%)',
+              animation: 'fogDriftSlow 25s ease-in-out infinite',
+              transform: 'translateZ(0)',
+              // removed will-change
+            }}
+          />
+          <div
+            className="absolute inset-0 opacity-20"
+            style={{
+              background: 'linear-gradient(270deg, transparent 0%, hsl(340 80% 50% / 0.2) 40%, hsl(340 80% 50% / 0.2) 60%, transparent 100%)',
+              animation: 'fogDriftSlow 30s ease-in-out infinite reverse',
+              animationDelay: '-10s',
+              transform: 'translateZ(0)',
+              // removed will-change
+            }}
+          />
+          {/* Low ground fog */}
+          <div
+            className="absolute bottom-0 left-0 right-0 h-1/3 opacity-40"
+            style={{
+              background: 'linear-gradient(to top, hsl(260 30% 5% / 0.9) 0%, transparent 100%)',
+            }}
+          />
+        </div>
+      )}
 
-      {/* Floating particles system */}
-      <div className="absolute inset-0 z-[2] pointer-events-none overflow-hidden">
-        {particles.map((p) => (
-          <FloatingParticle key={p.id} {...p} />
-        ))}
-      </div>
+      {/* Floating particles system - REMOVED ON MOBILE */}
+      {!isMobile && (
+        <div className="absolute inset-0 z-[2] pointer-events-none overflow-hidden">
+          {particles.map((p) => (
+            <FloatingParticle key={p.id} {...p} />
+          ))}
+        </div>
+      )}
 
-      {/* Lightning effect */}
+      {/* Lightning effect - Component handles its own mobile check, but we can safely render */}
       <Lightning active={lightning} />
 
-      {/* Vignette with radial gradient for dramatic focus - Lighter Grey as requested */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,_transparent_0%,_hsl(0_0%_60%/0.2)_60%,_hsl(0_0%_60%/0.6)_100%)] z-[3]" />
+      {/* Vignette with radial gradient - REMOVED ON MOBILE if heavy, but simple gradient might be okay. Let's keep a simple overlay for readability if needed, or remove for perf */}
+      {!isMobile ? (
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,_transparent_0%,_hsl(0_0%_60%/0.2)_60%,_hsl(0_0%_10%/0.6)_100%)] pointer-events-none z-[3]" />
+      ) : (
+        // Simple dark overlay for text readability on mobile without complex gradient composition
+        <div className="absolute inset-0 bg-black/30 pointer-events-none z-[3]" />
+      )}
 
       {/* Scanline overlay for cinematic feel */}
       <div
@@ -237,6 +255,25 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
           transition: 'transform 0.2s ease-out',
         }}
       >
+        {/* Novel badge - Moved above logo */}
+        <div className="relative z-20 mb-[-2rem] md:mb-[-4rem]"> {/* Negative margin to overlap slightly or just sit tight */}
+          <div
+            className="px-4 py-2 md:px-5 md:py-2.5 rounded-full backdrop-blur-md"
+            style={{
+              fontFamily: "'SC_REHAN', 'Amiri', serif",
+              color: '#ffffff',
+              border: '1px solid hsl(0 80% 60% / 0.5)',
+              background: 'linear-gradient(135deg, hsl(0 80% 50%) 0%, hsl(10 80% 40%) 100%)', // Red
+              textShadow: isMobile ? 'none' : '0 0 12px hsl(0 80% 50% / 0.8)',
+              boxShadow: '0 0 20px hsl(0 80% 50% / 0.3), inset 0 0 15px hsl(0 60% 50% / 0.1)',
+              fontSize: '1.1rem',
+              animation: 'badgePulse 4s ease-in-out infinite',
+            }}
+          >
+            رواية
+          </div>
+        </div>
+
         {/* Animated Creature with enhanced magical effects */}
         <div className="relative w-72 h-72 md:w-[24rem] md:h-[24rem] lg:w-[30rem] lg:h-[30rem] mb-8">
           {/* Outer mystical ring - Gold */}
@@ -263,10 +300,12 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
           <img
             src={animatedGif}
             alt="Dragon Animation"
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-contain relative z-10"
             style={{
               // Removed extensive drop shadows to make it "clear"
-              filter: 'drop-shadow(0 0 10px rgba(255, 215, 0, 0.2))',
+              filter: isMobile ? 'none' : 'drop-shadow(0 0 10px rgba(255, 215, 0, 0.2))',
               mixBlendMode: 'normal',
             }}
           />
@@ -285,7 +324,7 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
               color: '#000000ff', // Changed to Black as requested
               letterSpacing: '0.01em',
               // Removed colored shadows to keep it clean, added white glow for readability against any dark spots
-              textShadow: '0 0 15px rgba(255, 255, 255, 0.4)',
+              textShadow: isMobile ? 'none' : '0 0 15px rgba(255, 255, 255, 0.4)',
               animation: 'subtitlePulse 4s ease-in-out infinite',
             }}
           >
@@ -297,24 +336,7 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
           </p>
         </div>
 
-        {/* Novel badge */}
-        <div className="absolute top-6 right- md:right-5 lg:right-1">
-          <div
-            className="px-4 py-2 md:px-5 md:py-2.5 rounded-full backdrop-blur-md"
-            style={{
-              fontFamily: "'SC_REHAN', 'Amiri', serif",
-              color: '#ffffff',
-              border: '1px solid hsl(0 80% 60% / 0.5)',
-              background: 'linear-gradient(135deg, hsl(0 80% 50%) 0%, hsl(10 80% 40%) 100%)', // Red
-              textShadow: '0 0 12px hsl(0 80% 50% / 0.8)',
-              boxShadow: '0 0 20px hsl(0 80% 50% / 0.3), inset 0 0 15px hsl(0 60% 50% / 0.1)',
-              fontSize: '1.1rem',
-              animation: 'badgePulse 4s ease-in-out infinite',
-            }}
-          >
-            رواية
-          </div>
-        </div>
+
 
         {/* Enter Button with enhanced effects */}
         <div className={`transition-all duration-1000 ease-out ${showButton ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 pointer-events-none'}`}>
@@ -326,7 +348,7 @@ const LandingSection = ({ onEnter }: LandingSectionProps) => {
               background: 'linear-gradient(135deg, hsl(45 90% 50%) 0%, hsl(40 80% 45%) 100%)', // Golden
               border: '1px solid hsl(45 90% 60% / 0.6)',
               color: '#ffffff', // White text as requested
-              textShadow: '0 0 3px rgba(0,0,0,0.5)', // Dark shadow for better contrast on gold
+              textShadow: isMobile ? 'none' : '0 0 3px rgba(0,0,0,0.5)',
               boxShadow: '0 0 25px hsl(45 90% 50% / 0.4), 0 0 50px hsl(45 60% 50% / 0.2), inset 0 0 25px hsl(45 90% 50% / 0.1)',
               transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
             }}

@@ -518,6 +518,27 @@
     transform: none !important;
   }
 
+  /* Aggressive Mobile Light Mode */
+  * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    /* Force GPU off for simple layers */
+    transform-style: flat !important;
+    perspective: none !important;
+    /* Remove expensive filters */
+    filter: none !important;
+  }
+
+  /* Disable heavy animations containers globally */
+  .fog-layer,
+  .particle,
+  [class*="animate-pulse"],
+  [class*="animate-float"] {
+    display: none !important;
+    /* Completely remove from layout if possible, or stops animation */
+    animation: none !important;
+  }
+
   /* Simplify Shadows */
   *,
   *::before,
@@ -534,12 +555,12 @@
   h2,
   h3,
   p {
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+    text-shadow: none !important;
   }
 
   /* Simple button glow */
   button {
-    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3) !important;
+    box-shadow: none !important;
   }
 
   /* Remove 3D effects */

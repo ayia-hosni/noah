@@ -1,15 +1,20 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import Realm3DScene from './Realm3DScene';
-import WorldMap from './WorldMap';
+import LoadingSpinner from './LoadingSpinner';
+
+// Eagerly loaded - needed immediately for landing page
 import LandingSection from './LandingSection';
-import AboutBook from './AboutBook';
-import AboutAuthor from './AboutAuthor';
-import CharacterModal from './CharacterModal';
+
+// Lazy loaded - only when user navigates to these sections
+const Realm3DScene = lazy(() => import('./Realm3DScene'));
+const WorldMap = lazy(() => import('./WorldMap'));
+const AboutBook = lazy(() => import('./AboutBook'));
+const AboutAuthor = lazy(() => import('./AboutAuthor'));
+const CharacterModal = lazy(() => import('./CharacterModal'));
 
 // Import realm images
-import realmHuman from '@/assets/realm-human.png';
+import realmHuman from '@/assets/realm-human.webp';
 import realmElven from '@/assets/realm-elven.png';
 import realmDemon from '@/assets/realm-demon.png';
 
@@ -171,15 +176,17 @@ const InteractiveExperience = () => {
                     'transition-opacity duration-500',
                     isTransitioning && 'opacity-0'
                 )}>
-                    <Realm3DScene
-                        realm={currentRealm}
-                        backgroundImage={realmsData[currentRealm].backgroundImage}
-                        title={realmsData[currentRealm].title}
-                        description={realmsData[currentRealm].description}
-                        onOpenMap={() => setIsMapOpen(true)}
-                        onPortalEnter={handlePortalEnter}
-                        isActive={!isMapOpen && !isTransitioning}
-                    />
+                    <Suspense fallback={<LoadingSpinner />}>
+                        <Realm3DScene
+                            realm={currentRealm}
+                            backgroundImage={realmsData[currentRealm].backgroundImage}
+                            title={realmsData[currentRealm].title}
+                            description={realmsData[currentRealm].description}
+                            onOpenMap={() => setIsMapOpen(true)}
+                            onPortalEnter={handlePortalEnter}
+                            isActive={!isMapOpen && !isTransitioning}
+                        />
+                    </Suspense>
 
                     {/* Unified Responsive Top Bar */}
                     <div className="fixed top-0 left-0 right-0 p-2 md:p-4 z-40 flex flex-nowrap md:justify-between items-start pointer-events-none gap-2 overflow-x-auto no-scrollbar">
@@ -249,7 +256,9 @@ const InteractiveExperience = () => {
                     'transition-opacity duration-500',
                     isTransitioning && 'opacity-0'
                 )}>
-                    <AboutBook onBackToRealms={handleBackToExploring} />
+                    <Suspense fallback={<LoadingSpinner />}>
+                        <AboutBook onBackToRealms={handleBackToExploring} />
+                    </Suspense>
                 </div>
             )}
 
@@ -259,23 +268,29 @@ const InteractiveExperience = () => {
                     'transition-opacity duration-500',
                     isTransitioning && 'opacity-0'
                 )}>
-                    <AboutAuthor onBackToRealms={handleBackToExploring} />
+                    <Suspense fallback={<LoadingSpinner />}>
+                        <AboutAuthor onBackToRealms={handleBackToExploring} />
+                    </Suspense>
                 </div>
             )}
 
             {/* World Map Overlay */}
-            <WorldMap
-                isOpen={isMapOpen}
-                onClose={() => setIsMapOpen(false)}
-                onSelectRealm={handleSelectRealm}
-                currentRealm={currentRealm}
-            />
+            <Suspense fallback={null}>
+                <WorldMap
+                    isOpen={isMapOpen}
+                    onClose={() => setIsMapOpen(false)}
+                    onSelectRealm={handleSelectRealm}
+                    currentRealm={currentRealm}
+                />
+            </Suspense>
 
             {/* Character Modal */}
-            <CharacterModal
-                isOpen={isCharacterModalOpen}
-                onClose={() => setIsCharacterModalOpen(false)}
-            />
+            <Suspense fallback={null}>
+                <CharacterModal
+                    isOpen={isCharacterModalOpen}
+                    onClose={() => setIsCharacterModalOpen(false)}
+                />
+            </Suspense>
 
             {/* Transition Overlay */}
             {isTransitioning && (
@@ -287,7 +302,7 @@ const InteractiveExperience = () => {
                         backfaceVisibility: 'hidden',
                     }}
                 >
-                    <div className="text-4xl animate-glow-pulse">⚔️</div>
+                    <div className="hidden md:block text-4xl animate-glow-pulse">⚔️</div>
                 </div>
             )}
         </main>

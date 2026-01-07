@@ -1,11 +1,14 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import Realm3DScene from '@/components/Realm3DScene';
-import WorldMap from '@/components/WorldMap';
-import AboutBook from '@/components/AboutBook';
-import AboutAuthor from '@/components/AboutAuthor';
-import CharacterModal from '@/components/CharacterModal';
+import LoadingSpinner from '@/components/LoadingSpinner';
+
+// Lazy load heavy components to prevent initial freeze
+const Realm3DScene = lazy(() => import('@/components/Realm3DScene'));
+const WorldMap = lazy(() => import('@/components/WorldMap'));
+const AboutBook = lazy(() => import('@/components/AboutBook'));
+const AboutAuthor = lazy(() => import('@/components/AboutAuthor'));
+const CharacterModal = lazy(() => import('@/components/CharacterModal'));
 
 // Import Bear Realm Image
 import realmBearBg from '@/assets/realm-bear.jpg';
@@ -85,15 +88,17 @@ const LandOfBear = () => {
                     'transition-opacity duration-500',
                     isTransitioning && 'opacity-0'
                 )}>
-                    <Realm3DScene
-                        realm="bear"
-                        backgroundImage={bearRealmData.backgroundImage}
-                        title={bearRealmData.title}
-                        description={bearRealmData.description}
-                        onOpenMap={() => setIsMapOpen(true)}
-                        onPortalEnter={handlePortalEnter}
-                        isActive={!isMapOpen && !isTransitioning}
-                    />
+                    <Suspense fallback={<LoadingSpinner />}>
+                        <Realm3DScene
+                            realm="bear"
+                            backgroundImage={bearRealmData.backgroundImage}
+                            title={bearRealmData.title}
+                            description={bearRealmData.description}
+                            onOpenMap={() => setIsMapOpen(true)}
+                            onPortalEnter={handlePortalEnter}
+                            isActive={!isMapOpen && !isTransitioning}
+                        />
+                    </Suspense>
 
                     {/* Unified Responsive Top Bar */}
                     <div className="fixed top-0 left-0 right-0 p-2 md:p-4 z-40 flex flex-nowrap md:justify-between items-start pointer-events-none gap-2 overflow-x-auto no-scrollbar">
@@ -140,7 +145,9 @@ const LandOfBear = () => {
                     'transition-opacity duration-500',
                     isTransitioning && 'opacity-0'
                 )}>
-                    <AboutBook onBackToRealms={handleBackToExploring} />
+                    <Suspense fallback={<LoadingSpinner />}>
+                        <AboutBook onBackToRealms={handleBackToExploring} />
+                    </Suspense>
                 </div>
             )}
 
@@ -150,23 +157,29 @@ const LandOfBear = () => {
                     'transition-opacity duration-500',
                     isTransitioning && 'opacity-0'
                 )}>
-                    <AboutAuthor onBackToRealms={handleBackToExploring} />
+                    <Suspense fallback={<LoadingSpinner />}>
+                        <AboutAuthor onBackToRealms={handleBackToExploring} />
+                    </Suspense>
                 </div>
             )}
 
             {/* World Map Overlay */}
-            <WorldMap
-                isOpen={isMapOpen}
-                onClose={() => setIsMapOpen(false)}
-                onSelectRealm={(realm) => handlePortalEnter(realm)}
-                currentRealm="bear"
-            />
+            <Suspense fallback={null}>
+                <WorldMap
+                    isOpen={isMapOpen}
+                    onClose={() => setIsMapOpen(false)}
+                    onSelectRealm={(realm) => handlePortalEnter(realm)}
+                    currentRealm="bear"
+                />
+            </Suspense>
 
             {/* Character Modal */}
-            <CharacterModal
-                isOpen={isCharacterModalOpen}
-                onClose={() => setIsCharacterModalOpen(false)}
-            />
+            <Suspense fallback={null}>
+                <CharacterModal
+                    isOpen={isCharacterModalOpen}
+                    onClose={() => setIsCharacterModalOpen(false)}
+                />
+            </Suspense>
 
             {/* Transition Overlay */}
             {isTransitioning && (

@@ -68,12 +68,17 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
     }
   }, []);
 
-  // Create floating embers (red/orange particles) - Optimized count
+  // Create floating embers (red/orange particles) - DISABLED ON MOBILE
   useEffect(() => {
+    // Skip heavy animations on mobile to prevent freeze
+    const isMobile = window.innerWidth < 768;
+    if (isMobile) return;
+
     if (!embersContainerRef.current) return;
 
     const container = embersContainerRef.current;
-    const emberCount = 20; // Reduced for better mobile performance
+    const emberCount = 20;
+    const tweens: gsap.core.Tween[] = [];
 
     for (let i = 0; i < emberCount; i++) {
       const ember = document.createElement('div');
@@ -82,18 +87,13 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
       ember.style.width = `${2 + Math.random() * 4}px`;
       ember.style.height = ember.style.width;
 
-      // Randomize ember color between orange and red
-      const hue = 15 + Math.random() * 25; // 15-40 (orange to red-orange)
+      const hue = 15 + Math.random() * 25;
       ember.style.background = `radial-gradient(circle, hsl(${hue}, 100%, 60%) 0%, hsl(${hue}, 100%, 50%) 40%, transparent 70%)`;
       ember.style.boxShadow = `0 0 ${4 + Math.random() * 6}px hsl(${hue}, 100%, 50%), 0 0 ${8 + Math.random() * 12}px hsl(${hue}, 80%, 40%)`;
 
-      // Optimization: use will-change
-      ember.style.willChange = 'transform, opacity';
-
       container.appendChild(ember);
 
-      // Animate each ember
-      gsap.fromTo(ember,
+      const tween = gsap.fromTo(ember,
         {
           y: window.innerHeight + 50,
           x: 0,
@@ -109,9 +109,11 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
           ease: 'none',
         }
       );
+      tweens.push(tween);
     }
 
     return () => {
+      tweens.forEach(t => t.kill());
       container.innerHTML = '';
     };
   }, []);
@@ -346,6 +348,8 @@ const AboutBook = ({ onBackToRealms }: AboutBookProps) => {
             <img
               src={book3d}
               alt="ابن عالمين - أسطورة العهد والنار"
+              loading="lazy"
+              decoding="async"
               className="relative w-52 md:w-72 lg:w-80 drop-shadow-2xl transition-all duration-500 group-hover:scale-110"
               style={{
                 filter: 'drop-shadow(0 0 40px rgba(220, 20, 60, 0.7)) drop-shadow(0 0 80px rgba(178, 34, 34, 0.5)) drop-shadow(0 0 120px rgba(139, 0, 0, 0.3))',

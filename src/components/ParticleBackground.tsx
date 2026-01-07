@@ -80,7 +80,6 @@ const ParticleBackground = ({
               : (type === 'magic' || type === 'royal')
                 ? `0 0 ${particle.size}px ${particle.color}`
                 : 'none',
-            willChange: 'transform, opacity',
             transform: 'translateZ(0)',
             backfaceVisibility: 'hidden',
           }}
